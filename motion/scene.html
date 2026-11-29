@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;800;900&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#120f26;font-family:Heebo,sans-serif}
+  #stage{position:absolute;inset:0;overflow:hidden}
+  #bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#2a2160 0%,#120f26 65%)}
+  .ghost{position:absolute;left:0;top:0;color:#fff;font-weight:900;opacity:.05;font-size:120px}
+  #grid{position:absolute;left:50%;top:50%;width:0;height:0}
+  .tile{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;box-sizing:border-box;
+        border-radius:18px;display:flex;align-items:center;justify-content:center;
+        font-size:84px;font-weight:900;color:#fff}
+  .conf{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:6px}
+  #title{position:absolute;left:0;right:0;top:720px;text-align:center;color:#fff;font-weight:900;font-size:92px;white-space:nowrap}
+  #title span{display:inline-block;margin:0 14px}
+  #sub{position:absolute;left:0;right:0;top:850px;text-align:center;color:#b9b2e8;font-weight:400;font-size:44px;letter-spacing:2px}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="ghosts"></div>
+  <div id="grid"></div>
+  <div id="confetti"></div>
+  <div id="title"></div>
+  <div id="sub">נחשו את המילה · 4 אותיות</div>
+  <div id="flash"></div>
+</div>
+<script>
+const COL = { empty:'#1d1940', border:'#3d3673', typed:'#2a2459', typedBorder:'#7d73d6',
+              hit:'#1fc7a3', miss:'#3a3552', near:'#f2b544' };
+const ROWS = 5, COLS = 4, SIZE = 130, GAP = 16;
+const words = [
+  { w:'חציל', res:['hit','miss','hit','hit'], type:1.3, flip:2.6 },
+  { w:'חליל', res:['hit','hit','hit','hit'],  type:4.1, flip:5.2 },
+];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const backOut=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ghost letters drifting in background
+const ghostEl=document.getElementById('ghosts');
+const ghosts=[...'אבגדהוזחטיכלמנסעפצקרשת'].map(ch=>{
+  const d=document.createElement('div');d.className='ghost';d.textContent=ch;ghostEl.appendChild(d);
+  return {d,x:rnd()*1920,y:rnd()*1080,s:.5+rnd()*1.2,v:10+rnd()*25,r:rnd()*360};
+});
+
+// tiles
+const gridEl=document.getElementById('grid');
+const tiles=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const d=document.createElement('div');d.className='tile';gridEl.appendChild(d);
+  // c=0 is the first (rightmost) letter for RTL
+  tiles.push({d,r,c,x:((COLS-1)/2-c)*(SIZE+GAP),y:(r-(ROWS-1)/2)*(SIZE+GAP)});
+}
+
+// confetti
+const confEl=document.getElementById('confetti');
+const conf=Array.from({length:70},()=>{
+  const d=document.createElement('div');d.className='conf';confEl.appendChild(d);
+  const a=rnd()*Math.PI*2, sp=500+rnd()*900;
+  return {d,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-500,rot:rnd()*720-360,
+          col:[COL.hit,COL.near,'#8b7dff','#ff6f91'][Math.floor(rnd()*4)],sc:.6+rnd()*.9};
+});
+
+// title words
+const titleEl=document.getElementById('title');
+const titleWords='משחק המילים הראשון בעברית'.split(' ').map(w=>{
+  const s=document.createElement('span');s.textContent=w;titleEl.appendChild(s);return s;});
+const subEl=document.getElementById('sub');
+
+function render(t){
+  // background drift
+  ghosts.forEach(g=>{
+    const y=((g.y-g.v*t*4)%1200+1200)%1200-60;
+    g.d.style.transform=`translate(${g.x}px,${y}px) scale(${g.s}) rotate(${g.r+t*8}deg)`;
+    g.d.style.opacity=.05*prog(t,0,1);
+  });
+  document.getElementById('bg').style.opacity=prog(t,0,.8);
+
+  // grid zoom-out to make room for title
+  const outro=easeInOut(prog(t,6.9,1.0));
+  gridEl.style.transform=`translate(0px,${-130*outro}px) scale(${1-.38*outro})`;
+
+  tiles.forEach(T=>{
+    const {d,r,c}=T;
+    let bg=COL.empty, bd=COL.border, txt='', sx=1, sy=1, dy=0;
+    // intro: tiles pop in with stagger
+    const ip=prog(t,.15+(r*COLS+c)*.03,.45);
+    sx=sy=backOut(ip);
+    const W=words[r];
+    if(W){
+      const tp=prog(t,W.type+c*.18,.16);           // typing pop
+      if(tp>0){ txt=W.w[c]; bg=COL.typed; bd=COL.typedBorder; const k=Math.sin(tp*Math.PI)*.14; sx*=1+k; sy*=1+k; }
+      const fp=prog(t,W.flip+c*.22,.5);            // flip reveal
+      if(fp>0){ sy*=Math.abs(Math.cos(fp*Math.PI)); if(fp>=.5){ bg=COL[W.res[c]]; bd=bg; } }
+      if(r===1){                                  // win bounce wave
+        const bp=prog(t,6.05+c*.09,.38); dy=-Math.sin(bp*Math.PI)*46;
+      }
+    }
+    d.style.background=bg; d.style.border=`4px solid ${bd}`; d.textContent=txt;
+    d.style.boxShadow=(bg===COL.hit)?'0 0 40px rgba(31,199,163,.45)':'none';
+    d.style.transform=`translate(${T.x}px,${T.y+dy}px) scale(${sx},${sy})`;
+    // fade empty rows during outro
+    d.style.opacity=(r>1)?1-outro:1;
+  });
+
+  // confetti burst
+  const ct=t-6.2;
+  conf.forEach(p=>{
+    if(ct<0){p.d.style.opacity=0;return;}
+    const x=960+p.vx*ct*.9, y=540+p.vy*ct+700*ct*ct;
+    p.d.style.background=p.col;
+    p.d.style.opacity=clamp(1-(ct-1.4)/.8);
+    p.d.style.transform=`translate(${x}px,${y}px) rotate(${p.rot*ct}deg) scale(${p.sc})`;
+  });
+  document.getElementById('flash').style.opacity=.18*Math.max(0,1-Math.abs(t-6.2)/.15);
+
+  // title
+  titleWords.forEach((s,i)=>{
+    const p=easeOut(prog(t,7.4+i*.14,.6));
+    s.style.opacity=p; s.style.transform=`translateY(${(1-p)*60}px)`;
+  });
+  const sp=easeOut(prog(t,8.2,.6));
+  subEl.style.opacity=sp; subEl.style.transform=`translateY(${(1-sp)*30}px)`;
+}
+window.render=render;
+render(0);
+</script>
+</body>
+</html>
