@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Velo Edit Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◢</span> Velo <small>edit studio</small></div>
+  <div class="project-opts">
+    <label>Ratio
+      <select id="aspect">
+        <option value="9:16">9:16</option>
+        <option value="4:5">4:5</option>
+        <option value="1:1">1:1</option>
+        <option value="16:9">16:9</option>
+      </select>
+    </label>
+    <label>Export
+      <select id="res">
+        <option value="720">720p</option>
+        <option value="1080">1080p</option>
+      </select>
+    </label>
+    <label>FPS
+      <select id="fps">
+        <option value="30">30</option>
+        <option value="60">60</option>
+      </select>
+    </label>
+  </div>
+  <div class="top-actions">
+    <button id="undoBtn" title="Undo (Ctrl+Z)">↶</button>
+    <button id="redoBtn" title="Redo (Ctrl+Shift+Z)">↷</button>
+    <button id="exportBtn" class="primary">Export</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <aside class="panel media-panel">
+    <div class="panel-head">Media</div>
+    <div class="media-actions">
+      <label class="btn primary file-btn">+ Import
+        <input id="fileInput" type="file" accept="video/*,image/*,audio/*" multiple hidden>
+      </label>
+      <button id="demoBtn" title="Add generated demo clips to try the editor">Demo clips</button>
+    </div>
+    <p class="hint">Click a clip to add it to the timeline. Audio files become the music track. You can also drop files anywhere.</p>
+    <div id="mediaList" class="media-list"></div>
+  </aside>
+
+  <section class="stage">
+    <div class="preview-wrap" id="previewWrap">
+      <canvas id="preview"></canvas>
+    </div>
+    <div class="transport">
+      <button id="toStartBtn" title="Go to start">⏮</button>
+      <button id="playBtn" class="play" title="Play / pause (Space)">▶</button>
+      <button id="toEndBtn" title="Go to end">⏭</button>
+      <span id="timecode" class="timecode">00:00.00 / 00:00.00</span>
+    </div>
+  </section>
+
+  <aside class="panel inspector">
+    <nav class="tabs" id="tabs">
+      <button data-tab="clip" class="active">Clip</button>
+      <button data-tab="speed">Speed</button>
+      <button data-tab="fx">Effects</button>
+      <button data-tab="trans">Transition</button>
+      <button data-tab="text">Text</button>
+      <button data-tab="music">Music</button>
+    </nav>
+    <div class="tab-body" id="tabBody"></div>
+  </aside>
+</main>
+
+<section class="timeline-area">
+  <div class="tl-toolbar">
+    <button id="splitBtn" title="Split at playhead (S)">✂ Split</button>
+    <button id="dupBtn" title="Duplicate selected">⧉ Duplicate</button>
+    <button id="delBtn" title="Delete selected (Del)">🗑 Delete</button>
+    <button id="addTextBtn">T+ Text</button>
+    <button id="tapBeatBtn" title="Mark a beat at the playhead (B)">● Beat</button>
+    <span class="spacer"></span>
+    <label class="zoom">Zoom <input id="tlZoom" type="range" min="20" max="300" value="80"></label>
+  </div>
+  <div class="tl-scroll" id="tlScroll">
+    <div class="tl-inner" id="tlInner">
+      <div class="tl-ruler" id="tlRuler"></div>
+      <div class="tl-track video-track" id="videoTrack"></div>
+      <div class="tl-track text-track" id="textTrack"></div>
+      <div class="tl-track music-track" id="musicTrack"></div>
+      <div class="tl-beats" id="tlBeats"></div>
+      <div class="tl-playhead" id="playhead"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="modal hidden" id="exportModal">
+  <div class="modal-card">
+    <h3 id="exportTitle">Exporting…</h3>
+    <div class="progress"><div id="exportBar"></div></div>
+    <p id="exportMsg" class="hint">Rendering in real time. Keep this tab visible until it finishes.</p>
+    <div class="modal-actions">
+      <a id="exportLink" class="btn primary hidden" download>Download video</a>
+      <button id="exportCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
