@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0f1a14;font-family:Poppins,sans-serif;color:#fff}
+  .scene{position:absolute;inset:0;overflow:hidden}
+  .emoji{position:absolute;left:250px;top:250px;width:580px;height:580px;font-size:400px;line-height:580px;text-align:center;
+         font-family:'Noto Color Emoji';filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+  .disc{position:absolute;left:250px;top:250px;width:580px;height:580px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .num{position:absolute;left:960px;top:230px;font-size:300px;font-weight:900;line-height:1;letter-spacing:-8px}
+  .unit{font-size:96px;font-weight:700;letter-spacing:0;margin-left:24px}
+  .cap{position:absolute;left:968px;top:590px;width:820px;font-size:56px;font-weight:500;line-height:1.25}
+  .tag{position:absolute;left:968px;top:170px;font-size:34px;font-weight:700;letter-spacing:6px;opacity:.75}
+  .ring{position:absolute;border-radius:50%;border:6px solid rgba(255,255,255,.35)}
+  #intro{background:radial-gradient(ellipse at 50% 50%,#1f5a3a 0%,#0f1a14 70%)}
+  #title{position:absolute;left:0;right:0;top:350px;text-align:center;font-size:200px;font-weight:900;letter-spacing:10px;line-height:1}
+  #title span{display:inline-block}
+  #sub{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:54px;font-weight:500;color:#bfe8cf}
+  .floaty{position:absolute;left:0;top:0;font-family:'Noto Color Emoji';font-size:110px}
+  #dots{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:18px;z-index:50}
+  #dots div{width:18px;height:18px;border-radius:9px;background:rgba(255,255,255,.35)}
+  #outro{background:#0f1a14}
+</style>
+</head>
+<body>
+<div id="intro" class="scene">
+  <div id="floats"></div>
+  <div id="title"></div>
+  <div id="sub">5 animals that break the rules</div>
+</div>
+<div id="facts"></div>
+<div id="outro" class="scene">
+  <div id="otitle" style="position:absolute;left:0;right:0;top:380px;text-align:center;font-size:170px;font-weight:900">Nature is wild.</div>
+  <div id="osub" style="position:absolute;left:0;right:0;top:600px;text-align:center;font-size:52px;font-weight:500;color:#bfe8cf">Which fact surprised you most?</div>
+</div>
+<div id="dots"></div>
+<script>
+const FACTS=[
+  {e:'🐆',n:110,u:'km/h',tag:'CHEETAH',cap:'Top sprint speed — as fast as a car on the highway.',bg:'#e8912a'},
+  {e:'🐋',n:30,u:'meters',tag:'BLUE WHALE',cap:'The length of the largest animal that has ever lived.',bg:'#1f6fd6'},
+  {e:'🐙',n:3,u:'hearts',tag:'OCTOPUS',cap:'Pump its blue blood around its body.',bg:'#7a3fe0'},
+  {e:'🐘',n:22,u:'months',tag:'ELEPHANT',cap:'The longest pregnancy of any land animal.',bg:'#2f9a72'},
+  {e:'🦒',n:7,u:'neck bones',tag:'GIRAFFE',cap:'Exactly the same number as in your neck.',bg:'#e0505e'},
+];
+const T0=2.4, DUR=2.6, OUT=T0+FACTS.length*DUR, END=OUT+2.6;
+window.TOTAL=END;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const easeOut=x=>1-Math.pow(1-x,3);
+const easeInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const backOut=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// intro
+const title=document.getElementById('title');
+const letters=[...'WILD FACTS'].map(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;title.appendChild(s);return s;});
+const floats=[...'🦁🐼🦊🐸🦉🐢🦓🐧🦜🐨'].map((e,i)=>{
+  const d=document.createElement('div');d.className='floaty';d.textContent=e;document.getElementById('floats').appendChild(d);
+  const a=i/10*Math.PI*2;return {d,a,r:620+rnd()*120,ph:rnd()*6};
+});
+
+// fact scenes
+const factsEl=document.getElementById('facts');
+const scenes=FACTS.map((f,i)=>{
+  const s=document.createElement('div');s.className='scene';s.style.background=f.bg;s.style.zIndex=10+i;
+  s.innerHTML=`<div class="ring"></div><div class="disc"></div><div class="emoji">${f.e}</div>
+    <div class="tag">${f.tag}</div><div class="num"><span class="v">0</span><span class="unit">${f.u}</span></div>
+    <div class="cap">${f.cap}</div>`;
+  factsEl.appendChild(s);
+  return {s,f,q:k=>s.querySelector(k)};
+});
+document.getElementById('outro').style.zIndex=40;
+const dots=FACTS.map(()=>{const d=document.createElement('div');document.getElementById('dots').appendChild(d);return d;});
+
+function render(t){
+  // intro
+  floats.forEach((f,i)=>{
+    const p=easeOut(prog(t,.1+i*.05,.9));
+    const x=960+Math.cos(f.a+t*.25)*f.r*1.38-55, y=540+Math.sin(f.a+t*.25)*f.r*.7-70+Math.sin(t*2+f.ph)*12;
+    f.d.style.transform=`translate(${x}px,${y}px) scale(${p})`;
+  });
+  letters.forEach((s,i)=>{
+    const p=prog(t,.25+i*.06,.5);
+    s.style.transform=`translateY(${(1-backOut(p))*-260}px) rotate(${(1-p)*(i%2?14:-14)}deg)`;
+    s.style.opacity=clamp(p*3);
+  });
+  const sp=easeOut(prog(t,1.0,.6));
+  const sub=document.getElementById('sub');sub.style.opacity=sp;sub.style.transform=`translateY(${(1-sp)*30}px)`;
+
+  // facts
+  scenes.forEach(({s,f,q},i)=>{
+    const st=T0+i*DUR, lt=t-st;
+    const rev=easeInOut(prog(t,st,.55));
+    s.style.clipPath=`circle(${rev*2300}px at 540px 540px)`;
+    s.style.visibility=lt<0?'hidden':'visible';
+    if(lt<0)return;
+    const ep=backOut(prog(lt,.2,.6));
+    q('.emoji').style.transform=`scale(${ep}) rotate(${Math.sin(lt*3)*5}deg) translateY(${Math.sin(lt*2.4)*12}px)`;
+    q('.disc').style.transform=`scale(${backOut(prog(lt,.1,.6))})`;
+    const rp=prog(lt,.45,1.2);const ring=q('.ring');const R=290+rp*260;
+    ring.style.left=(540-R)+'px';ring.style.top=(540-R)+'px';ring.style.width=ring.style.height=2*R+'px';ring.style.opacity=1-rp;
+    const np=easeOut(prog(lt,.45,1.1));
+    q('.v').textContent=Math.round(f.n*np);
+    const num=q('.num');num.style.opacity=clamp(np*4);num.style.transform=`translateX(${(1-easeOut(prog(lt,.4,.5)))*80}px)`;
+    const tg=easeOut(prog(lt,.35,.4));q('.tag').style.opacity=.75*tg;q('.tag').style.transform=`translateX(${(1-tg)*60}px)`;
+    const cp=easeOut(prog(lt,.85,.5));q('.cap').style.opacity=cp;q('.cap').style.transform=`translateY(${(1-cp)*40}px)`;
+  });
+  // progress dots
+  const active=Math.floor((t-T0)/DUR);
+  const dv=prog(t,T0,.4)*(1-prog(t,OUT,.3));
+  document.getElementById('dots').style.opacity=dv;
+  dots.forEach((d,i)=>{d.style.background=i===active?'#fff':'rgba(255,255,255,.35)';d.style.width=(i===active?54:18)+'px';});
+
+  // outro
+  const o=document.getElementById('outro');const orv=easeInOut(prog(t,OUT,.55));
+  o.style.clipPath=`circle(${orv*2300}px at 960px 540px)`;o.style.visibility=t<OUT?'hidden':'visible';
+  const op=backOut(prog(t,OUT+.3,.6));document.getElementById('otitle').style.transform=`scale(${op})`;
+  const os=easeOut(prog(t,OUT+.8,.6));const osub=document.getElementById('osub');osub.style.opacity=os;osub.style.transform=`translateY(${(1-os)*30}px)`;
+}
+window.render=render;render(0);
+</script>
+</body>
+</html>
