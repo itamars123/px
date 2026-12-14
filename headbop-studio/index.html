@@ -158,7 +158,14 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div class="row"><div class="seg" id="feel"><button data-v="0.5" data-t="half"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" data-t="double"></button></div></div>
    <h2 data-t="gRhythm"></h2><div class="cols" id="gRhythm"></div>
    <h2 data-t="soundT"></h2>
-   <div class="row"><div class="seg" id="snd"><button data-v="funk" aria-pressed="true" data-t="sndFunk"></button><button data-v="boombap" data-t="sndBoom"></button><button data-v="disco" data-t="sndDisco"></button><button data-v="simple" data-t="sndSimple"></button></div></div>
+   <div class="row"><div class="seg" id="snd"><button data-v="funk" aria-pressed="true" data-t="sndFunk"></button><button data-v="boombap" data-t="sndBoom"></button><button data-v="disco" data-t="sndDisco"></button><button data-v="simple" data-t="sndSimple"></button><button data-v="song" data-t="sndSong"></button></div></div>
+   <div class="card" id="songCard" hidden style="margin:0 0 12px">
+    <div class="row" style="margin-bottom:8px"><button class="hotbtn" id="songPick" data-t="songPick"></button><span id="songName" class="note" style="margin:0"></span></div>
+    <div class="row" id="songTools" hidden style="margin:0"><span class="note" style="margin:0" id="songBpm"></span>
+     <button id="songEarly" data-t="songEarly"></button><button id="songLate" data-t="songLate"></button><button id="songRedo" data-t="songRedo"></button></div>
+    <p class="note" data-t="songNote"></p>
+    <input type="file" id="songFile" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac" hidden>
+   </div>
    <div class="cols" id="gSound"></div>
    <p class="note" data-t="soundNote"></p>
    <p class="note" data-t="keys"></p>
@@ -229,7 +236,7 @@ tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'�
 rigTitle:'כוונון הדמות שהעליתם',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכי טוב עובד עם תמונה על רקע אחיד (לבן, שחור או משבצות). אם הרקע מסובך, כבו את "הסר רקע".',
 editHint:'גררו את העיגול על הראש, את הידיות כדי לשנות גודל, את הנקודה האדומה לצוואר, את הקווים לשיער ולמותניים, ואת נקודות הגפיים למפרקים.',done:'סיום',dropHere:'שחררו כאן כדי להוסיף את התמונה',
-half:'חצי',normal:'רגיל',double:'כפול',soundT:'מוזיקה',sndFunk:'פאנק',sndBoom:'בום באפ',sndDisco:'דיסקו',sndSimple:'תופים בלבד',soundNote:'המוזיקה נוצרת בזמן אמת ומסונכרנת לנענוע: תופים, בס סלאפ וקלאבינט עם וואו. הסווינג משנה גם את הגרוב. נכנסת גם להורדת וידאו (ל-GIF אין צליל).',modeT:'מצב תנועה',partsT:'איברים שזזים',advanced:'הגדרות מתקדמות',editPts:'כוונון נקודות',autoPlace:'מקם מחדש',lv0:'כבוי',lv1:'עדין',lv2:'רגיל',lv3:'חזק',handPart:'כף יד / זרוע אחורית',notFound:'לא נמצא בתמונה. הדליקו כדי להוסיף ולמקם ידנית.',badPlace:'הנקודות לא יושבות על האיבר. לחצו על "כוונון נקודות" וגררו אותן, או בחרו "עדין".',limbAdded:'נוספו איברים במיקום משוער. אם משהו נראה לא טוב, לחצו על "כוונון נקודות".',custom:'מותאם אישית',customD:'ההגדרות שלכם',mHead:'ראש בלבד',mHeadD:'רק הראש והשיער. הכי בטוח לכל תמונה.',mGroove:'ראש וגוף',mGrooveD:'נענוע עם קפיצה ונדנוד של הגוף.',mDance:'ריקוד',mDanceD:'כל הגוף: ידיים ורגליים בעדינות.',mWave:'נפנוף',mWaveD:'יד אחת מנופפת, השאר רגוע.',mJump:'קפיצות',mJumpD:'קופץ על כל פעימה.',mWalk:'הליכה במקום',mWalkD:'רגליים וידיים מתחלפות.',mIdle:'מנוחה',mIdleD:'נשימה ומבט לצדדים, איטי.',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
+half:'חצי',normal:'רגיל',double:'כפול',soundT:'מוזיקה',sndSong:'השיר שלי',songPick:'בחרו שיר מהמחשב',songEarly:'התנועה מאחרת',songLate:'התנועה מקדימה',songRedo:'זהה קצב מחדש',songBpm:'קצב שזוהה: ',songLoading:'מנתח את השיר...',songBad:'לא הצלחתי לקרוא את הקובץ הזה כשיר. נסו MP3.',songNote:'אפשר לשמור צליל מטיק טוק או שיר שיש לכם אליו זכויות כקובץ (MP3), ולבחור אותו כאן. הקצב והפעימות מזוהים אוטומטית והדמות זזה בדיוק לפי השיר. אם הקצב יצא כפול או חצי, תקנו עם סליידר הטמפו או "הקש קצב". השיר נשאר רק בדפדפן שלכם ונכנס להורדת וידאו.',sndFunk:'פאנק',sndBoom:'בום באפ',sndDisco:'דיסקו',sndSimple:'תופים בלבד',soundNote:'המוזיקה נוצרת בזמן אמת ומסונכרנת לנענוע: תופים, בס סלאפ וקלאבינט עם וואו. הסווינג משנה גם את הגרוב. נכנסת גם להורדת וידאו (ל-GIF אין צליל).',modeT:'מצב תנועה',partsT:'איברים שזזים',advanced:'הגדרות מתקדמות',editPts:'כוונון נקודות',autoPlace:'מקם מחדש',lv0:'כבוי',lv1:'עדין',lv2:'רגיל',lv3:'חזק',handPart:'כף יד / זרוע אחורית',notFound:'לא נמצא בתמונה. הדליקו כדי להוסיף ולמקם ידנית.',badPlace:'הנקודות לא יושבות על האיבר. לחצו על "כוונון נקודות" וגררו אותן, או בחרו "עדין".',limbAdded:'נוספו איברים במיקום משוער. אם משהו נראה לא טוב, לחצו על "כוונון נקודות".',custom:'מותאם אישית',customD:'ההגדרות שלכם',mHead:'ראש בלבד',mHeadD:'רק הראש והשיער. הכי בטוח לכל תמונה.',mGroove:'ראש וגוף',mGrooveD:'נענוע עם קפיצה ונדנוד של הגוף.',mDance:'ריקוד',mDanceD:'כל הגוף: ידיים ורגליים בעדינות.',mWave:'נפנוף',mWaveD:'יד אחת מנופפת, השאר רגוע.',mJump:'קפיצות',mJumpD:'קופץ על כל פעימה.',mWalk:'הליכה במקום',mWalkD:'רגליים וידיים מתחלפות.',mIdle:'מנוחה',mIdleD:'נשימה ומבט לצדדים, איטי.',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
 backdrop:'רקע',bdStage:'במה',bdSky:'שמיים',bdClub:'מועדון',bdColor:'צבע',bdClear:'שקוף',bgColorL:'צבע רקע',accentL:'צבע אורות',camera:'מצלמה',camFull:'גוף מלא',camClose:'תקריב',
 format:'פורמט',video:'וידאו',frame:'מסגרת',aPortrait:'לאורך',aSquare:'ריבוע',aLand:'לרוחב',length:'אורך',beats:'פעימות',gifSize:'גודל GIF',download:'הורד',cancel:'ביטול',
 exNoteGif:'GIF בלולאה מושלמת. איכות גבוהה מחליקה קצוות, מקסימלית מוסיפה גם מעברי צבע חלקים. רקע "שקוף" נשמר עם שקיפות.',exNoteVideo:'הווידאו מוקלט בזמן אמת, עם המוזיקה אם היא פועלת.',exNotePng:'תמונה של הרגע הנוכחי.',
@@ -242,7 +249,7 @@ tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tab
 rigTitle:'Tune your uploaded character',editRig:'Edit points',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Works best on a plain background (white, black or a checkerboard). If the background is busy, turn off "Remove background".',
 editHint:'Drag the circle onto the head, the handles to resize, the red dot to the neck, the lines to the hairline and hips, and the limb dots onto the joints.',done:'Done',dropHere:'Drop to add this picture',
-half:'Half',normal:'Normal',double:'Double',soundT:'Music',sndFunk:'Funk',sndBoom:'Boom bap',sndDisco:'Disco',sndSimple:'Drums only',soundNote:'The music is played live and locked to the nod: drums, slap bass and wah clavinet. Swing changes the groove too. It is included in video downloads (GIFs have no sound).',modeT:'Motion mode',partsT:'Parts that move',advanced:'Advanced settings',editPts:'Edit points',autoPlace:'Re-place',lv0:'Off',lv1:'Gentle',lv2:'Normal',lv3:'Strong',handPart:'Hand / back arm',notFound:'Not found in the picture. Turn on to add it and place it by hand.',badPlace:'The dots are not on the limb. Press "Edit points" and drag them, or choose "Gentle".',limbAdded:'Limbs were added at a guessed position. If something looks off, press "Edit points".',custom:'Custom',customD:'Your own settings.',mHead:'Head only',mHeadD:'Just the head and hair. Safest for any picture.',mGroove:'Head and body',mGrooveD:'Nodding with body bounce and sway.',mDance:'Dance',mDanceD:'Whole body: arms and legs, gently.',mWave:'Wave',mWaveD:'One hand waves, the rest stays calm.',mJump:'Jumps',mJumpD:'Hops on every beat.',mWalk:'Walk in place',mWalkD:'Legs and arms alternate.',mIdle:'Idle',mIdleD:'Breathing and looking around, slow.',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
+half:'Half',normal:'Normal',double:'Double',soundT:'Music',sndSong:'My song',songPick:'Choose a song from your computer',songEarly:'Motion is late',songLate:'Motion is early',songRedo:'Detect tempo again',songBpm:'Detected tempo: ',songLoading:'Analysing the song...',songBad:'Could not read that file as audio. Try an MP3.',songNote:'Save a TikTok sound or a song you have the rights to as a file (MP3) and pick it here. The tempo and beats are detected automatically and the character moves exactly with the song. If the tempo comes out double or half, fix it with the Tempo slider or Tap tempo. The song stays in your browser and goes into video downloads.',sndFunk:'Funk',sndBoom:'Boom bap',sndDisco:'Disco',sndSimple:'Drums only',soundNote:'The music is played live and locked to the nod: drums, slap bass and wah clavinet. Swing changes the groove too. It is included in video downloads (GIFs have no sound).',modeT:'Motion mode',partsT:'Parts that move',advanced:'Advanced settings',editPts:'Edit points',autoPlace:'Re-place',lv0:'Off',lv1:'Gentle',lv2:'Normal',lv3:'Strong',handPart:'Hand / back arm',notFound:'Not found in the picture. Turn on to add it and place it by hand.',badPlace:'The dots are not on the limb. Press "Edit points" and drag them, or choose "Gentle".',limbAdded:'Limbs were added at a guessed position. If something looks off, press "Edit points".',custom:'Custom',customD:'Your own settings.',mHead:'Head only',mHeadD:'Just the head and hair. Safest for any picture.',mGroove:'Head and body',mGrooveD:'Nodding with body bounce and sway.',mDance:'Dance',mDanceD:'Whole body: arms and legs, gently.',mWave:'Wave',mWaveD:'One hand waves, the rest stays calm.',mJump:'Jumps',mJumpD:'Hops on every beat.',mWalk:'Walk in place',mWalkD:'Legs and arms alternate.',mIdle:'Idle',mIdleD:'Breathing and looking around, slow.',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
 backdrop:'Backdrop',bdStage:'Stage',bdSky:'Sky',bdClub:'Club',bdColor:'Colour',bdClear:'Transparent',bgColorL:'Backdrop colour',accentL:'Light colour',camera:'Camera',camFull:'Full body',camClose:'Close-up',
 format:'Format',video:'Video',frame:'Frame',aPortrait:'Portrait',aSquare:'Square',aLand:'Landscape',length:'Length',beats:'beats',gifSize:'GIF size',download:'Download',cancel:'Cancel',
 exNoteGif:'A perfectly looping GIF. High smooths the edges; Maximum also smooths colour gradients. The Transparent backdrop keeps transparency.',exNoteVideo:'Video records in real time, with the music if it is on.',exNotePng:'A still of the current moment.',
@@ -284,11 +291,12 @@ const PRESETS={
  Egypt:{bpm:100,snap:40,ghost:0,swing:0,nod:15,tilt:0,hair:30,lean:0,neckSlide:90,neckStretch:0,bounce:15,sway:10,bodyLean:0,breath:10,hand:50,armSwing:25,armBend:60,shrug:20,legStep:15,knee:20,fx:50,punch:10},
 };
 $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${k}"></button>`).join('');
-$('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>setS(id,v))});
+$('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>{if(!(id==='bpm'&&segs.snd==='song'&&song.buf))setS(id,v)})});
 
 let applyingMode=false;
 const segs={snd:'funk',mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
 function setSeg(g,v,silent){segs[g]=v;$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ if(g==='snd'){$('songCard').hidden=v!=='song';if(v==='song'&&!song.buf&&!silent)$('songFile').click()}
  if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('vidRow').hidden=v!=='video';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
  if(g==='facing'&&!silent&&cur?.custom){cur.rig.facing=v;persistChar(cur)}
  if(!silent)saveSettings()}
@@ -410,8 +418,46 @@ function playStep(st,tm,stepLen){
  if(sty.keys)for(const[p,n,l]of pat(sty.keys,bar))if(p===s)keys(tm,n,l*stepLen);
  if(sty.brass&&s===sty.brass.at&&bar%sty.brass.every===sty.brass.every-1)brass(tm,sty.brass.notes,sty.brass.len*stepLen);
 }
+// ---- your own song: decode, detect tempo and first beat, play in a loop, drive the beat clock from it
+const song={buf:null,name:'',offset:0,src:null,t0:0,pos:0};
+function analyseSong(buf){
+ const sr=buf.sampleRate,ch=buf.numberOfChannels,d0=buf.getChannelData(0),d1=ch>1?buf.getChannelData(1):d0;
+ const dec=Math.max(1,Math.round(sr/11025)),hop=256,fps=sr/dec/hop,n=Math.min(d0.length,sr*90),frames=Math.floor(n/dec/hop);
+ const e=new Float32Array(frames);
+ for(let f=0;f<frames;f++){let s=0;const o=f*hop*dec;for(let i=0;i<hop;i++){const j=o+i*dec;const v=(d0[j]+d1[j])*.5;s+=v*v}e[f]=Math.log(1e-6+s)}
+ const on=new Float32Array(frames);for(let f=1;f<frames;f++)on[f]=Math.max(0,e[f]-e[f-1]);
+ // remove the slow trend so loud passages don't dominate
+ let mean=0;on.forEach(v=>mean+=v);mean/=frames||1;for(let f=0;f<frames;f++)on[f]=Math.max(0,on[f]-mean);
+ const val=x=>{const i=Math.floor(x),f=x-i;return i+1<frames?on[i]*(1-f)+on[i+1]*f:0};
+ let best=120,bs=-1;
+ for(let bpm=60;bpm<=190;bpm+=.25){const lag=fps*60/bpm;let s=0;for(let f=0;f+lag*4<frames;f+=1)s+=on[f]*(val(f+lag)+.5*val(f+lag*2)+.25*val(f+lag*4));
+  const w=Math.exp(-.5*Math.pow(Math.log2(bpm/112)/.8,2));if(s*w>bs){bs=s*w;best=bpm}}
+ const P=fps*60/best;let bp=0,bv=-1;for(let ph=0;ph<P;ph+=.5){let s=0;for(let x=ph;x<frames;x+=P)s+=val(x);if(s>bv){bv=s;bp=ph}}
+ return{bpm:Math.round(best*10)/10,offset:(bp+.5)/fps};
+}
+async function loadSong(file){
+ try{if(!ac)audioInit();await ac.resume()}catch(e){return}
+ $('songName').textContent=t('songLoading');
+ try{const buf=await ac.decodeAudioData(await file.arrayBuffer());song.buf=buf;song.name=file.name.replace(/\.[^.]+$/,'');
+  const a=analyseSong(buf);song.offset=a.offset;setS('bpm',Math.max(60,Math.min(180,Math.round(a.bpm))));
+  $('songName').textContent=song.name;$('songTools').hidden=false;$('songBpm').textContent=t('songBpm')+Math.round(a.bpm)+' BPM';
+  song.pos=0;if(segs.snd!=='song')setSeg('snd','song');if(!soundOn)$('sound').click();else songStart();
+ }catch(e){console.warn(e);$('songName').textContent=t('songBad')}
+}
+function songStart(){if(!song.buf||!ac)return;songStop(true);const s=ac.createBufferSource();s.buffer=song.buf;s.loop=true;s.connect(master);
+ const at=Math.max(0,song.pos%song.buf.duration);s.start(ac.currentTime+.03,at);song.src=s;song.t0=ac.currentTime+.03-at}
+function songStop(keepPos){if(song.src){if(keepPos!==true)song.pos=songPos();try{song.src.stop()}catch(e){}song.src.disconnect();song.src=null}}
+const songPos=()=>song.src?((ac.currentTime-song.t0)%song.buf.duration+song.buf.duration)%song.buf.duration:song.pos;
+const songActive=()=>segs.snd==='song'&&song.buf&&soundOn;
+function songSync(){ // keep the player in step with play/pause, the music switch and the style
+ const want=songActive()&&playing;if(want&&!song.src)songStart();else if(!want&&song.src){song.pos=songPos();songStop(true)}}
+$('songPick').onclick=()=>$('songFile').click();
+$('songFile').addEventListener('change',()=>{const f=$('songFile').files[0];if(f)loadSong(f);$('songFile').value=''});
+$('songEarly').onclick=()=>{song.offset-=.02};$('songLate').onclick=()=>{song.offset+=.02};
+$('songRedo').onclick=()=>{if(!song.buf)return;const a=analyseSong(song.buf);song.offset=a.offset;setS('bpm',Math.max(60,Math.min(180,Math.round(a.bpm))));$('songBpm').textContent=t('songBpm')+Math.round(a.bpm)+' BPM'};
 const swingPoint=()=>.5+S.swing/100*.17;
 function schedule(bn,rate){
+ if(segs.snd==='song')return;
  if(!soundOn||!ac||!playing)return;
  if(master)master.gain.setTargetAtTime(S.vol/100,ac.currentTime,.05);
  const sty=STYLES[segs.snd]||STYLES.funk,horizon=bn+.15*rate,stepLen=.25/rate;
@@ -1029,7 +1075,9 @@ const dots=[...$('dots').children];
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  const rate=S.bpm/60*+segs.feel;
- if(playing&&!editing)step(sim,dt,rate);
+ songSync();
+ if(songActive()&&song.src&&!editing){sim.beats=(songPos()-song.offset)*S.bpm/60*+segs.feel;step(sim,dt,0)}
+ else if(playing&&!editing)step(sim,dt,rate);
  schedule(sim.beats,rate);
  draw(ctx,CW,CH,sim,{bd:segs.bd,cam:editing?'full':segs.cam,preview:true,rest:editing,dt});
  if(view){view={s:view.s/dpr,ox:view.ox/dpr,oy:view.oy/dpr}}
