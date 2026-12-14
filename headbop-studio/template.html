@@ -781,6 +781,16 @@ function defaultLimb(id){
   if(rs.length>=2){const r=L?rs[0]:rs[rs.length-1];if(wide(r)<Wd*.3)return[(r[0]+r[1])/2,wide(r)]}
   const r=L?rs[0]:rs[rs.length-1];return[L?r[0]+Wd*.06:r[1]-Wd*.06,Wd*.11]};
  let P,w;
+ const cover=pts=>{let on=0,n=0;for(let s=0;s<pts.length-1;s++)for(let q=0;q<=10;q++){const a=pts[s],c=pts[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/10),yy=Math.round(a[1]+(c[1]-a[1])*q/10);n++;if(L8&&xx>=0&&yy>=0&&xx<L8.w&&yy<L8.h&&L8.aMap[yy*L8.w+xx]>100)on++}return n?on/n:0};
+ if(arm&&full&&L8){
+  // try the arm hanging down and the arm raised; keep whichever lies on the figure
+  const hang=[.22,.37,.5].map(f=>{const v=pick(b.y0+f*Hd,'arm');return[v?v[0]:cx+s*.2*Wd,b.y0+f*Hd]});
+  const sh=pick(b.y0+.22*Hd,'arm'),el=pick(b.y0+.34*Hd,'arm'),hd=pick(b.y0+.1*Hd,'arm');
+  const raise=[[sh?sh[0]:cx+s*.17*Wd,b.y0+.22*Hd],[el?el[0]:cx+s*.24*Wd,b.y0+.34*Hd],[hd?hd[0]:cx+s*.26*Wd,b.y0+.1*Hd]];
+  [hang,raise].forEach(c=>{c[0][0]+=L?Wd*.05:-Wd*.05});
+  const ch=cover(raise)>cover(hang)+.1?raise:hang;
+  return{id,kind:'arm',side:L?'L':'R',pts:ch,w:[Math.max(Hd*.035,Hd*.05),Math.max(Hd*.03,Hd*.045)],sign:L?1:-1,on:true,inline:true};
+ }
  if(arm){const ys=full?[.22,.37,.5]:[.62,.8,.97],q=ys.map(f=>pick(b.y0+f*Hd,'arm'));
   P=q.map((v,i)=>[v?v[0]:cx+s*(.17+.06*i)*Wd,b.y0+ys[i]*Hd]);
   if(q[0])P[0][0]=q[0][0]+(L?Wd*.05:-Wd*.05);

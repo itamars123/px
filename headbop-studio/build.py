@@ -65,7 +65,7 @@ char2 = {
                  "pivot": [522, 246], "behind": True, "sign": -1, "gain": 1.8},
         "hip": None,
         "limbs": [
-            {"id": "armL", "kind": "arm", "side": "L", "pts": [[252, 560], [118, 292]], "w": [0, 142], "sign": 1, "on": False, "sep": True},
+            {"id": "armL", "kind": "arm", "side": "L", "pts": [[252, 560], [118, 292]], "w": [0, 150], "sign": 1, "on": False, "inline": True},
             {"id": "legs", "kind": "leg", "side": "L", "pts": [[446, 806], [548, 968]], "w": [0, 175], "sign": -1, "on": True},
         ],
     },
