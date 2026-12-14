@@ -363,13 +363,18 @@ function removeBg(data,w,h,tol,clean,holes=true){
   if(y>0&&cand[i-w]&&!bg[i-w]){bg[i-w]=1;st[sp++]=i-w}if(y<h-1&&cand[i+w]&&!bg[i+w]){bg[i+w]=1;st[sp++]=i+w}}
  const bgLum=pal.length?(pal[0][0]+pal[0][1]+pal[0][2])/3:0;
  if(holes&&bgLum>128){ // pockets of light background enclosed by the figure (e.g. between the legs); never on dark backgrounds, where clothing is dark too
-  const strict=tol2*.25,seen=new Uint8Array(N),minSize=Math.max(120,N*.0004);
+  const strict=tol2*.25,seen=new Uint8Array(N),minSize=Math.max(20,N*.00002),bigSize=N*.002;
   for(let s=0;s<N;s++){if(bg[s]||seen[s]||!cand[s])continue;
    const r=px[s*4],g=px[s*4+1],b=px[s*4+2];let ok=false;for(const p of pal){if((r-p[0])**2+(g-p[1])**2+(b-p[2])**2<strict){ok=true;break}}if(!ok)continue;
    const comp=[];sp=0;st[sp++]=s;seen[s]=1;
    while(sp){const i=st[--sp];comp.push(i);const x=i%w,y=(i-x)/w;
     for(const j of [x>0?i-1:-1,x<w-1?i+1:-1,y>0?i-w:-1,y<h-1?i+w:-1]){if(j<0||seen[j]||bg[j])continue;const q=j*4;let m=false;for(const p of pal){if((px[q]-p[0])**2+(px[q+1]-p[1])**2+(px[q+2]-p[2])**2<strict){m=true;break}}if(m){seen[j]=1;st[sp++]=j}}}
-   if(comp.length>=minSize)for(const i of comp)bg[i]=1}}
+   if(comp.length<minSize)continue;
+   // small enclosed gaps are always background; a big one only if it shows the light/dark checkerboard of a fake transparent background,
+   // so a white shirt or a white highlight is never removed
+   let ok2=comp.length<bigSize;
+   if(!ok2){let lo=0,hi=0;for(const i of comp){const l=(px[i*4]+px[i*4+1]+px[i*4+2])/3;if(l<246)lo++;else if(l>248)hi++}ok2=lo>comp.length*.15&&hi>comp.length*.15}
+   if(ok2)for(const i of comp)bg[i]=1}}
  let fg=new Float32Array(N);for(let i=0;i<N;i++)fg[i]=bg[i]?0:1;
  for(let k=0;k<(clean<=1?clean:clean-1);k++){const n=new Float32Array(N);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;n[i]=fg[i]&&(x?fg[i-1]:0)&&(x<w-1?fg[i+1]:0)&&(y?fg[i-w]:0)&&(y<h-1?fg[i+w]:0)?1:0}fg=n}
  const core=clean>=2?Float32Array.from(fg):null;
@@ -676,7 +681,7 @@ async function addFile(f){
  const tc=canvasOf(120,160),tx=tc.getContext('2d'),tk=Math.min(120/w,160/h);tx.drawImage(c,(120-w*tk)/2,(160-h*tk)/2,w*tk,h*tk);
  const bd=c.getContext('2d').getImageData(0,0,w,h).data;let lum=0,nn=0;for(let xx=0;xx<w;xx+=4){for(const yy of [0,h-1]){const i=(yy*w+xx)*4;lum+=(bd[i]+bd[i+1]+bd[i+2])/3;nn++}}lum/=nn||1;
  const ch={id:'u'+Date.now(),custom:true,name:(f.name||'image').replace(/\.[^.]+$/,'').slice(0,24),src,thumb:tc.toDataURL('image/png'),
-  rig:{bg:{mode:'remove',tol:lum<70?18:34,clean:lum<70?0:1},facing:'front'},motion:{}};
+  rig:{bg:{mode:'remove',tol:lum<70?18:34,clean:lum<70?0:2},facing:'front'},motion:{}};
  autoRig(ch,c);
  chars.push(ch);persistChar(ch);
  document.querySelector('[data-tab=char]').click();
@@ -705,11 +710,11 @@ $('autoRig').onclick=async()=>{if(!cur?.custom)return;const img=await loadImg(cu
 const updBgO=()=>{$('bgTolO').textContent=$('bgTol').value;$('bgCleanO').textContent=$('bgClean').value;$('limbScaleO').textContent=$('limbScale').value+'%';
  ['bgTol','bgClean','limbScale'].forEach(id=>{const e=$(id);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')})};
 let rbT;const rebuildSoon=()=>{clearTimeout(rbT);rbT=setTimeout(()=>{persistChar(cur);rebuild()},180)};
-$('bgRemove').onchange=()=>{cur.rig.bg.mode=$('bgRemove').checked?'remove':'keep';rebuildSoon()};
-$('bgTol').oninput=()=>{cur.rig.bg.tol=+$('bgTol').value;updBgO();rebuildSoon()};
-$('limbScale').oninput=()=>{cur.rig.limbScale=+$('limbScale').value/100;updBgO();rebuildSoon()};
-$('bgClean').oninput=()=>{cur.rig.bg.clean=+$('bgClean').value;updBgO();rebuildSoon()};
-$('hipOn').onchange=()=>{const e=cur.rig.head.ellipse;cur.rig.hip=$('hipOn').checked?{y:Math.min((L8?.h||600)*.9,e.cy+e.ry*5),f:Math.max(6,e.ry*.25),x:e.cx}:null;rebuildSoon()};
+$('bgRemove').onchange=()=>{if(!cur?.custom)return;cur.rig.bg.mode=$('bgRemove').checked?'remove':'keep';rebuildSoon()};
+$('bgTol').oninput=()=>{if(!cur?.custom)return;cur.rig.bg.tol=+$('bgTol').value;updBgO();rebuildSoon()};
+$('limbScale').oninput=()=>{if(!cur?.custom)return;cur.rig.limbScale=+$('limbScale').value/100;updBgO();rebuildSoon()};
+$('bgClean').oninput=()=>{if(!cur?.custom)return;cur.rig.bg.clean=+$('bgClean').value;updBgO();rebuildSoon()};
+$('hipOn').onchange=()=>{if(!cur?.custom)return;const e=cur.rig.head.ellipse;cur.rig.hip=$('hipOn').checked?{y:Math.min((L8?.h||600)*.9,e.cy+e.ry*5),f:Math.max(6,e.ry*.25),x:e.cx}:null;rebuildSoon()};
 
 // IndexedDB keeps uploads in this browser
 let idb=null;
