@@ -75,6 +75,18 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .check{display:flex;align-items:center;gap:8px;min-height:36px}
 .check input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 .note{color:var(--mute);font-size:13px;margin:10px 0 0}
+.warn{color:var(--hot)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.modes button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:58px;padding:8px 12px;text-align:start}
+.modes button b{font-weight:700;font-size:14px}.modes button small{color:var(--mute);font-size:12px;line-height:1.3}
+.modes button[aria-pressed=true]{background:#2b2160;border-color:var(--hot)}
+.parts{display:grid;gap:6px}
+.part{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
+[dir=rtl] .part{padding:6px 12px 6px 6px}
+.part .nm{font-weight:500;font-size:14px}.part .nm small{display:block;color:var(--hot);font-size:12px;font-weight:400}
+.part .seg button{min-width:0;padding:0 10px;min-height:38px;font-size:13px}
+.hideadv .adv{display:none!important}
+@media(max-width:420px){.part{grid-template-columns:1fr}}
 .bar{height:10px;border-radius:5px;background:#2b2740;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--hot))}
 .status{font-size:14px;margin-top:8px;min-height:21px}
@@ -147,16 +159,23 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
   </section>
 
   <section class="pane" data-pane="body" hidden>
+   <h2 data-t="modeT"></h2>
+   <div class="modes" id="mode"></div>
+   <p class="note" id="modeNote" style="margin:8px 0 4px"></p>
+   <h2 data-t="partsT"></h2>
+   <div class="parts" id="parts"></div>
+   <div class="row" id="ptRow" hidden style="margin-top:10px"><button class="hotbtn" id="editRig2" data-t="editPts"></button></div>
+   <div class="row" style="margin-top:12px"><label class="check"><input type="checkbox" id="adv"><span data-t="advanced"></span></label></div>
+   <div id="advBox">
    <h2 data-t="gHead"></h2><div class="cols" id="gHead"></div>
    <h2 data-t="gBody"></h2><div class="cols" id="gBody"></div>
    <h2 data-t="gArms"></h2>
-   <div class="row" id="armList"></div>
-   <div class="row"><div class="seg" id="armStyle"><button data-v="swing" aria-pressed="true" data-t="stSwing"></button><button data-v="pump" data-t="stPump"></button><button data-v="wave" data-t="stWave"></button></div><label class="check"><input type="checkbox" id="armOpp" checked><span data-t="opp"></span></label></div>
+   <div class="row adv"><div class="seg" id="armStyle"><button data-v="swing" aria-pressed="true" data-t="stSwing"></button><button data-v="pump" data-t="stPump"></button><button data-v="wave" data-t="stWave"></button></div><label class="check"><input type="checkbox" id="armOpp" checked><span data-t="opp"></span></label></div>
    <div class="cols" id="gArms"></div>
    <h2 data-t="gLegs"></h2>
-   <div class="row" id="legList"></div>
-   <div class="row"><div class="seg" id="legStyle"><button data-v="step" aria-pressed="true" data-t="stStep"></button><button data-v="tap" data-t="stTap"></button><button data-v="kick" data-t="stKick"></button></div><label class="check"><input type="checkbox" id="legOpp" checked><span data-t="opp"></span></label></div>
+   <div class="row adv"><div class="seg" id="legStyle"><button data-v="step" aria-pressed="true" data-t="stStep"></button><button data-v="tap" data-t="stTap"></button><button data-v="kick" data-t="stKick"></button></div><label class="check"><input type="checkbox" id="legOpp" checked><span data-t="opp"></span></label></div>
    <div class="cols" id="gLegs"></div>
+   </div>
    <p class="note" data-t="limbNote"></p>
   </section>
 
@@ -201,29 +220,29 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 const T={
 he:{title:'סטודיו הד-בופ',sub:'בחרו דמות או העלו תמונה משלכם, כוונו את הקצב והורידו את האנימציה.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'צליל תופים כבוי',soundOn:'צליל תופים פועל',reset:'איפוס',
 tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה.',
-rigTitle:'כוונון הדמות שהעליתם',editRig:'סמן ראש וצוואר',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
+rigTitle:'כוונון הדמות שהעליתם',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכי טוב עובד עם תמונה על רקע אחיד (לבן, שחור או משבצות). אם הרקע מסובך, כבו את "הסר רקע".',
 editHint:'גררו את העיגול על הראש, את הידיות כדי לשנות גודל, את הנקודה האדומה לצוואר, את הקווים לשיער ולמותניים, ואת נקודות הגפיים למפרקים.',done:'סיום',dropHere:'שחררו כאן כדי להוסיף את התמונה',
-half:'חצי',normal:'רגיל',double:'כפול',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
+half:'חצי',normal:'רגיל',double:'כפול',modeT:'מצב תנועה',partsT:'איברים שזזים',advanced:'הגדרות מתקדמות',editPts:'כוונון נקודות',autoPlace:'מקם מחדש',lv0:'כבוי',lv1:'עדין',lv2:'רגיל',lv3:'חזק',handPart:'כף יד / זרוע אחורית',notFound:'לא נמצא בתמונה. הדליקו כדי להוסיף ולמקם ידנית.',badPlace:'הנקודות לא יושבות על האיבר. לחצו על "כוונון נקודות" וגררו אותן, או בחרו "עדין".',limbAdded:'נוספו איברים במיקום משוער. אם משהו נראה לא טוב, לחצו על "כוונון נקודות".',custom:'מותאם אישית',customD:'ההגדרות שלכם',mHead:'ראש בלבד',mHeadD:'רק הראש והשיער. הכי בטוח לכל תמונה.',mGroove:'ראש וגוף',mGrooveD:'נענוע עם קפיצה ונדנוד של הגוף.',mDance:'ריקוד',mDanceD:'כל הגוף: ידיים ורגליים בעדינות.',mWave:'נפנוף',mWaveD:'יד אחת מנופפת, השאר רגוע.',mJump:'קפיצות',mJumpD:'קופץ על כל פעימה.',mWalk:'הליכה במקום',mWalkD:'רגליים וידיים מתחלפות.',mIdle:'מנוחה',mIdleD:'נשימה ומבט לצדדים, איטי.',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
 backdrop:'רקע',bdStage:'במה',bdSky:'שמיים',bdClub:'מועדון',bdColor:'צבע',bdClear:'שקוף',bgColorL:'צבע רקע',accentL:'צבע אורות',camera:'מצלמה',camFull:'גוף מלא',camClose:'תקריב',
 format:'פורמט',video:'וידאו',frame:'מסגרת',aPortrait:'לאורך',aSquare:'ריבוע',aLand:'לרוחב',length:'אורך',beats:'פעימות',gifSize:'גודל GIF',download:'הורד',cancel:'ביטול',
 exNoteGif:'GIF בלולאה מושלמת. איכות גבוהה מחליקה קצוות, מקסימלית מוסיפה גם מעברי צבע חלקים. רקע "שקוף" נשמר עם שקיפות.',exNoteVideo:'הווידאו מוקלט בזמן אמת, עם צליל התופים אם הוא פועל.',exNotePng:'תמונה של הרגע הנוכחי.',
 rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט',saved:'הקובץ נשמר',declined:'ההורדה בוטלה',failed:'משהו השתבש: ',noRec:'הדפדפן הזה לא תומך בהקלטת וידאו. נסו GIF.',
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
-s:{bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
+s:{bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
 en:{title:'Headbop studio',sub:'Pick a character or upload your own picture, set the beat, and download the animation.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Beat sound off',soundOn:'Beat sound on',reset:'Reset',
 tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser only.',
-rigTitle:'Tune your uploaded character',editRig:'Mark head and neck',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
+rigTitle:'Tune your uploaded character',editRig:'Edit points',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Works best on a plain background (white, black or a checkerboard). If the background is busy, turn off "Remove background".',
 editHint:'Drag the circle onto the head, the handles to resize, the red dot to the neck, the lines to the hairline and hips, and the limb dots onto the joints.',done:'Done',dropHere:'Drop to add this picture',
-half:'Half',normal:'Normal',double:'Double',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
+half:'Half',normal:'Normal',double:'Double',modeT:'Motion mode',partsT:'Parts that move',advanced:'Advanced settings',editPts:'Edit points',autoPlace:'Re-place',lv0:'Off',lv1:'Gentle',lv2:'Normal',lv3:'Strong',handPart:'Hand / back arm',notFound:'Not found in the picture. Turn on to add it and place it by hand.',badPlace:'The dots are not on the limb. Press "Edit points" and drag them, or choose "Gentle".',limbAdded:'Limbs were added at a guessed position. If something looks off, press "Edit points".',custom:'Custom',customD:'Your own settings.',mHead:'Head only',mHeadD:'Just the head and hair. Safest for any picture.',mGroove:'Head and body',mGrooveD:'Nodding with body bounce and sway.',mDance:'Dance',mDanceD:'Whole body: arms and legs, gently.',mWave:'Wave',mWaveD:'One hand waves, the rest stays calm.',mJump:'Jumps',mJumpD:'Hops on every beat.',mWalk:'Walk in place',mWalkD:'Legs and arms alternate.',mIdle:'Idle',mIdleD:'Breathing and looking around, slow.',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
 backdrop:'Backdrop',bdStage:'Stage',bdSky:'Sky',bdClub:'Club',bdColor:'Colour',bdClear:'Transparent',bgColorL:'Backdrop colour',accentL:'Light colour',camera:'Camera',camFull:'Full body',camClose:'Close-up',
 format:'Format',video:'Video',frame:'Frame',aPortrait:'Portrait',aSquare:'Square',aLand:'Landscape',length:'Length',beats:'beats',gifSize:'GIF size',download:'Download',cancel:'Cancel',
 exNoteGif:'A perfectly looping GIF. High smooths the edges; Maximum also smooths colour gradients. The Transparent backdrop keeps transparency.',exNoteVideo:'Video records in real time, with the drum sound if it is on.',exNotePng:'A still of the current moment.',
 rendering:'Rendering frames',encoding:'Encoding',recording:'Recording',saved:'File saved',declined:'Download cancelled',failed:'Something went wrong: ',noRec:'This browser cannot record video. Try GIF.',
 loading:'Loading picture',badImg:'Could not read that file as a picture.',del:'Delete',
-s:{bpm:'Tempo',snap:'Snap',ghost:'Ghost nods',swing:'Swing',nod:'Intensity',tilt:'Head tilt',hair:'Hair bounce',lean:'Look down',neckSlide:'Neck slide',neckStretch:'Neck stretch',bodyLean:'Body lean',breath:'Breathing',armSwing:'Arm swing',armBend:'Elbow bend',shrug:'Shoulder shrug',legStep:'Leg move',knee:'Knee bend',bounce:'Body bounce',sway:'Sway',float:'Hover',hand:'Hand groove',fx:'Beat effects',punch:'Camera punch',shadow:'Shadow'},
+s:{bpm:'Tempo',snap:'Snap',ghost:'Ghost nods',swing:'Swing',nod:'Intensity',tilt:'Head tilt',hair:'Hair bounce',lean:'Look down',jump:'Jump height',neckSlide:'Neck slide',neckStretch:'Neck stretch',bodyLean:'Body lean',breath:'Breathing',armSwing:'Arm swing',armBend:'Elbow bend',shrug:'Shoulder shrug',legStep:'Leg move',knee:'Knee bend',bounce:'Body bounce',sway:'Sway',float:'Hover',hand:'Hand groove',fx:'Beat effects',punch:'Camera punch',shadow:'Shadow'},
 p:{Chill:'Chill',Groove:'Groove','Boom bap':'Boom bap',Hype:'Hype',Headbang:'Headbang',Egypt:'Neck slide'}}};
 let L='he';
 try{L=localStorage.getItem('hb.lang')||'he'}catch(e){}
@@ -233,18 +252,20 @@ const t=k=>T[L][k]??k;
 const C=[
  ['gRhythm','bpm',60,180,96,v=>v],['gRhythm','snap',0,100,60,v=>v+'%'],['gRhythm','ghost',0,100,0,v=>v+'%'],['gRhythm','swing',0,100,0,v=>v+'%'],
  ['gHead','nod',0,100,55,v=>v+'%'],['gHead','tilt',0,100,30,v=>v+'%'],['gHead','hair',0,100,50,v=>v+'%'],['gHead','lean',-50,50,0,v=>v],['gHead','neckSlide',0,100,0,v=>v+'%'],['gHead','neckStretch',0,100,0,v=>v+'%'],
- ['gBody','bounce',0,100,35,v=>v+'%'],['gBody','sway',0,100,25,v=>v+'%'],['gBody','bodyLean',-50,50,0,v=>v],['gBody','breath',0,100,20,v=>v+'%'],['gBody','float',0,100,0,v=>v+'%'],
+ ['gBody','bounce',0,100,35,v=>v+'%'],['gBody','jump',0,100,0,v=>v+'%'],['gBody','sway',0,100,25,v=>v+'%'],['gBody','bodyLean',-50,50,0,v=>v],['gBody','breath',0,100,20,v=>v+'%'],['gBody','float',0,100,0,v=>v+'%'],
  ['gArms','armSwing',0,100,40,v=>v+'%'],['gArms','armBend',0,100,40,v=>v+'%'],['gArms','shrug',0,100,0,v=>v+'%'],['gArms','hand',0,100,30,v=>v+'%'],
  ['gLegs','legStep',0,100,30,v=>v+'%'],['gLegs','knee',0,100,35,v=>v+'%'],
  ['gLook','fx',0,100,45,v=>v+'%'],['gLook','punch',0,100,20,v=>v+'%'],['gLook','shadow',0,100,40,v=>v+'%'],
 ];
 const S={},DEF={};
+const BASIC=['nod','tilt','hair','bounce','sway','float','jump','armSwing','legStep'];
 C.forEach(([g,id,mn,mx,def,fmt])=>{
  DEF[id]=def;
- $(g).insertAdjacentHTML('beforeend',`<div class="ctl"><label for="s-${id}" data-s="${id}"></label><output id="o-${id}"></output><input type="range" id="s-${id}" min="${mn}" max="${mx}" value="${def}"></div>`);
+ $(g).insertAdjacentHTML('beforeend',`<div class="ctl${['gHead','gBody','gArms','gLegs'].includes(g)&&!BASIC.includes(id)?' adv':''}"><label for="s-${id}" data-s="${id}"></label><output id="o-${id}"></output><input type="range" id="s-${id}" min="${mn}" max="${mx}" value="${def}"></div>`);
  const el=$('s-'+id);
  el._upd=()=>{S[id]=+el.value;$('o-'+id).textContent=fmt(S[id]);el.style.setProperty('--p',((S[id]-mn)/(mx-mn)*100)+'%');if(id==='bpm')$('bpmBig').textContent=S[id];saveSettings()};
  el.addEventListener('input',el._upd);el._upd();
+ if(['gHead','gBody','gArms','gLegs'].includes(g))el.addEventListener('input',()=>{if(!applyingMode)markCustom()});
 });
 const setS=(id,v)=>{const el=$('s-'+id);el.value=v;el._upd()};
 const PRESETS={
@@ -258,7 +279,8 @@ const PRESETS={
 $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${k}"></button>`).join('');
 $('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>setS(id,v))});
 
-const segs={feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
+let applyingMode=false;
+const segs={mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
 function setSeg(g,v,silent){segs[g]=v;$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('vidRow').hidden=v!=='video';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
  if(g==='facing'&&!silent&&cur?.custom){cur.rig.facing=v;persistChar(cur)}
@@ -272,7 +294,7 @@ function applyLang(){
  document.querySelectorAll('#presets button').forEach(b=>b.textContent=T[L].p[b.dataset.p]);
  $('lang').textContent=L==='he'?'EN':'עב';
  $('play').textContent=t(playing?'pause':'play');$('sound').textContent=t(soundOn?'soundOn':'soundOff');
- renderChars();renderLimbs();
+ renderChars();renderLimbs();renderModes();
 }
 $('lang').onclick=()=>{L=L==='he'?'en':'he';try{localStorage.setItem('hb.lang',L)}catch(e){}applyLang()};
 
@@ -282,7 +304,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
 
 // settings persistence (per viewer convenience)
-function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked}))}catch(e){}}
+function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked}))}catch(e){}}
 ['bgColor','accent'].forEach(id=>$(id).addEventListener('input',saveSettings));
 ['armOpp','legOpp'].forEach(id=>$(id).addEventListener('change',saveSettings));
 
@@ -487,7 +509,8 @@ async function build(ch){
  // every limb gets its own bending sheet: each pixel goes to the nearest limb, the rest stays with the body
  const owner=new Int8Array(N).fill(-1);
  const ownM=r.limbOwn?raster(W,H,k,{adds:r.limbOwn},0):null;
- if(sheetL.length)for(let yy=0;yy<H;yy++){const iy=yy/k;for(let xx=0;xx<W;xx++){const i=yy*W+xx;if(base[i*4+3]<4)continue;const ix=xx/k;let bl=ownM&&ownM[i]>.5?0:.5,bi=-1;
+ const headOwn=sheetL.length?raster(W,H,k,{adds:[r.head.poly||r._head]},0):null;
+ if(sheetL.length)for(let yy=0;yy<H;yy++){const iy=yy/k;for(let xx=0;xx<W;xx++){const i=yy*W+xx;if(base[i*4+3]<4||headOwn[i]>.5)continue;const ix=xx/k;let bl=ownM&&ownM[i]>.5?0:.5,bi=-1;
   for(let li=0;li<limbs.length;li++){if(limbs[li].inline)continue;const q=limbWeights(limbs[li],ix,iy,false);if(q.li>bl){bl=q.li;bi=li}}owner[i]=bi}}
  const bodyData=new Uint8ClampedArray(base),fill=new Float32Array(N);let anyFill=false;
  limbs.forEach((lb,li)=>{if(lb.inline)return;let m=new Float32Array(N);for(let i=0;i<N;i++)if(owner[i]===li)m[i]=1;
@@ -534,6 +557,7 @@ async function build(ch){
   sheets.push({canvas:lb.texCanvas,mesh:makeMesh(aL,box,g*.8,(x,y)=>{const q=limbWeights(lb,x,y,true);return[[lb.bone,q.wP],[lb.bone+1,q.wA],[lb.bone+2,q.wB]]},w,h),z:lb.behind?-1-li*.01:1+li*.01});lb.texData=null});
  sheets.push(main);sheets.sort((a,b)=>a.z-b.z);
  const aMap=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)aMap[yy*w+xx]=base[(Math.min(H-1,Math.round(yy*k))*W+Math.min(W-1,Math.round(xx*k)))*4+3];
+ limbs.forEach(lb=>{let on=0,n=0;for(let s=0;s<lb.P.length-1;s++)for(let q=0;q<=12;q++){const a=lb.P[s],c=lb.P[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/12),yy=Math.round(a[1]+(c[1]-a[1])*q/12);n++;if(xx>=0&&yy>=0&&xx<w&&yy<h&&aMap[yy*w+xx]>100)on++}lb.cover=n?on/n:1});
  return{w,h,k,sheets,main,limbs,aMap,bbox:{x0,y0,x1,y1},hb,headR:R,border,keep,r,neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot};
 }
 
@@ -609,6 +633,7 @@ async function select(ch,{applyMotion=true}={}){
  if(applyMotion){const f=ch.flags||{};$('armOpp').checked=f.armOpp??true;$('legOpp').checked=f.legOpp??true;setSeg('armStyle',f.armStyle||'swing',true);setSeg('legStyle',f.legStyle||'step',true);Object.entries(DEF).forEach(([id,v])=>{if(id!=='bpm'&&!['fx','punch'].includes(id))setS(id,v)});Object.entries(ch.motion||{}).forEach(([id,v])=>setS(id,v));if(ch.backdrop)setSeg('bd',ch.backdrop)}
  renderLimbs();
  await rebuild();
+ if(applyMotion&&segs.mode!=='custom')applyMode(segs.mode);else renderLimbs();
  try{localStorage.setItem('hb.cur',ch.id)}catch(e){}
 }
 const LIMB_IDS={arm:['armL','armR'],leg:['legL','legR']};
@@ -634,27 +659,69 @@ function defaultLimb(id){
   w=[Math.max(Hd*.05,Math.min(Hd*.12,(q[0]?.[1]||Hd*.08)*.95)),Math.max(Hd*.04,Math.min(Hd*.1,(q[1]?.[1]||Hd*.065)*1.05))]}
  return{id,kind:arm?'arm':'leg',side:L?'L':'R',pts:P,w,sign:L?1:-1,on:true,inline:true};
 }
+// strength level per part, per character (0 off, 1 gentle, 2 normal, 3 strong)
+const LVM=[0,.45,1,1.45],LV={};
+const lvMap=()=>{const id=cur?.id||'_';if(!LV[id]){const m={};(cur?.rig.limbs||[]).forEach(l=>m[l.id]=l.on?2:0);m.hand=cur?.rig.hand?2:0;LV[id]=m}return LV[id]};
+const lvl=id=>lvMap()[id]??0;
+function partIds(){const ls=cur?.rig.limbs||[];const ids=cur?.custom?[...LIMB_IDS.arm,...LIMB_IDS.leg]:ls.map(l=>l.id);if(cur?.rig.hand)ids.push('hand');return ids}
 function renderLimbs(){
- if(!cur)return;
- const ls=cur.rig.limbs||[];
- ['arm','leg'].forEach(kind=>{
-  const ids=cur.custom?LIMB_IDS[kind]:ls.filter(l=>l.kind===kind).map(l=>l.id);
-  const box=$(kind+'List');box.innerHTML='';
-  if(!ids.length&&!(kind==='arm'&&cur.rig.hand)){box.innerHTML=`<span class="note" style="margin:0"></span>`;box.firstChild.textContent=t('noLimbs');return}
-  ids.forEach(id=>{const l=ls.find(q=>q.id===id);const lab=document.createElement('label');lab.className='check';
-   lab.innerHTML=`<input type="checkbox" data-limb="${id}"><span></span>`;lab.querySelector('span').textContent=t(id);lab.querySelector('input').checked=!!l?.on;box.appendChild(lab)});
- });
+ if(!cur)return;$('ptRow').hidden=!cur.custom;const box=$('parts');box.innerHTML='';
+ const ids=partIds();
+ if(!ids.length){box.innerHTML='<p class="note" style="margin:0"></p>';box.firstChild.textContent=t('noLimbs');return}
+ ids.forEach(id=>{const l=(cur.rig.limbs||[]).find(q=>q.id===id),row=document.createElement('div');row.className='part';
+  const warn=cur.custom&&L8?.limbs?.find(x=>x.l.id===id&&x.cover!=null&&x.cover<.6);
+  row.innerHTML=`<div class="nm"><span></span><small></small></div><div class="seg">${[0,1,2,3].map(v=>`<button data-part="${id}" data-lv="${v}" aria-pressed="${lvl(id)===v}"></button>`).join('')}</div>`;
+  row.querySelector('.nm span').textContent=t(id==='hand'?'handPart':id);
+  row.querySelector('small').textContent=warn&&lvl(id)>0?t('badPlace'):(cur.custom&&!l&&id!=='hand'?t('notFound'):'');
+  row.querySelectorAll('button').forEach(b=>b.textContent=t('lv'+b.dataset.lv));box.appendChild(row)});
 }
-document.querySelector('[data-pane=body]').addEventListener('change',e=>{
- const id=e.target.dataset?.limb;if(!id||!cur)return;
- cur.rig.limbs=cur.rig.limbs||[];let l=cur.rig.limbs.find(q=>q.id===id);
- if(!l){l=defaultLimb(id);cur.rig.limbs.push(l)}
- l.on=e.target.checked;rebuildSoon();
- if(cur.custom&&l.on){startEdit()}
-});
+function setLevel(id,v,{silent}={}){
+ const m=lvMap(),was=m[id]??0;m[id]=v;
+ if(id!=='hand'){cur.rig.limbs=cur.rig.limbs||[];let l=cur.rig.limbs.find(q=>q.id===id);
+  if(!l&&v>0&&cur.custom){l=defaultLimb(id);cur.rig.limbs.push(l);if(!silent)toast(t('limbAdded'))}
+  if(l&&(was>0)!==(v>0)){l.on=v>0;rebuildSoon()}}
+ renderLimbs();
+}
+$('parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');if(!b||!cur)return;setLevel(b.dataset.part,+b.dataset.lv);markCustom()});
+// motion modes: which parts move, with values that suit them
+const MODES={
+ head:{s:{nod:60,tilt:30,hair:55,lean:0,neckSlide:0,neckStretch:0,bounce:0,sway:0,bodyLean:0,breath:15,jump:0},arm:0,leg:0,hand:0},
+ groove:{s:{nod:55,tilt:30,hair:50,bounce:35,sway:30,breath:20,jump:0,neckSlide:0},arm:0,leg:0,hand:1},
+ dance:{s:{nod:55,tilt:25,hair:55,bounce:40,sway:25,breath:15,jump:0,armSwing:45,armBend:45,legStep:35,knee:40},arm:1,leg:1,hand:2,armStyle:'swing',legStyle:'step',opp:true},
+ wave:{s:{nod:35,tilt:35,hair:40,bounce:15,sway:20,breath:20,jump:0,armSwing:70,armBend:70},arm:'one',leg:0,hand:3,armStyle:'wave'},
+ jump:{s:{nod:45,tilt:10,hair:80,bounce:60,sway:5,breath:0,jump:70,armSwing:40,armBend:40,legStep:30,knee:55},arm:1,leg:1,hand:1,armStyle:'pump',legStyle:'tap',opp:false},
+ walk:{s:{nod:35,tilt:15,hair:45,bounce:30,sway:20,breath:10,jump:0,armSwing:55,armBend:35,legStep:50,knee:50},arm:1,leg:2,hand:1,armStyle:'swing',legStyle:'step',opp:true},
+ idle:{s:{nod:12,tilt:55,hair:30,lean:-5,bounce:8,sway:35,breath:65,jump:0,neckSlide:0},arm:0,leg:0,hand:1},
+};
+const MODE_KEYS=['head','groove','dance','wave','jump','walk','idle','custom'],MODE_T={head:'mHead',groove:'mGroove',dance:'mDance',wave:'mWave',jump:'mJump',walk:'mWalk',idle:'mIdle',custom:'custom'};
+function renderModes(){
+ $('mode').innerHTML=MODE_KEYS.map(k=>`<button data-mode="${k}" aria-pressed="${segs.mode===k}"><b></b><small></small></button>`).join('');
+ $('mode').querySelectorAll('button').forEach(b=>{const k=MODE_T[b.dataset.mode];b.querySelector('b').textContent=t(k);b.querySelector('small').textContent=t(k==='custom'?'customD':k+'D')});
+ $('modeNote').textContent='';
+}
+function markCustom(){if(segs.mode==='custom')return;segs.mode='custom';renderModes();saveSettings()}
+function applyMode(k){
+ const m=MODES[k];segs.mode=k;renderModes();saveSettings();if(!m||!cur)return;
+ applyingMode=true;
+ Object.entries(m.s).forEach(([id,v])=>setS(id,v));
+ if(m.armStyle)setSeg('armStyle',m.armStyle,true);if(m.legStyle)setSeg('legStyle',m.legStyle,true);
+ if(m.opp!=null){$('armOpp').checked=m.opp;$('legOpp').checked=m.opp&&(cur.flags?.legOpp??true)}
+ // built-in characters keep their own good leg style
+ if(cur.flags?.legStyle&&m.leg)setSeg('legStyle',cur.flags.legStyle,true);
+ const ids=partIds(),arms=ids.filter(i=>i.startsWith('arm')),legs=ids.filter(i=>i.startsWith('leg'));
+ // uploads: only switch on limbs that were already placed, so nothing appears in a surprising place
+ const placed=id=>!cur.custom||(cur.rig.limbs||[]).some(l=>l.id===id);
+ arms.forEach((id,i)=>setLevel(id,m.arm==='one'?(i===arms.length-1&&placed(id)?3:0):(placed(id)?m.arm:0),{silent:true}));
+ legs.forEach(id=>setLevel(id,placed(id)?m.leg:0,{silent:true}));
+ if(ids.includes('hand'))setLevel('hand',m.arm==='one'&&!arms.some(placed)?3:m.hand,{silent:true});
+ applyingMode=false;
+}
+$('mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b&&b.dataset.mode!=='custom')applyMode(b.dataset.mode)});
+const syncAdv=()=>{$('desk').classList.toggle('hideadv',!$('adv').checked);$('advBox').querySelectorAll('h2').forEach(h=>{const g=h.nextElementSibling;h.hidden=!$('adv').checked&&g&&g.classList.contains('cols')&&!g.querySelector('.ctl:not(.adv)')})};
+$('adv').addEventListener('change',()=>{syncAdv();saveSettings()});
 async function rebuild(){
  const ch=cur,my=++building;
- try{const l=await build(ch);if(my===building&&ch===cur){glUpload(l);const old=L8;L8=l;glFree(old);sim.cam=null;exportSim=null}}catch(e){console.error(e);toast(t('badImg'))}
+ try{const l=await build(ch);if(my===building&&ch===cur){glUpload(l);const old=L8;L8=l;glFree(old);sim.cam=null;exportSim=null;renderLimbs()}}catch(e){console.error(e);toast(t('badImg'))}
 }
 function renderChars(){
  $('chars').innerHTML=chars.map((c,i)=>`<div style="position:relative"><button class="ch" data-i="${i}" aria-pressed="${c===cur}" style="background-image:url('${c.thumb||c.src}');width:100%"><span></span></button>${c.custom?`<button class="del" data-del="${i}" aria-label="${t('del')}">×</button>`:''}</div>`).join('')+`<button class="ch add" id="addBtn">+<span>${t('add')}</span></button>`;
@@ -727,7 +794,7 @@ function dbAll(){return new Promise(res=>{if(!idb)return res([]);try{const q=idb
 let editing=false,drag=null,view=null;
 function startEdit(){if(!cur?.custom)return;editing=true;sim.hs={y:0,vy:0,a:0,va:0};$('stage').style.touchAction='none';$('editHint').hidden=false;$('editBar').hidden=false}
 function endEdit(){editing=false;$('stage').style.touchAction='';$('editHint').hidden=true;$('editBar').hidden=true;persistChar(cur)}
-$('editRig').onclick=startEdit;$('editDone').onclick=endEdit;
+$('editRig').onclick=startEdit;$('editRig2').onclick=startEdit;$('editDone').onclick=endEdit;
 function handles(){const r=cur.rig,e=r.head.ellipse,hy=r.hairY??(e.cy-e.ry*.35);const hs=[
  {k:'c',x:e.cx,y:e.cy},{k:'rx',x:e.cx+e.rx,y:e.cy},{k:'ry',x:e.cx,y:e.cy+e.ry},{k:'neck',x:r.neck[0],y:r.neck[1]},{k:'hair',x:e.cx-e.rx*.7,y:hy}];
  if(r.hip)hs.push({k:'hip',x:r.hip.x,y:r.hip.y});
@@ -766,11 +833,11 @@ function pose(sm,rest){ // everything the renderer needs for this instant
  hx+=slide;hy-=stretch;
  const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100,br=S.breath/100*Math.sin(Math.PI*b/2)*amt;
  return{v,hx,hy,hr,hs,
-  allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v),
+  allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v)-S.jump/100*H*.06*Math.pow(Math.max(0,Math.sin(Math.PI*(b-Math.floor(b)))),1.4)*amt,
   allR:L8.r.hip?0:S.sway/100*2.2*sw*amt+S.bodyLean/50*3,
   upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2+S.bodyLean/50*4:0,upS:(1-B*.014*v)*(1+br*.008),upSx:1+br*.012,
   shrug:-S.shrug/100*R*.08*v,
-  hand:S.hand/100*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
+  hand:S.hand/100*LVM[lvl('hand')]*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
 }
 function limbAngles(lb,b,amt){ // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm',si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
@@ -778,7 +845,7 @@ function limbAngles(lb,b,amt){ // [upper, lower] rotation in degrees
  let a,c;
  if(arm){if(st==='pump'){a=-16*A*pv*on;c=-34*Bd*pv*on}else if(st==='wave'){a=10*A*Math.sin(ph);c=30*Bd*Math.sin(2*ph+.6)}else{a=14*A*Math.sin(ph);c=-20*Bd*(.5+.5*Math.sin(ph+.8))}}
  else{if(st==='tap'){a=3*A*pv*on;c=-18*Bd*pv*on}else if(st==='kick'){const s=Math.max(0,Math.sin(ph))**2;a=16*A*s;c=-24*Bd*s}else{a=7*A*Math.sin(ph);c=-14*Bd*Math.max(0,Math.sin(ph))}}
- const g=lb.inline?.65:1;return[a*lb.sign*g,c*lb.sign*g];
+ const g=(lb.inline?.65:1)*LVM[lvl(lb.l.id)],cap=lb.inline?12:lb.sep?15:22,cl=v=>Math.max(-cap,Math.min(cap,v));return[cl(a*lb.sign*g),cl(c*lb.sign*g)];
 }
 function step(sm,dt,rate){
  sm.beats+=dt*rate;
@@ -1008,8 +1075,9 @@ function lzw(idx,out){
 
 // ---------- boot ----------
 (async()=>{
- try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv}}catch(e){}
  setSeg('fmt',segs.fmt,true);
+ syncAdv();
  applyLang();
  // small thumbnails of the built-ins, made once
  await Promise.all(chars.map(async c=>{if(c.thumb)return;try{const i=await loadImg(c.src),tc=canvasOf(120,160),k=Math.min(120/i.naturalWidth,160/i.naturalHeight);tc.getContext('2d').drawImage(i,(120-i.naturalWidth*k)/2,(160-i.naturalHeight*k)/2,i.naturalWidth*k,i.naturalHeight*k);c.thumb=tc.toDataURL('image/jpeg',.85)}catch(e){}}));
