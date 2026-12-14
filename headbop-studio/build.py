@@ -26,7 +26,8 @@ char1 = {
     "backdrop": "stage", "motion": {"float": 0},
     "rig": {
         "bg": {"mode": "remove", "tol": 28, "clean": 0, "holes": False},
-        "head": {"poly": head1, "feather": 1}, "headSub": [hand1], "headBox": [158, 0, 245, 100],
+        "limbOwn": [[[188, 334], [218, 334], [212, 420], [204, 480], [196, 560], [162, 560], [172, 470], [182, 400]]],
+        "head": {"poly": head1, "feather": 1, "wf": 2}, "neckCap": False, "headSub": [hand1], "headBox": [158, 0, 245, 100],
         "hair": {"poly": hair1, "feather": 3, "pivot": [205, 60]},
         "hole": {"poly": head1, "feather": 0},
         "neck": [206, 100], "facing": "front", "headBehind": True,
@@ -53,7 +54,7 @@ arm2 = [[512, 228], [545, 238], [585, 290], [628, 340], [640, 410], [612, 465], 
 char2 = {
     "id": "b2", "name": {"he": "גיבור עף", "en": "Flying hero"},
     "src": data_url(ref / "character2.jpg", "image/jpeg"),
-    "backdrop": "sky", "motion": {"float": 45, "bounce": 0, "sway": 30, "hand": 35, "shadow": 0},
+    "backdrop": "sky", "motion": {"float": 45, "bounce": 0, "sway": 30, "hand": 35, "shadow": 0}, "flags": {"legOpp": False, "legStyle": "kick"},
     "rig": {
         "bg": {"mode": "remove", "tol": 30, "clean": 2},
         "head": {"poly": head2, "feather": 4}, "headBox": [175, 0, 470, 270],
@@ -64,9 +65,8 @@ char2 = {
                  "pivot": [522, 246], "behind": True, "sign": -1, "gain": 1.8},
         "hip": None,
         "limbs": [
-            {"id": "armL", "kind": "arm", "side": "L", "pts": [[330, 420], [245, 560], [120, 300]], "w": [110, 125], "sign": 1, "on": False},
-            {"id": "legL", "kind": "leg", "side": "L", "pts": [[415, 845], [530, 1010]], "w": [0, 78], "sign": -1, "on": True},
-            {"id": "legR", "kind": "leg", "side": "R", "pts": [[478, 772], [565, 925]], "w": [0, 70], "sign": -1, "on": True},
+            {"id": "armL", "kind": "arm", "side": "L", "pts": [[330, 420], [245, 560], [120, 300]], "w": [110, 125], "sign": 1, "on": False, "sep": True},
+            {"id": "legs", "kind": "leg", "side": "L", "pts": [[446, 806], [548, 968]], "w": [0, 175], "sign": -1, "on": True},
         ],
     },
 }
