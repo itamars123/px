@@ -35,6 +35,10 @@ char1 = {
         "hand": {"poly": hand1, "hole": [p for p in hand1 if p[1] < 120] + [[149, 120], [115, 120]],
                  "pivot": [132, 134], "behind": False, "sign": 1, "gain": 1},
         "hip": {"y": 322, "f": 12, "x": 208},
+        "limbs": [
+            {"id": "legL", "kind": "leg", "side": "L", "pts": [[168, 338], [156, 450], [156, 572]], "w": [66, 52], "sign": 1, "on": True},
+            {"id": "legR", "kind": "leg", "side": "R", "pts": [[230, 338], [222, 446], [214, 585]], "w": [58, 52], "sign": -1, "on": True},
+        ],
     },
 }
 
@@ -59,6 +63,11 @@ char2 = {
         "hand": {"poly": arm2, "hole": [[x + 14, y] if (x < 530 and y < 380) else [x, y] for x, y in arm2],
                  "pivot": [522, 246], "behind": True, "sign": -1, "gain": 1.8},
         "hip": None,
+        "limbs": [
+            {"id": "armL", "kind": "arm", "side": "L", "pts": [[330, 420], [245, 560], [120, 300]], "w": [110, 125], "sign": 1, "on": False},
+            {"id": "legL", "kind": "leg", "side": "L", "pts": [[415, 845], [530, 1010]], "w": [0, 78], "sign": -1, "on": True},
+            {"id": "legR", "kind": "leg", "side": "R", "pts": [[478, 772], [565, 925]], "w": [0, 70], "sign": -1, "on": True},
+        ],
     },
 }
 

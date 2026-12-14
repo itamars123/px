@@ -115,6 +115,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
   <div class="tabs" role="tablist">
    <button role="tab" data-tab="char" aria-selected="true" data-t="tabChar"></button>
    <button role="tab" data-tab="motion" aria-selected="false" data-t="tabMotion"></button>
+   <button role="tab" data-tab="body" aria-selected="false" data-t="tabBody"></button>
    <button role="tab" data-tab="look" aria-selected="false" data-t="tabLook"></button>
    <button role="tab" data-tab="export" aria-selected="false" data-t="tabExport"></button>
   </div>
@@ -133,6 +134,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
     <h2 data-t="facing"></h2>
     <div class="seg" id="facing"><button data-v="left" data-t="fLeft"></button><button data-v="front" data-t="fFront"></button><button data-v="right" data-t="fRight"></button></div>
     <label class="check"><input type="checkbox" id="hipOn"><span data-t="hipOn"></span></label>
+    <div class="ctl"><label for="limbScale" data-t="limbScale"></label><output id="limbScaleO"></output><input type="range" id="limbScale" min="50" max="200" value="100"></div>
     <p class="note" data-t="rigNote"></p>
    </div>
   </section>
@@ -141,9 +143,21 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div class="row" id="presets"></div>
    <div class="row"><div class="seg" id="feel"><button data-v="0.5" data-t="half"></button><button data-v="1" aria-pressed="true" data-t="normal"></button><button data-v="2" data-t="double"></button></div></div>
    <h2 data-t="gRhythm"></h2><div class="cols" id="gRhythm"></div>
+   <p class="note" data-t="keys"></p>
+  </section>
+
+  <section class="pane" data-pane="body" hidden>
    <h2 data-t="gHead"></h2><div class="cols" id="gHead"></div>
    <h2 data-t="gBody"></h2><div class="cols" id="gBody"></div>
-   <p class="note" data-t="keys"></p>
+   <h2 data-t="gArms"></h2>
+   <div class="row" id="armList"></div>
+   <div class="row"><div class="seg" id="armStyle"><button data-v="swing" aria-pressed="true" data-t="stSwing"></button><button data-v="pump" data-t="stPump"></button><button data-v="wave" data-t="stWave"></button></div><label class="check"><input type="checkbox" id="armOpp" checked><span data-t="opp"></span></label></div>
+   <div class="cols" id="gArms"></div>
+   <h2 data-t="gLegs"></h2>
+   <div class="row" id="legList"></div>
+   <div class="row"><div class="seg" id="legStyle"><button data-v="step" aria-pressed="true" data-t="stStep"></button><button data-v="tap" data-t="stTap"></button><button data-v="kick" data-t="stKick"></button></div><label class="check"><input type="checkbox" id="legOpp" checked><span data-t="opp"></span></label></div>
+   <div class="cols" id="gLegs"></div>
+   <p class="note" data-t="limbNote"></p>
   </section>
 
   <section class="pane" data-pane="look" hidden>
@@ -163,7 +177,11 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div id="lenRow"><h2 data-t="length"></h2>
    <div class="row"><div class="seg" id="len"><button data-v="4">4</button><button data-v="8" aria-pressed="true">8</button><button data-v="16">16</button></div><span class="note" style="margin:0" data-t="beats"></span></div></div>
    <div id="gifRow"><h2 data-t="gifSize"></h2>
-   <div class="row"><div class="seg" id="gsize"><button data-v="320">320</button><button data-v="480" aria-pressed="true">480</button><button data-v="640">640</button></div><div class="seg" id="gfps"><button data-v="12">12 fps</button><button data-v="16" aria-pressed="true">16 fps</button><button data-v="24">24 fps</button></div></div></div>
+   <div class="row"><div class="seg" id="gsize"><button data-v="320">320</button><button data-v="480">480</button><button data-v="640" aria-pressed="true">640</button><button data-v="800">800</button><button data-v="1080">1080</button></div><div class="seg" id="gfps"><button data-v="12">12 fps</button><button data-v="16">16 fps</button><button data-v="20" aria-pressed="true">20 fps</button><button data-v="25">25 fps</button></div></div>
+   <h2 data-t="quality"></h2>
+   <div class="row"><div class="seg" id="gq"><button data-v="normal" data-t="qNormal"></button><button data-v="high" aria-pressed="true" data-t="qHigh"></button><button data-v="max" data-t="qMax"></button></div></div></div>
+   <div id="vidRow" hidden><h2 data-t="vidQ"></h2>
+   <div class="row"><div class="seg" id="vres"><button data-v="720">720p</button><button data-v="1080" aria-pressed="true">1080p</button></div><div class="seg" id="vfps"><button data-v="30" aria-pressed="true">30 fps</button><button data-v="60">60 fps</button></div></div></div>
    <div class="row" style="margin-top:6px"><button class="hotbtn" id="go" data-t="download"></button><button id="cancel" data-t="cancel" hidden></button></div>
    <div class="bar" id="bar" hidden><i id="barI"></i></div>
    <div class="status" id="status" role="status"></div>
@@ -182,31 +200,31 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 // ---------- language ----------
 const T={
 he:{title:'סטודיו הד-בופ',sub:'בחרו דמות או העלו תמונה משלכם, כוונו את הקצב והורידו את האנימציה.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'צליל תופים כבוי',soundOn:'צליל תופים פועל',reset:'איפוס',
-tabChar:'דמות',tabMotion:'תנועה',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה.',
+tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה.',
 rigTitle:'כוונון הדמות שהעליתם',editRig:'סמן ראש וצוואר',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכי טוב עובד עם תמונה על רקע אחיד (לבן, שחור או משבצות). אם הרקע מסובך, כבו את "הסר רקע".',
-editHint:'גררו את העיגול על הראש, את הידיות כדי לשנות גודל, את הנקודה לצוואר ואת הקווים לשיער ולמותניים.',done:'סיום',dropHere:'שחררו כאן כדי להוסיף את התמונה',
-half:'חצי',normal:'רגיל',double:'כפול',gRhythm:'קצב',gHead:'ראש',gBody:'גוף',keys:'רווח: נגן/השהה · T: הקשת קצב',
+editHint:'גררו את העיגול על הראש, את הידיות כדי לשנות גודל, את הנקודה האדומה לצוואר, את הקווים לשיער ולמותניים, ואת נקודות הגפיים למפרקים.',done:'סיום',dropHere:'שחררו כאן כדי להוסיף את התמונה',
+half:'חצי',normal:'רגיל',double:'כפול',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
 backdrop:'רקע',bdStage:'במה',bdSky:'שמיים',bdClub:'מועדון',bdColor:'צבע',bdClear:'שקוף',bgColorL:'צבע רקע',accentL:'צבע אורות',camera:'מצלמה',camFull:'גוף מלא',camClose:'תקריב',
 format:'פורמט',video:'וידאו',frame:'מסגרת',aPortrait:'לאורך',aSquare:'ריבוע',aLand:'לרוחב',length:'אורך',beats:'פעימות',gifSize:'גודל GIF',download:'הורד',cancel:'ביטול',
-exNoteGif:'GIF בלולאה מושלמת. רקע "שקוף" נשמר עם שקיפות.',exNoteVideo:'הווידאו מוקלט בזמן אמת, עם צליל התופים אם הוא פועל.',exNotePng:'תמונה של הרגע הנוכחי.',
+exNoteGif:'GIF בלולאה מושלמת. איכות גבוהה מחליקה קצוות, מקסימלית מוסיפה גם מעברי צבע חלקים. רקע "שקוף" נשמר עם שקיפות.',exNoteVideo:'הווידאו מוקלט בזמן אמת, עם צליל התופים אם הוא פועל.',exNotePng:'תמונה של הרגע הנוכחי.',
 rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט',saved:'הקובץ נשמר',declined:'ההורדה בוטלה',failed:'משהו השתבש: ',noRec:'הדפדפן הזה לא תומך בהקלטת וידאו. נסו GIF.',
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
-s:{bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
-p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג'}},
+s:{bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
+p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
 en:{title:'Headbop studio',sub:'Pick a character or upload your own picture, set the beat, and download the animation.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Beat sound off',soundOn:'Beat sound on',reset:'Reset',
-tabChar:'Character',tabMotion:'Motion',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser only.',
+tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser only.',
 rigTitle:'Tune your uploaded character',editRig:'Mark head and neck',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Works best on a plain background (white, black or a checkerboard). If the background is busy, turn off "Remove background".',
-editHint:'Drag the circle onto the head, the handles to resize, the dot to the neck, and the lines to the hairline and hips.',done:'Done',dropHere:'Drop to add this picture',
-half:'Half',normal:'Normal',double:'Double',gRhythm:'Rhythm',gHead:'Head',gBody:'Body',keys:'Space: play/pause · T: tap tempo',
+editHint:'Drag the circle onto the head, the handles to resize, the red dot to the neck, the lines to the hairline and hips, and the limb dots onto the joints.',done:'Done',dropHere:'Drop to add this picture',
+half:'Half',normal:'Normal',double:'Double',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
 backdrop:'Backdrop',bdStage:'Stage',bdSky:'Sky',bdClub:'Club',bdColor:'Colour',bdClear:'Transparent',bgColorL:'Backdrop colour',accentL:'Light colour',camera:'Camera',camFull:'Full body',camClose:'Close-up',
 format:'Format',video:'Video',frame:'Frame',aPortrait:'Portrait',aSquare:'Square',aLand:'Landscape',length:'Length',beats:'beats',gifSize:'GIF size',download:'Download',cancel:'Cancel',
-exNoteGif:'A perfectly looping GIF. The Transparent backdrop keeps transparency.',exNoteVideo:'Video records in real time, with the drum sound if it is on.',exNotePng:'A still of the current moment.',
+exNoteGif:'A perfectly looping GIF. High smooths the edges; Maximum also smooths colour gradients. The Transparent backdrop keeps transparency.',exNoteVideo:'Video records in real time, with the drum sound if it is on.',exNotePng:'A still of the current moment.',
 rendering:'Rendering frames',encoding:'Encoding',recording:'Recording',saved:'File saved',declined:'Download cancelled',failed:'Something went wrong: ',noRec:'This browser cannot record video. Try GIF.',
 loading:'Loading picture',badImg:'Could not read that file as a picture.',del:'Delete',
-s:{bpm:'Tempo',snap:'Snap',ghost:'Ghost nods',swing:'Swing',nod:'Intensity',tilt:'Head tilt',hair:'Hair bounce',lean:'Look down',bounce:'Body bounce',sway:'Sway',float:'Hover',hand:'Hand groove',fx:'Beat effects',punch:'Camera punch',shadow:'Shadow'},
-p:{Chill:'Chill',Groove:'Groove','Boom bap':'Boom bap',Hype:'Hype',Headbang:'Headbang'}}};
+s:{bpm:'Tempo',snap:'Snap',ghost:'Ghost nods',swing:'Swing',nod:'Intensity',tilt:'Head tilt',hair:'Hair bounce',lean:'Look down',neckSlide:'Neck slide',neckStretch:'Neck stretch',bodyLean:'Body lean',breath:'Breathing',armSwing:'Arm swing',armBend:'Elbow bend',shrug:'Shoulder shrug',legStep:'Leg move',knee:'Knee bend',bounce:'Body bounce',sway:'Sway',float:'Hover',hand:'Hand groove',fx:'Beat effects',punch:'Camera punch',shadow:'Shadow'},
+p:{Chill:'Chill',Groove:'Groove','Boom bap':'Boom bap',Hype:'Hype',Headbang:'Headbang',Egypt:'Neck slide'}}};
 let L='he';
 try{L=localStorage.getItem('hb.lang')||'he'}catch(e){}
 const t=k=>T[L][k]??k;
@@ -214,8 +232,10 @@ const t=k=>T[L][k]??k;
 // ---------- controls ----------
 const C=[
  ['gRhythm','bpm',60,180,96,v=>v],['gRhythm','snap',0,100,60,v=>v+'%'],['gRhythm','ghost',0,100,0,v=>v+'%'],['gRhythm','swing',0,100,0,v=>v+'%'],
- ['gHead','nod',0,100,55,v=>v+'%'],['gHead','tilt',0,100,30,v=>v+'%'],['gHead','hair',0,100,50,v=>v+'%'],['gHead','lean',-50,50,0,v=>v],
- ['gBody','bounce',0,100,35,v=>v+'%'],['gBody','sway',0,100,25,v=>v+'%'],['gBody','float',0,100,0,v=>v+'%'],['gBody','hand',0,100,30,v=>v+'%'],
+ ['gHead','nod',0,100,55,v=>v+'%'],['gHead','tilt',0,100,30,v=>v+'%'],['gHead','hair',0,100,50,v=>v+'%'],['gHead','lean',-50,50,0,v=>v],['gHead','neckSlide',0,100,0,v=>v+'%'],['gHead','neckStretch',0,100,0,v=>v+'%'],
+ ['gBody','bounce',0,100,35,v=>v+'%'],['gBody','sway',0,100,25,v=>v+'%'],['gBody','bodyLean',-50,50,0,v=>v],['gBody','breath',0,100,20,v=>v+'%'],['gBody','float',0,100,0,v=>v+'%'],
+ ['gArms','armSwing',0,100,40,v=>v+'%'],['gArms','armBend',0,100,40,v=>v+'%'],['gArms','shrug',0,100,0,v=>v+'%'],['gArms','hand',0,100,30,v=>v+'%'],
+ ['gLegs','legStep',0,100,30,v=>v+'%'],['gLegs','knee',0,100,35,v=>v+'%'],
  ['gLook','fx',0,100,45,v=>v+'%'],['gLook','punch',0,100,20,v=>v+'%'],['gLook','shadow',0,100,40,v=>v+'%'],
 ];
 const S={},DEF={};
@@ -228,18 +248,19 @@ C.forEach(([g,id,mn,mx,def,fmt])=>{
 });
 const setS=(id,v)=>{const el=$('s-'+id);el.value=v;el._upd()};
 const PRESETS={
- Chill:{bpm:78,snap:25,ghost:0,swing:0,nod:35,tilt:45,hair:40,lean:-10,bounce:15,sway:45,hand:40,fx:25,punch:5},
- Groove:{bpm:96,snap:60,ghost:0,swing:0,nod:55,tilt:30,hair:50,lean:0,bounce:35,sway:25,hand:30,fx:45,punch:20},
- 'Boom bap':{bpm:90,snap:75,ghost:45,swing:60,nod:65,tilt:20,hair:60,lean:15,bounce:40,sway:20,hand:45,fx:55,punch:30},
- Hype:{bpm:128,snap:85,ghost:25,swing:0,nod:80,tilt:15,hair:80,lean:20,bounce:70,sway:15,hand:60,fx:80,punch:45},
- Headbang:{bpm:150,snap:100,ghost:0,swing:0,nod:100,tilt:5,hair:100,lean:35,bounce:90,sway:5,hand:20,fx:100,punch:70},
+ Chill:{bpm:78,snap:25,ghost:0,swing:0,nod:35,tilt:45,hair:40,lean:-10,neckSlide:20,neckStretch:0,bounce:15,sway:45,bodyLean:0,breath:40,hand:40,armSwing:30,armBend:30,shrug:0,legStep:20,knee:25,fx:25,punch:5},
+ Groove:{bpm:96,snap:60,ghost:0,swing:0,nod:55,tilt:30,hair:50,lean:0,neckSlide:0,neckStretch:0,bounce:35,sway:25,bodyLean:0,breath:20,hand:30,armSwing:40,armBend:40,shrug:10,legStep:30,knee:35,fx:45,punch:20},
+ 'Boom bap':{bpm:90,snap:75,ghost:45,swing:60,nod:65,tilt:20,hair:60,lean:15,neckSlide:0,neckStretch:35,bounce:40,sway:20,bodyLean:10,breath:10,hand:45,armSwing:45,armBend:55,shrug:30,legStep:35,knee:45,fx:55,punch:30},
+ Hype:{bpm:128,snap:85,ghost:25,swing:0,nod:80,tilt:15,hair:80,lean:20,neckSlide:0,neckStretch:20,bounce:70,sway:15,bodyLean:0,breath:0,hand:60,armSwing:70,armBend:70,shrug:45,legStep:55,knee:60,fx:80,punch:45},
+ Headbang:{bpm:150,snap:100,ghost:0,swing:0,nod:100,tilt:5,hair:100,lean:35,neckSlide:0,neckStretch:0,bounce:90,sway:5,bodyLean:20,breath:0,hand:20,armSwing:60,armBend:80,shrug:60,legStep:40,knee:70,fx:100,punch:70},
+ Egypt:{bpm:100,snap:40,ghost:0,swing:0,nod:15,tilt:0,hair:30,lean:0,neckSlide:90,neckStretch:0,bounce:15,sway:10,bodyLean:0,breath:10,hand:50,armSwing:25,armBend:60,shrug:20,legStep:15,knee:20,fx:50,punch:10},
 };
 $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${k}"></button>`).join('');
 $('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>setS(id,v))});
 
-const segs={feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'480',gfps:'16',facing:'front'};
+const segs={feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
 function setSeg(g,v,silent){segs[g]=v;$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
- if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
+ if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('vidRow').hidden=v!=='video';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
  if(g==='facing'&&!silent&&cur?.custom){cur.rig.facing=v;persistChar(cur)}
  if(!silent)saveSettings()}
 Object.keys(segs).forEach(g=>$(g).addEventListener('click',e=>{const b=e.target.closest('button');if(b?.dataset.v)setSeg(g,b.dataset.v)}));
@@ -251,7 +272,7 @@ function applyLang(){
  document.querySelectorAll('#presets button').forEach(b=>b.textContent=T[L].p[b.dataset.p]);
  $('lang').textContent=L==='he'?'EN':'עב';
  $('play').textContent=t(playing?'pause':'play');$('sound').textContent=t(soundOn?'soundOn':'soundOff');
- renderChars();
+ renderChars();renderLimbs();
 }
 $('lang').onclick=()=>{L=L==='he'?'en':'he';try{localStorage.setItem('hb.lang',L)}catch(e){}applyLang()};
 
@@ -261,8 +282,9 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
 
 // settings persistence (per viewer convenience)
-function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({S,segs,bgc:$('bgColor').value,acc:$('accent').value}))}catch(e){}}
+function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked}))}catch(e){}}
 ['bgColor','accent'].forEach(id=>$(id).addEventListener('input',saveSettings));
+['armOpp','legOpp'].forEach(id=>$(id).addEventListener('change',saveSettings));
 
 // ---------- transport ----------
 const togglePlay=()=>{playing=!playing;$('play').textContent=t(playing?'pause':'play')};
@@ -310,12 +332,18 @@ function boxBlur(a,w,h,r){ // 3-pass separable box blur on a Float32 alpha map
  }
  return a;
 }
-function raster(w,h,adds,subs,feather){
- const c=canvasOf(w,h),x=c.getContext('2d');x.fillStyle='#fff';
+function raster(W,H,k,o,feather){ // polygons and capsules (image px) -> Float32 mask at W x H
+ const c=canvasOf(W,H),x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.fillStyle=x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';
  const path=p=>{x.beginPath();p.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()};
- adds.forEach(path);x.globalCompositeOperation='destination-out';(subs||[]).forEach(path);
- const d=x.getImageData(0,0,w,h).data,a=new Float32Array(w*h);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]/255;
- return boxBlur(a,w,h,feather||0);
+ const cap=([p,q,w])=>{x.lineWidth=w;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0]+.01,q[1]);x.stroke()};
+ (o.adds||[]).forEach(path);(o.caps||[]).forEach(cap);
+ x.globalCompositeOperation='destination-out';(o.subs||[]).forEach(path);(o.capSubs||[]).forEach(cap);
+ const d=x.getImageData(0,0,W,H).data,a=new Float32Array(W*H);for(let i=0;i<a.length;i++)a[i]=d[i*4+3]/255;
+ return boxBlur(a,W,H,(feather||0)*k);
+}
+function sharpen(px,W,H,r,amt){ // unsharp mask on RGB after upscaling
+ const N=W*H,ch=new Float32Array(N);
+ for(let c=0;c<3;c++){for(let i=0;i<N;i++)ch[i]=px[i*4+c];boxBlur(ch,W,H,r);for(let i=0;i<N;i++){const v=px[i*4+c];px[i*4+c]=v+(v-ch[i])*amt}}
 }
 function removeBg(data,w,h,tol,clean,holes=true){
  const N=w*h,px=data;
@@ -351,21 +379,27 @@ function removeBg(data,w,h,tol,clean,holes=true){
  // average border colour (for the "colour" backdrop default)
  return pal[0];
 }
-function inpaint(data,w,h,hole){ // pull-push fill of hole pixels (keep-background mode)
- let lw=w,lh=h,R=new Float32Array(w*h),G=new Float32Array(w*h),B=new Float32Array(w*h),W=new Float32Array(w*h);
- for(let i=0;i<w*h;i++){const k=hole[i]>.5?0:1;W[i]=k;R[i]=data[i*4]*k;G[i]=data[i*4+1]*k;B[i]=data[i*4+2]*k}
- const lv=[{w:lw,h:lh,R,G,B,W}];
- while(lw>1||lh>1){const nw=Math.max(1,lw>>1),nh=Math.max(1,lh>>1),p=lv[lv.length-1],q={w:nw,h:nh,R:new Float32Array(nw*nh),G:new Float32Array(nw*nh),B:new Float32Array(nw*nh),W:new Float32Array(nw*nh)};
-  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){let r=0,g=0,b=0,ww=0;for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const sx=Math.min(p.w-1,x*2+dx),sy=Math.min(p.h-1,y*2+dy),j=sy*p.w+sx;r+=p.R[j];g+=p.G[j];b+=p.B[j];ww+=p.W[j]}
-   const j=y*nw+x;if(ww>0){q.R[j]=r/ww;q.G[j]=g/ww;q.B[j]=b/ww;q.W[j]=Math.min(1,ww)}}
-  // normalise stored colours as weighted again
-  for(let j=0;j<nw*nh;j++){q.R[j]*=q.W[j];q.G[j]*=q.W[j];q.B[j]*=q.W[j]}
-  lv.push(q);lw=nw;lh=nh}
- for(let k=lv.length-2;k>=0;k--){const p=lv[k],q=lv[k+1];
-  for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){const j=y*p.w+x,pj=Math.min(q.h-1,y>>1)*q.w+Math.min(q.w-1,x>>1),qw=q.W[pj]||1e-6,ww=p.W[j];
-   const cr=q.R[pj]/qw,cg=q.G[pj]/qw,cb=q.B[pj]/qw;
-   p.R[j]=p.R[j]+cr*(1-ww);p.G[j]=p.G[j]+cg*(1-ww);p.B[j]=p.B[j]+cb*(1-ww);p.W[j]=1}}
- for(let i=0;i<w*h;i++)if(hole[i]>.02){const a=Math.min(1,hole[i]*1.5);data[i*4]=data[i*4]*(1-a)+R[i]*a;data[i*4+1]=data[i*4+1]*(1-a)+G[i]*a;data[i*4+2]=data[i*4+2]*(1-a)+B[i]*a}
+function inpaint(data,w,h,hole){ // pull-push fill (premultiplied RGBA) of hole pixels from their surroundings
+ const N=w*h,mk=n=>[new Float32Array(n),new Float32Array(n),new Float32Array(n),new Float32Array(n),new Float32Array(n)];
+ let [R,G,B,A,Wt]=mk(N);
+ for(let i=0;i<N;i++){const k=hole[i]>.5?0:1,a=data[i*4+3]/255;Wt[i]=k;R[i]=data[i*4]*a*k;G[i]=data[i*4+1]*a*k;B[i]=data[i*4+2]*a*k;A[i]=data[i*4+3]*k}
+ const lv=[{w,h,R,G,B,A,W:Wt}];let lw=w,lh=h;
+ while(lw>1||lh>1){const nw=Math.max(1,lw>>1),nh=Math.max(1,lh>>1),p=lv[lv.length-1],[qR,qG,qB,qA,qW]=mk(nw*nh);
+  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){let r=0,g=0,b=0,a=0,ww=0;
+   for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const j=Math.min(p.h-1,y*2+dy)*p.w+Math.min(p.w-1,x*2+dx);r+=p.R[j];g+=p.G[j];b+=p.B[j];a+=p.A[j];ww+=p.W[j]}
+   const j=y*nw+x;if(ww>0){const m=Math.min(1,ww)/ww;qR[j]=r*m;qG[j]=g*m;qB[j]=b*m;qA[j]=a*m;qW[j]=Math.min(1,ww)}}
+  lv.push({w:nw,h:nh,R:qR,G:qG,B:qB,A:qA,W:qW});lw=nw;lh=nh}
+ for(let k=lv.length-2;k>=0;k--){const p=lv[k],q=lv[k+1],n=q.w*q.h,nR=new Float32Array(n),nG=new Float32Array(n),nB=new Float32Array(n),nA=new Float32Array(n);
+  for(let j=0;j<n;j++){const qw=q.W[j]||1e-6;nR[j]=q.R[j]/qw;nG[j]=q.G[j]/qw;nB[j]=q.B[j]/qw;nA[j]=q.A[j]/qw}
+  for(let y=0;y<p.h;y++){const fy=Math.min(q.h-1,Math.max(0,(y+.5)/2-.5)),y0=Math.floor(fy),y1=Math.min(q.h-1,y0+1),ty=fy-y0;
+   for(let x=0;x<p.w;x++){const j=y*p.w+x,f=1-p.W[j];if(f<=0){p.W[j]=1;continue}
+    const fx=Math.min(q.w-1,Math.max(0,(x+.5)/2-.5)),x0=Math.floor(fx),x1=Math.min(q.w-1,x0+1),tx=fx-x0;
+    const a=y0*q.w+x0,b=y0*q.w+x1,c=y1*q.w+x0,d=y1*q.w+x1,w00=(1-tx)*(1-ty),w10=tx*(1-ty),w01=(1-tx)*ty,w11=tx*ty;
+    p.R[j]+=(nR[a]*w00+nR[b]*w10+nR[c]*w01+nR[d]*w11)*f;p.G[j]+=(nG[a]*w00+nG[b]*w10+nG[c]*w01+nG[d]*w11)*f;
+    p.B[j]+=(nB[a]*w00+nB[b]*w10+nB[c]*w01+nB[d]*w11)*f;p.A[j]+=(nA[a]*w00+nA[b]*w10+nA[c]*w01+nA[d]*w11)*f;p.W[j]=1}}}
+ for(let i=0;i<N;i++)if(hole[i]>.02){const m=Math.min(1,hole[i]*1.5);let a=A[i]/255;a=a<.45?0:a>.8?1:(a-.45)/.35;a=a*a*(3-2*a);
+  const s=A[i]>1?255/A[i]:0;const o=i*4;
+  data[o]=data[o]*(1-m)+Math.min(255,R[i]*s)*m;data[o+1]=data[o+1]*(1-m)+Math.min(255,G[i]*s)*m;data[o+2]=data[o+2]*(1-m)+Math.min(255,B[i]*s)*m;data[o+3]=data[o+3]*(1-m)+a*255*m}
 }
 function layer(base,w,h,mask,mask2,invert2){
  const c=canvasOf(w,h),x=c.getContext('2d'),id=new ImageData(new Uint8ClampedArray(base),w,h),d=id.data;
@@ -382,43 +416,53 @@ function rigGeom(r){
  const hole=ellipsePts({cx:e.cx,cy:e.cy-e.ry*.14,rx:e.rx*1.05,ry:e.ry*1.02});
  return{...r,_head:head,_hair:hair,_hole:hole,_hf:Math.max(2,e.ry*.1),_hairPivot:[e.cx,hy]};
 }
+const along=(p,q,d)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[p[0]+dx/L*d,p[1]+dy/L*d]};
+const beyond=(p,q,d)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[q[0]+dx/L*d,q[1]+dy/L*d]};
 async function build(ch){
  const img=await loadImg(ch.src),w=img.naturalWidth,h=img.naturalHeight;
- const c=canvasOf(w,h),x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0);
- const id=x.getImageData(0,0,w,h),base=id.data,r=rigGeom(ch.rig),bgc=ch.rig.bg;
- let border=[16,16,24];
+ // work at up to 2x the picture's size, sharpened, so exports stay crisp
+ const k=Math.max(1,Math.min(2,1600/Math.max(w,h))),W=Math.round(w*k),H=Math.round(h*k);
+ const c=canvasOf(W,H),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(img,0,0,W,H);
+ const base=x.getImageData(0,0,W,H).data,r=rigGeom(ch.rig),bgc=ch.rig.bg,N=W*H;
+ if(k>1.15)sharpen(base,W,H,Math.round(k),.55);
  const keep=bgc.mode!=='remove';
- if(!keep)border=removeBg(base,w,h,bgc.tol,bgc.clean,bgc.holes!==false)||border;
- else{border=[base[0],base[1],base[2]]}
- // alpha bbox
- let x0=w,y0=h,x1=0,y1=0;for(let y=0;y<h;y+=2)for(let xx=0;xx<w;xx+=2)if(base[(y*w+xx)*4+3]>60){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
- if(x1<=x0){x0=0;y0=0;x1=w;y1=h}
- const headPts=r.head.poly||r._head,hairPts=r.hair?.poly||r._hair,holePts=r.hole?.poly||r._hole;
- const subs=r.headSub||[];
- const headM=raster(w,h,[headPts],subs,r.head.feather??r._hf);
- const hairM=raster(w,h,[hairPts],subs,(r.hair?.feather??(r._hf*1.6)));
- const holeM=raster(w,h,[holePts],null,r.hole?.feather??r._hf);
+ let border=[base[0],base[1],base[2]];
+ if(!keep)border=removeBg(base,W,H,bgc.tol,bgc.clean,bgc.holes!==false)||border;
+ let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=2)if(base[(y*W+xx)*4+3]>60){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<=x0){x0=0;y0=0;x1=W;y1=H}
+ x0/=k;y0/=k;x1/=k;y1/=k;
+ const headPts=r.head.poly||r._head,hairPts=r.hair?.poly||r._hair,holePts=r.hole?.poly||r._hole,subs=r.headSub||[];
+ const headM=raster(W,H,k,{adds:[headPts],subs},r.head.feather??r._hf);
+ const hairM=raster(W,H,k,{adds:[hairPts],subs},r.hair?.feather??(r._hf*1.6));
+ const holeM=raster(W,H,k,{adds:[holePts]},r.hole?.feather??r._hf);
  let handM=null,handHole=null;
- if(r.hand){handM=raster(w,h,[r.hand.poly],null,1);handHole=raster(w,h,[r.hand.hole||r.hand.poly],null,1)}
- let bodyData=base;
- const holeAll=new Float32Array(w*h);for(let i=0;i<w*h;i++)holeAll[i]=Math.max(holeM[i],handHole?handHole[i]:0);
- let bodyMask;
- if(keep){bodyData=new Uint8ClampedArray(base);inpaint(bodyData,w,h,holeAll);bodyMask=null}
- else bodyMask=holeAll;
- const hip=r.hip;
- let upper,lower=null;
- if(hip){const ramp=new Float32Array(w*h);for(let y=0;y<h;y++){const v=Math.min(1,Math.max(0,(hip.y+hip.f-y)/(2*hip.f)));ramp.fill(v,y*w,y*w+w)}
-  const top=new Float32Array(w*h),bot=new Float32Array(w*h);for(let i=0;i<w*h;i++){const b=bodyMask?1-bodyMask[i]:1;top[i]=b*ramp[i];bot[i]=b*Math.min(1,(1-ramp[i])*1.6)}
-  upper=layer(bodyData,w,h,top);lower=layer(bodyData,w,h,bot)}
- else upper=layer(bodyData,w,h,null,bodyMask,true);
- const headL=layer(base,w,h,headM),hairL=layer(base,w,h,hairM);
- const handL=handM?layer(base,w,h,handM):null;
+ if(r.hand){handM=raster(W,H,k,{adds:[r.hand.poly]},1);handHole=raster(W,H,k,{adds:[r.hand.hole||r.hand.poly]},1)}
+ // limbs: two capsules (upper and lower) per limb, rotated at their joints
+ const ls=ch.rig.limbScale||1,limbs=[],limbHole=new Float32Array(N);
+ for(const l of (r.limbs||[])){if(!l.on)continue;const P=l.pts,wA=(l.w[0]||l.w[1])*ls,wB=l.w[1]*ls;
+  const Bc=P.length>2?[P[1],beyond(P[1],P[2],wB*.45),wB]:[P[0],beyond(P[0],P[1],wB*.45),wB];
+  const Ac=P.length>2?[P[0],P[1],wA]:null;
+  const mB=raster(W,H,k,{caps:[Bc]},1.2),mA=Ac?raster(W,H,k,{caps:[Ac],capSubs:[Bc]},1.2):null;
+  for(let i=0;i<N;i++){const hm=1-headM[i];mB[i]*=hm;if(mA)mA[i]*=hm}
+  const hole=raster(W,H,k,{caps:Ac?[[along(P[0],P[1],wA*.4),P[1],wA],Bc]:[[along(P[0],P[1],wB*.4),Bc[1],wB]]},1.5);
+  for(let i=0;i<N;i++)if(hole[i]>limbHole[i])limbHole[i]=hole[i];
+  limbs.push({l,P,kind:l.kind,side:l.side,sign:l.sign??(l.side==='R'?-1:1),behind:!!l.behind,A:mA?layer(base,W,H,mA):null,B:layer(base,W,H,mB)})}
+ // the body, with what was under the limbs (and, without background removal, the head) filled in
+ const bodyData=new Uint8ClampedArray(base),fill=new Float32Array(N);let anyFill=false;
+ for(let i=0;i<N;i++){let v=limbHole[i]*base[i*4+3]/255;if(keep)v=Math.max(v,holeM[i],handHole?handHole[i]:0);fill[i]=v;if(v>.02)anyFill=true}
+ if(anyFill)inpaint(bodyData,W,H,fill);
+ let bodyMask=null;if(!keep){bodyMask=new Float32Array(N);for(let i=0;i<N;i++)bodyMask[i]=Math.max(holeM[i],handHole?handHole[i]:0)}
+ const hip=r.hip;let upper,lower=null;
+ if(hip){const top=new Float32Array(N),bot=new Float32Array(N);
+  for(let y=0;y<H;y++){const v=Math.min(1,Math.max(0,(hip.y+hip.f-y/k)/(2*hip.f)));for(let xx=0;xx<W;xx++){const i=y*W+xx,b=bodyMask?1-bodyMask[i]:1;top[i]=b*v;bot[i]=b*Math.min(1,(1-v)*1.6)}}
+  upper=layer(bodyData,W,H,top);lower=layer(bodyData,W,H,bot)}
+ else upper=layer(bodyData,W,H,null,bodyMask,true);
+ const headL=layer(base,W,H,headM),hairL=layer(base,W,H,hairM),handL=handM?layer(base,W,H,handM):null;
  let hb={x0:w,y0:h,x1:0,y1:0};(r.headBox?[[r.headBox[0],r.headBox[1]],[r.headBox[2],r.headBox[3]]]:headPts).forEach(([a,b])=>{hb.x0=Math.min(hb.x0,a);hb.x1=Math.max(hb.x1,a);hb.y0=Math.min(hb.y0,b);hb.y1=Math.max(hb.y1,b)});
  hb={x0:Math.max(x0,hb.x0),y0:Math.max(y0,hb.y0),x1:Math.min(x1,hb.x1),y1:Math.min(y1,hb.y1)};
- if(hb.x1-hb.x0<10)hb={x0:x0,y0:y0,x1:x1,y1:y0+(y1-y0)*.2};
- const headR=(hb.y1-hb.y0)/2;
- return{w,h,upper,lower,head:headL,hair:hairL,hand:handL,bbox:{x0,y0,x1,y1},hb,headR,border,keep,r,
-  neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot,img:keep?c:null};
+ if(hb.x1-hb.x0<10)hb={x0,y0,x1,y1:y0+(y1-y0)*.2};
+ return{w,h,k,upper,lower,head:headL,hair:hairL,hand:handL,limbs,bbox:{x0,y0,x1,y1},hb,headR:(hb.y1-hb.y0)/2,border,keep,r,
+  neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot};
 }
 
 // ---------- characters ----------
@@ -426,11 +470,36 @@ let chars=BUILTIN.map(b=>({...b,builtin:true})),L8=null,building=0;
 async function select(ch,{applyMotion=true}={}){
  cur=ch;document.querySelectorAll('#chars .ch[data-i]').forEach(b=>b.setAttribute('aria-pressed',chars[+b.dataset.i]===cur));
  $('rigCard').hidden=!ch.custom;
- if(ch.custom){$('bgRemove').checked=ch.rig.bg.mode==='remove';$('bgTol').value=ch.rig.bg.tol;$('bgClean').value=ch.rig.bg.clean;updBgO();setSeg('facing',ch.rig.facing,true);$('hipOn').checked=!!ch.rig.hip}
+ if(ch.custom){$('limbScale').value=Math.round((ch.rig.limbScale||1)*100);$('bgRemove').checked=ch.rig.bg.mode==='remove';$('bgTol').value=ch.rig.bg.tol;$('bgClean').value=ch.rig.bg.clean;updBgO();setSeg('facing',ch.rig.facing,true);$('hipOn').checked=!!ch.rig.hip}
  if(applyMotion){Object.entries(DEF).forEach(([id,v])=>{if(id!=='bpm'&&!['fx','punch'].includes(id))setS(id,v)});Object.entries(ch.motion||{}).forEach(([id,v])=>setS(id,v));if(ch.backdrop)setSeg('bd',ch.backdrop)}
+ renderLimbs();
  await rebuild();
  try{localStorage.setItem('hb.cur',ch.id)}catch(e){}
 }
+const LIMB_IDS={arm:['armL','armR'],leg:['legL','legR']};
+function defaultLimb(id){
+ const b=L8?.bbox||{x0:0,y0:0,x1:400,y1:800},Wd=b.x1-b.x0,Hd=b.y1-b.y0,cx=(b.x0+b.x1)/2,s=id.endsWith('L')?-1:1,arm=id.startsWith('arm');
+ const P=arm?[[cx+s*.17*Wd,b.y0+.24*Hd],[cx+s*.25*Wd,b.y0+.38*Hd],[cx+s*.28*Wd,b.y0+.5*Hd]]:[[cx+s*.09*Wd,b.y0+.53*Hd],[cx+s*.1*Wd,b.y0+.74*Hd],[cx+s*.1*Wd,b.y0+.92*Hd]];
+ return{id,kind:arm?'arm':'leg',side:id.endsWith('L')?'L':'R',pts:P,w:arm?[Hd*.055,Hd*.048]:[Hd*.075,Hd*.06],sign:s<0?1:-1,on:true};
+}
+function renderLimbs(){
+ if(!cur)return;
+ const ls=cur.rig.limbs||[];
+ ['arm','leg'].forEach(kind=>{
+  const ids=cur.custom?LIMB_IDS[kind]:ls.filter(l=>l.kind===kind).map(l=>l.id);
+  const box=$(kind+'List');box.innerHTML='';
+  if(!ids.length&&!(kind==='arm'&&cur.rig.hand)){box.innerHTML=`<span class="note" style="margin:0"></span>`;box.firstChild.textContent=t('noLimbs');return}
+  ids.forEach(id=>{const l=ls.find(q=>q.id===id);const lab=document.createElement('label');lab.className='check';
+   lab.innerHTML=`<input type="checkbox" data-limb="${id}"><span></span>`;lab.querySelector('span').textContent=t(id);lab.querySelector('input').checked=!!l?.on;box.appendChild(lab)});
+ });
+}
+document.querySelector('[data-pane=body]').addEventListener('change',e=>{
+ const id=e.target.dataset?.limb;if(!id||!cur)return;
+ cur.rig.limbs=cur.rig.limbs||[];let l=cur.rig.limbs.find(q=>q.id===id);
+ if(!l){l=defaultLimb(id);cur.rig.limbs.push(l)}
+ l.on=e.target.checked;rebuildSoon();
+ if(cur.custom&&l.on){startEdit()}
+});
 async function rebuild(){
  const ch=cur,my=++building;
  try{const l=await build(ch);if(my===building&&ch===cur){L8=l;sim.cam=null;exportSim=null}}catch(e){console.error(e);toast(t('badImg'))}
@@ -485,11 +554,12 @@ function autoRig(ch,srcCanvas){
  ch.motion=full?{float:0}:{bounce:20,sway:15};
 }
 $('autoRig').onclick=async()=>{if(!cur?.custom)return;const img=await loadImg(cur.src);const c=canvasOf(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,0,0);autoRig(cur,c);$('hipOn').checked=!!cur.rig.hip;persistChar(cur);rebuild()};
-const updBgO=()=>{$('bgTolO').textContent=$('bgTol').value;$('bgCleanO').textContent=$('bgClean').value;
- ['bgTol','bgClean'].forEach(id=>{const e=$(id);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')})};
+const updBgO=()=>{$('bgTolO').textContent=$('bgTol').value;$('bgCleanO').textContent=$('bgClean').value;$('limbScaleO').textContent=$('limbScale').value+'%';
+ ['bgTol','bgClean','limbScale'].forEach(id=>{const e=$(id);e.style.setProperty('--p',((e.value-e.min)/(e.max-e.min)*100)+'%')})};
 let rbT;const rebuildSoon=()=>{clearTimeout(rbT);rbT=setTimeout(()=>{persistChar(cur);rebuild()},180)};
 $('bgRemove').onchange=()=>{cur.rig.bg.mode=$('bgRemove').checked?'remove':'keep';rebuildSoon()};
 $('bgTol').oninput=()=>{cur.rig.bg.tol=+$('bgTol').value;updBgO();rebuildSoon()};
+$('limbScale').oninput=()=>{cur.rig.limbScale=+$('limbScale').value/100;updBgO();rebuildSoon()};
 $('bgClean').oninput=()=>{cur.rig.bg.clean=+$('bgClean').value;updBgO();rebuildSoon()};
 $('hipOn').onchange=()=>{const e=cur.rig.head.ellipse;cur.rig.hip=$('hipOn').checked?{y:Math.min((L8?.h||600)*.9,e.cy+e.ry*5),f:Math.max(6,e.ry*.25),x:e.cx}:null;rebuildSoon()};
 
@@ -507,13 +577,14 @@ function endEdit(){editing=false;$('stage').style.touchAction='';$('editHint').h
 $('editRig').onclick=startEdit;$('editDone').onclick=endEdit;
 function handles(){const r=cur.rig,e=r.head.ellipse,hy=r.hairY??(e.cy-e.ry*.35);const hs=[
  {k:'c',x:e.cx,y:e.cy},{k:'rx',x:e.cx+e.rx,y:e.cy},{k:'ry',x:e.cx,y:e.cy+e.ry},{k:'neck',x:r.neck[0],y:r.neck[1]},{k:'hair',x:e.cx-e.rx*.7,y:hy}];
- if(r.hip)hs.push({k:'hip',x:r.hip.x,y:r.hip.y});return hs}
+ if(r.hip)hs.push({k:'hip',x:r.hip.x,y:r.hip.y});
+ (r.limbs||[]).forEach((l,li)=>{if(l.on)l.pts.forEach((p,pi)=>hs.push({k:'limb',li,pi,x:p[0],y:p[1]}))});return hs}
 const toImg=(sx,sy)=>[(sx-view.ox)/view.s,(sy-view.oy)/view.s];
 const cv=$('cv');
 cv.addEventListener('pointerdown',e=>{if(!editing||!view)return;const b=cv.getBoundingClientRect(),sx=e.clientX-b.left,sy=e.clientY-b.top;
  let best=null,bd=26;handles().forEach(h=>{const d=Math.hypot(h.x*view.s+view.ox-sx,h.y*view.s+view.oy-sy);if(d<bd){bd=d;best=h}});
  if(!best){const[ix,iy]=toImg(sx,sy),el=cur.rig.head.ellipse;if(((ix-el.cx)/el.rx)**2+((iy-el.cy)/el.ry)**2<1)best={k:'c'}}
- if(best){drag={k:best.k,start:toImg(sx,sy),orig:JSON.parse(JSON.stringify(cur.rig))};cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+ if(best){drag={k:best.k,li:best.li,pi:best.pi,start:toImg(sx,sy),orig:JSON.parse(JSON.stringify(cur.rig))};cv.setPointerCapture(e.pointerId);e.preventDefault()}});
 cv.addEventListener('pointermove',e=>{if(!drag)return;const b=cv.getBoundingClientRect(),[ix,iy]=toImg(e.clientX-b.left,e.clientY-b.top),dx=ix-drag.start[0],dy=iy-drag.start[1],o=drag.orig,r=cur.rig,el=r.head.ellipse,oe=o.head.ellipse;
  if(drag.k==='c'){el.cx=oe.cx+dx;el.cy=oe.cy+dy;r.neck=[o.neck[0]+dx,o.neck[1]+dy];r.hairY=(o.hairY??oe.cy-oe.ry*.35)+dy}
  else if(drag.k==='rx')el.rx=Math.max(8,oe.rx+dx);
@@ -521,6 +592,7 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const b=cv.getBoundingClie
  else if(drag.k==='neck')r.neck=[o.neck[0]+dx,o.neck[1]+dy];
  else if(drag.k==='hair')r.hairY=Math.min(el.cy+el.ry*.5,(o.hairY??oe.cy-oe.ry*.35)+dy);
  else if(drag.k==='hip'){r.hip.y=o.hip.y+dy;r.hip.x=o.hip.x+dx}
+ else if(drag.k==='limb'){const q=o.limbs[drag.li].pts[drag.pi];r.limbs[drag.li].pts[drag.pi]=[q[0]+dx,q[1]+dy]}
  rebuildSoon()});
 const endDrag=()=>{if(drag){drag=null;rebuildSoon()}};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
@@ -535,14 +607,25 @@ function pose(sm,rest){ // everything the renderer needs for this instant
  const b=sm.beats,amt=rest?0:(reduce?.4:1),v=pulse(b)*amt,sw=Math.sin(Math.PI*b);
  const r=L8.r,R=L8.headR,face=r.facing||'front',nod=S.nod/100,lean=S.lean/50*amt;
  let hx=0,hy,hr,hs=1;
+ const slide=S.neckSlide/100*R*.13*Math.sin(Math.PI*b)*amt,stretch=S.neckStretch/100*R*.08*(.5-.5*Math.cos(2*Math.PI*b))*amt;
  if(face==='front'){hy=nod*v*R*.11+lean*R*.04;hs=1-nod*.035*v-Math.abs(lean)*.01;hr=S.tilt/100*6*Math.sin(Math.PI*b+.6)*amt+nod*1.2*v}
  else{const sg=face==='left'?-1:1;hy=nod*v*R*.045+lean*R*.02;hx=sg*nod*v*R*.015;hr=sg*(nod*5*v+lean*4)+S.tilt/100*5*Math.sin(Math.PI*b+.6)*amt}
- const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100;
+ hx+=slide;hy-=stretch;
+ const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100,br=S.breath/100*Math.sin(Math.PI*b/2)*amt;
  return{v,hx,hy,hr,hs,
   allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v),
-  allR:L8.r.hip?0:S.sway/100*2.2*sw*amt,
-  upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2:0,upS:1-B*.014*v,
+  allR:L8.r.hip?0:S.sway/100*2.2*sw*amt+S.bodyLean/50*3,
+  upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2+S.bodyLean/50*4:0,upS:(1-B*.014*v)*(1+br*.008),upSx:1+br*.012,
+  shrug:-S.shrug/100*R*.08*v,
   hand:S.hand/100*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
+}
+function limbAngles(lb,b,amt){ // [upper, lower] rotation in degrees
+ const arm=lb.kind==='arm',si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
+ const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;
+ let a,c;
+ if(arm){if(st==='pump'){a=-16*A*pv*on;c=-34*Bd*pv*on}else if(st==='wave'){a=10*A*Math.sin(ph);c=30*Bd*Math.sin(2*ph+.6)}else{a=14*A*Math.sin(ph);c=-20*Bd*(.5+.5*Math.sin(ph+.8))}}
+ else{if(st==='tap'){a=3*A*pv*on;c=-18*Bd*pv*on}else if(st==='kick'){const s=Math.max(0,Math.sin(ph))**2;a=16*A*s;c=-24*Bd*s}else{a=7*A*Math.sin(ph);c=-14*Bd*Math.max(0,Math.sin(ph))}}
+ return[a*lb.sign,c*lb.sign];
 }
 function step(sm,dt,rate){
  sm.beats+=dt*rate;
@@ -590,6 +673,13 @@ function camTarget(W,H,close){
  else{cx=(b.x0+b.x1)/2;cy=(b.y0+b.y1)/2;bw=(b.x1-b.x0)*1.12;bh=(b.y1-b.y0)*1.12}
  const s=Math.min(W/bw,H/bh);return{s,cx,cy};
 }
+let ssCanvas=null;
+function drawHQ(x,W,H,sm,o,ss){ // supersampled render, then a high-quality downscale
+ if(ss<=1){draw(x,W,H,sm,o);return}
+ const bw=W*ss,bh=H*ss;if(!ssCanvas||ssCanvas.width!==bw||ssCanvas.height!==bh)ssCanvas=canvasOf(bw,bh);
+ draw(ssCanvas.getContext('2d'),bw,bh,sm,o);
+ x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(ssCanvas,0,0,W,H);
+}
 function draw(x,W,H,sm,o){
  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
  if(!L8){x.fillStyle='#000';x.fillRect(0,0,W,H);return}
@@ -608,19 +698,33 @@ function draw(x,W,H,sm,o){
  if(S.shadow>0&&!L8.keep&&bd!=='sky'){const lift=Math.max(0,-p.allY);x.globalAlpha=S.shadow/100*.5*Math.max(.3,1-lift/(fw*.4));x.fillStyle='#000';x.beginPath();x.ellipse((bb.x0+bb.x1)/2,bb.y1-fw*.01,fw*.38*(1-p.v*.04),fw*.05,0,0,7);x.fill();x.globalAlpha=1}
  const r=L8.r,cx=(bb.x0+bb.x1)/2,cy=(bb.y0+bb.y1)/2;
  x.translate(0,p.allY);x.translate(cx,cy);x.rotate(p.allR*Math.PI/180);x.translate(-cx,-cy);
- if(L8.lower)x.drawImage(L8.lower,0,0);
+ const di=cnv=>x.drawImage(cnv,0,0,L8.w,L8.h);
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ const rot=(pt,deg)=>{x.translate(pt[0],pt[1]);x.rotate(deg*Math.PI/180);x.translate(-pt[0],-pt[1])};
+ const drawLimb=lb=>{const ang=limbAngles(lb,b,o.rest?0:(reduce?.4:1));x.save();if(lb.kind==='arm'&&p.shrug)x.translate(0,p.shrug);
+  if(lb.A){rot(lb.P[0],ang[0]);di(lb.A);rot(lb.P[1],ang[1]);di(lb.B)}else{rot(lb.P[0],ang[0]*.5+ang[1]);di(lb.B)}x.restore()};
+ const limbsOf=(kind,behind)=>L8.limbs.filter(l=>l.kind===kind&&l.behind===behind).forEach(drawLimb);
+ if(r.hip)limbsOf('leg',true);
+ if(L8.lower)di(L8.lower);
+ if(r.hip)limbsOf('leg',false);
  x.save();
- if(r.hip){const px=r.hip.x,py=r.hip.y;x.translate(px,py);x.rotate(p.upR*Math.PI/180);x.scale(1,p.upS);x.translate(-px,-py)}
- const drawHand=()=>{if(!L8.hand)return;const[hx,hy]=r.hand.pivot;x.save();x.translate(hx,hy);x.rotate(p.hand*Math.PI/180);x.translate(-hx,-hy);x.drawImage(L8.hand,0,0);x.restore()};
+ if(r.hip){const px=r.hip.x,py=r.hip.y;x.translate(px,py);x.rotate(p.upR*Math.PI/180);x.scale(p.upSx,p.upS);x.translate(-px,-py)}
+ else{const px=(bb.x0+bb.x1)/2,py=bb.y1;x.translate(px,py);x.scale(p.upSx,p.upS);x.translate(-px,-py)}
+ const drawHand=()=>{if(!L8.hand)return;const[hx,hy]=r.hand.pivot;x.save();x.translate(hx,hy);x.rotate(p.hand*Math.PI/180);x.translate(-hx,-hy);if(lbShrug())x.translate(0,p.shrug);di(L8.hand);x.restore()};
+ const lbShrug=()=>!!p.shrug;
  const drawHead=()=>{const[nx,ny]=L8.neck;x.save();x.translate(p.hx,p.hy);x.translate(nx,ny);x.rotate(p.hr*Math.PI/180);x.scale(1,p.hs);x.translate(-nx,-ny);
-  x.drawImage(L8.head,0,0);
+  di(L8.head);
   const Hh=S.hair/100,hs=sm.hs,ly=(hs.y-p.hy)*Hh,la=(hs.a-p.hr)*Hh,sq=Math.max(-.08,Math.min(.08,ly/L8.headR*.25)),[qx,qy]=L8.hairPivot;
-  x.translate(0,ly*.45);x.translate(qx,qy);x.rotate(la*1.3*Math.PI/180);x.scale(1-sq*.5,1+sq);x.translate(-qx,-qy);x.drawImage(L8.hair,0,0);x.restore()};
+  x.translate(0,ly*.45);x.translate(qx,qy);x.rotate(la*1.3*Math.PI/180);x.scale(1-sq*.5,1+sq);x.translate(-qx,-qy);di(L8.hair);x.restore()};
  const drawNeck=()=>{const nf=r.neckFill;if(!nf)return;const g=x.createLinearGradient(0,nf.y0,0,nf.y1);g.addColorStop(0,nf.c0);g.addColorStop(1,nf.c1);x.fillStyle=g;x.beginPath();nf.poly.forEach(([a,c],i)=>i?x.lineTo(a,c):x.moveTo(a,c));x.fill()};
+ if(!r.hip)limbsOf('leg',true);
+ limbsOf('arm',true);
  if(r.hand?.behind)drawHand();
  if(r.headBehind){drawNeck();drawHead()}
- x.drawImage(L8.upper,0,0);
+ di(L8.upper);
+ if(!r.hip)limbsOf('leg',false);
  if(!r.headBehind)drawHead();
+ limbsOf('arm',false);
  if(r.hand&&!r.hand.behind)drawHand();
  x.restore();
  // rig editor overlay
@@ -628,9 +732,11 @@ function draw(x,W,H,sm,o){
   x.setTransform(1,0,0,1,0,0);const rr=cur.rig,e=rr.head.ellipse,S2=v=>v*sc;
   x.lineWidth=2;x.strokeStyle='#ffd23f';x.setLineDash([8,6]);x.beginPath();x.ellipse(e.cx*sc+ox,e.cy*sc+oy,S2(e.rx),S2(e.ry),0,0,7);x.stroke();
   const hy2=rr.hairY??(e.cy-e.ry*.35);x.strokeStyle='#8a6cff';x.beginPath();x.moveTo((e.cx-e.rx*1.2)*sc+ox,hy2*sc+oy);x.lineTo((e.cx+e.rx*1.2)*sc+ox,hy2*sc+oy);x.stroke();
+  (rr.limbs||[]).forEach(l=>{if(!l.on)return;x.strokeStyle='#ffffffcc';x.lineWidth=2;x.beginPath();l.pts.forEach(([a,c],i)=>i?x.lineTo(a*sc+ox,c*sc+oy):x.moveTo(a*sc+ox,c*sc+oy));x.stroke();
+   x.strokeStyle='#ffffff55';x.lineWidth=Math.max(2,l.w[1]*(rr.limbScale||1)*sc);x.lineCap='round';x.stroke();x.lineCap='butt';x.lineWidth=2});
   if(rr.hip){x.strokeStyle='#4fe3b0';x.beginPath();x.moveTo(0,rr.hip.y*sc+oy);x.lineTo(W,rr.hip.y*sc+oy);x.stroke()}
   x.setLineDash([]);
-  handles().forEach(h=>{x.fillStyle=h.k==='neck'?'#ff6b7a':h.k==='hair'?'#8a6cff':h.k==='hip'?'#4fe3b0':'#ffd23f';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.arc(h.x*sc+ox,h.y*sc+oy,h.k==='c'?9:8,0,7);x.fill();x.stroke()});
+  handles().forEach(h=>{x.fillStyle=h.k==='neck'?'#ff6b7a':h.k==='hair'?'#8a6cff':h.k==='hip'?'#4fe3b0':h.k==='limb'?['#ffffff','#7fd8ff','#ff9f43'][h.pi+(cur.rig.limbs[h.li].pts.length<3?1:0)]:'#ffd23f';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.arc(h.x*sc+ox,h.y*sc+oy,h.k==='c'?9:8,0,7);x.fill();x.stroke()});
  }
 }
 
@@ -673,7 +779,7 @@ $('go').onclick=async()=>{
  if(!L8)return;status('');cancelFlag=false;
  const f=segs.fmt;
  try{
-  if(f==='png'){const[w,h]=frameSize(1600);const c=canvasOf(w,h),s2={...sim,hs:{...sim.hs},cam:null};draw(c.getContext('2d'),w,h,s2,{bd:segs.bd,cam:segs.cam,snapCam:true});
+  if(f==='png'){const[w,h]=frameSize(2400);const c=canvasOf(w,h),s2={...sim,hs:{...sim.hs},cam:null};drawHQ(c.getContext('2d'),w,h,s2,{bd:segs.bd,cam:segs.cam,snapCam:true},1.5);
    const blob=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(fileBase()+'.png',blob)}
   else if(f==='gif')await exportGif();
   else await exportVideo();
@@ -689,22 +795,24 @@ async function exportGif(){
  for(let i=0;i<n*2;i++)step(sm,dt,rate);sm.beats=0;
  const frames=[];
  status(t('rendering'));
- for(let i=0;i<n;i++){if(cancelFlag)throw new Error(t('declined'));draw(x,w,h,sm,{bd:segs.bd,cam:segs.cam,snapCam:true});frames.push(x.getImageData(0,0,w,h).data);step(sm,dt,rate);
+ const ss=segs.gq==='normal'?1:2;
+ for(let i=0;i<n;i++){if(cancelFlag)throw new Error(t('declined'));drawHQ(x,w,h,sm,{bd:segs.bd,cam:segs.cam,snapCam:true},ss);frames.push(x.getImageData(0,0,w,h).data);step(sm,dt,rate);
   if(i%4===0){prog(i/n*.4);await new Promise(r=>setTimeout(r))}}
  status(t('encoding'));
- const blob=await encodeGif(frames,w,h,Math.max(2,Math.round(100/fps)),segs.bd==='clear',p=>prog(.4+p*.6));
+ const blob=await encodeGif(frames,w,h,Math.max(2,Math.round(100/fps)),segs.bd==='clear',p=>prog(.4+p*.6),{dither:segs.gq==='max',samples:segs.gq==='normal'?60000:150000});
  prog(1);await saveFile(fileBase()+'.gif',blob);prog(null);
 }
 async function exportVideo(){
- const[w,h]=frameSize(segs.aspect==='square'?1080:1280);
+ const hi=segs.vres==='1080',vf=+segs.vfps;
+ const[w,h]=frameSize(segs.aspect==='square'?(hi?1080:720):(hi?1920:1280));
  const c=canvasOf(w,h);
  if(!c.captureStream||!window.MediaRecorder){status(t('noRec'),true);return}
  const types=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
  const mime=types.find(m=>MediaRecorder.isTypeSupported(m));if(!mime){status(t('noRec'),true);return}
  const ext=mime.startsWith('video/mp4')?'mp4':'webm';
- const stream=c.captureStream(30);
+ const stream=c.captureStream(vf);
  if(soundOn&&ac){recDest=recDest||ac.createMediaStreamDestination();master.connect(recDest);recDest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
- const mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6}),chunks=[];
+ const mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:(hi?16e6:8e6)*(vf>30?1.5:1)}),chunks=[];
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
  const rate=S.bpm/60*+segs.feel,secs=+segs.len/rate;
  if(!playing)togglePlay();
@@ -723,9 +831,9 @@ async function exportVideo(){
 function recFrame(dt){rec.t+=dt;rec.frame(dt);prog(Math.min(1,rec.t/rec.secs));if(rec.t>=rec.secs)rec.stop(false)}
 
 // GIF encoder: median-cut palette + LZW
-async function encodeGif(frames,w,h,delay,transparent,onp){
+async function encodeGif(frames,w,h,delay,transparent,onp,opt={}){
  const cap=transparent?255:256,samp=[];
- const stepS=Math.max(1,Math.floor(frames.length*w*h/60000));
+ const stepS=Math.max(1,Math.floor(frames.length*w*h/(opt.samples||60000)));
  let k=0;for(const f of frames)for(let i=0;i<w*h;i+=stepS){if(f[i*4+3]>=128)samp.push((f[i*4]<<16)|(f[i*4+1]<<8)|f[i*4+2]);k++}
  if(!samp.length)samp.push(0);
  let boxes=[samp];
@@ -743,7 +851,9 @@ async function encodeGif(frames,w,h,delay,transparent,onp){
  B(0x21,0xFF,11,...'NETSCAPE2.0'.split('').map(c=>c.charCodeAt(0)),3,1,0,0,0);
  const idx=new Uint8Array(w*h);
  for(let fi=0;fi<frames.length;fi++){const f=frames[fi];
-  for(let i=0;i<w*h;i++)idx[i]=(transparent&&f[i*4+3]<128)?TI:near(f[i*4],f[i*4+1],f[i*4+2]);
+  if(opt.dither){for(let y=0,i=0;y<h;y++)for(let xx=0;xx<w;xx++,i++){if(transparent&&f[i*4+3]<128){idx[i]=TI;continue}const d=(BAYER[(y&3)*4+(xx&3)]/16-.47)*14;
+    idx[i]=near(Math.max(0,Math.min(255,f[i*4]+d)),Math.max(0,Math.min(255,f[i*4+1]+d)),Math.max(0,Math.min(255,f[i*4+2]+d)))}}
+  else for(let i=0;i<w*h;i++)idx[i]=(transparent&&f[i*4+3]<128)?TI:near(f[i*4],f[i*4+1],f[i*4+2]);
   B(0x21,0xF9,4,transparent?(2<<2)|1:(1<<2),delay&255,delay>>8,transparent?TI:0,0);
   B(0x2C,0,0,0,0);W16(w);W16(h);B(0);
   lzw(idx,out);
@@ -752,6 +862,7 @@ async function encodeGif(frames,w,h,delay,transparent,onp){
  B(0x3B);
  return new Blob([new Uint8Array(out)],{type:'image/gif'});
 }
+const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function lzw(idx,out){
  const minSize=8,clear=256,eoi=257;out.push(minSize);
  let size=minSize+1,next=eoi+1,dict=new Map(),cur=0,bits=0,block=[];
@@ -771,7 +882,7 @@ function lzw(idx,out){
 
 // ---------- boot ----------
 (async()=>{
- try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo}}catch(e){}
  setSeg('fmt',segs.fmt,true);
  applyLang();
  // small thumbnails of the built-ins, made once
