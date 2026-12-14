@@ -1,0 +1,272 @@
+<title>Flying headbop rig</title>
+<meta name="claude:search" content="An interactive head-bop animation of the supplied flying comic superhero illustration, rigged in SVG from the original artwork so it looks exactly like the image. Sliders control tempo, nod intensity, snap, head tilt, hair flutter, hover float, body tilt, back-arm pump, ghost nods, swing and speed lines, with presets, tap tempo, an optional drum beat and three backdrops. Looks like a comic-book sky stage with a blue and yellow control panel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday toy, comic-book loud
+   IDEA a comic panel in flight: the hero hovers in a sky, the mixer is a costume-coloured control deck
+   PICTURE the rigged hero, cut from the original pixels, bopping and hovering full height
+   COLOUR sky blue #2fb4e9, suit yellow #f6c938, ink black #0b0d12, panel #10141c
+   TYPE Bangers (comic lettering) + Inter
+   LAYOUT laptop: stage left 58%, mixer right; phone: stage on top, sticky, mixer below */
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#10141c;--line:#263043;--ink:#eef3fa;--mute:#9aa6ba;--acc:#2fb4e9;--yel:#f6c938}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);height:100%}
+.stage{position:relative;overflow:hidden;background:#000}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;z-index:2;background:#0b0d12d9;border:2px solid #000;border-radius:10px;padding:6px 12px}
+.bpm{font:400 clamp(30px,4vw,44px)/1 Bangers,Impact,sans-serif;letter-spacing:.02em;color:var(--yel);font-variant-numeric:tabular-nums}
+.bpm small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.dots{display:flex;gap:6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#2a3346}
+.dots i.on{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.dots i.on:first-child{background:var(--yel);box-shadow:0 0 8px var(--yel)}
+.mixer{background:var(--panel);border-left:3px solid #000;overflow-y:auto;padding:22px max(4vw,16px,env(safe-area-inset-right,0px)) 28px max(28px,3vw)}
+h1{font:400 clamp(34px,3.6vw,46px)/1 Bangers,Impact,sans-serif;letter-spacing:.03em;margin:0 0 6px;color:var(--yel)}
+.sub{color:var(--mute);margin:0 0 18px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+button{font:600 14px Inter,sans-serif;color:var(--ink);background:#18202d;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+button.primary{background:var(--yel);border-color:var(--yel);color:#111;min-width:96px}
+button[aria-pressed=true]{background:#123a52;border-color:var(--acc);color:#fff}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;min-width:52px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#04121b}
+.group{border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+.group h2{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 6px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 3.6em;align-items:center;column-gap:12px;padding:5px 0}
+.ctl label{font-weight:600;font-size:14px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--yel);font-size:14px;white-space:nowrap}
+.ctl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#273044 var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc) var(--p,50%),#273044 var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--yel);border:3px solid #000;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--yel);border:3px solid #000}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+kbd{font:600 12px Inter,sans-serif;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+@media(max-width:820px){
+ html,body{height:auto}
+ .app{grid-template-columns:1fr;height:auto}
+ .stage{position:sticky;top:0;height:min(60svh,580px);z-index:3}
+ .mixer{border-left:0;border-top:3px solid #000;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media(max-width:420px){.cols{grid-template-columns:1fr}}
+</style>
+
+<div class="app">
+ <div class="stage" id="stage">
+  <div class="hud"><div class="bpm" id="bpmBig">104<small>BPM</small></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div>
+  <svg id="svg" viewBox="-40 -30 800 1110" preserveAspectRatio="xMidYMid meet" aria-label="Animated flying hero bopping its head">
+   <defs>
+    <image id="src" width="720" height="1051" href="__IMG__"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b8fd6"/><stop offset=".6" stop-color="#5fcdf3"/><stop offset="1" stop-color="#c8f0ff"/></linearGradient>
+    <pattern id="checker" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fbfbfb"/><rect width="20" height="20" fill="#f3f3f3"/><rect x="20" y="20" width="20" height="20" fill="#f3f3f3"/></pattern>
+    <radialGradient id="dark" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#1d2a44"/><stop offset="1" stop-color="#05070c"/></radialGradient>
+    <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="soft2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="6"/></filter>
+    <mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1051"><rect width="720" height="1051" fill="#fff"/><path id="pHeadHole" fill="#000" filter="url(#soft)"/><path id="pArmHole" fill="#000"/></mask>
+    <mask id="mHead" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1051"><path id="pHead" fill="#fff" filter="url(#soft)"/></mask>
+    <mask id="mHair" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1051"><path id="pHair" fill="#fff" filter="url(#soft2)"/></mask>
+    <mask id="mArm" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="1051"><path class="pArm" fill="#fff"/></mask>
+   </defs>
+   <g id="backdrop">
+    <rect id="bgSky" x="-600" y="-600" width="2000" height="2300" fill="url(#sky)"/>
+    <g id="clouds" fill="#fff" opacity=".85"></g>
+    <rect id="bgChecker" x="-600" y="-600" width="2000" height="2300" fill="url(#checker)" style="display:none"/>
+    <rect id="bgDark" x="-600" y="-600" width="2000" height="2300" fill="url(#dark)" style="display:none"/>
+   </g>
+   <g id="lines" stroke="#fff" stroke-linecap="round" opacity="0"></g>
+   <g id="all">
+    <g id="arm"><use href="#src" mask="url(#mArm)"/></g>
+    <use href="#src" mask="url(#mBody)"/>
+    <g id="head">
+     <use href="#src" mask="url(#mHead)"/>
+     <g id="hair"><use href="#src" mask="url(#mHair)"/></g>
+    </g>
+   </g>
+  </svg>
+ </div>
+
+ <div class="mixer">
+  <h1>Flying headbop</h1>
+  <p class="sub">Your drawing cut into head, hair, back arm and body layers, hovering and nodding to the beat.</p>
+  <div class="row">
+   <button class="primary" id="play" aria-pressed="true">Pause</button>
+   <button id="tap">Tap tempo</button>
+   <button id="sound" aria-pressed="false">Beat sound off</button>
+   <button id="reset">Reset</button>
+  </div>
+  <div class="row">
+   <div class="seg" role="group" aria-label="Time feel" id="feel">
+    <button data-v="0.5" aria-pressed="false">Half</button><button data-v="1" aria-pressed="true">Normal</button><button data-v="2" aria-pressed="false">Double</button>
+   </div>
+   <div class="seg" role="group" aria-label="Camera" id="cam">
+    <button data-v="full" aria-pressed="true">Full</button><button data-v="close" aria-pressed="false">Close-up</button>
+   </div>
+  </div>
+  <div class="row">
+   <div class="seg" role="group" aria-label="Backdrop" id="bg">
+    <button data-v="sky" aria-pressed="true">Sky</button><button data-v="checker" aria-pressed="false">Original</button><button data-v="dark" aria-pressed="false">Night</button>
+   </div>
+  </div>
+  <div class="row" id="presets"></div>
+  <div class="group"><h2>Rhythm</h2><div class="cols" id="gRhythm"></div></div>
+  <div class="group"><h2>Head</h2><div class="cols" id="gHead"></div></div>
+  <div class="group"><h2>Body</h2><div class="cols" id="gBody"></div></div>
+  <p class="note"><kbd>Space</kbd> play or pause · <kbd>T</kbd> tap tempo. Every pixel of the hero comes from your image; only its layers move.</p>
+ </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// Regions in image pixels (720 × 1051)
+const head=[[160,0],[480,0],[480,148],[432,158],[398,178],[368,214],[348,262],[300,266],[262,258],[236,244],[218,232],[170,160],[150,90]];
+const lift=13; // body keeps a band of neck under the head's soft edge
+const headHole=head.map(([x,y])=>[x,y>140?y-lift:y]);
+const hair=[[150,0],[480,0],[480,70],[420,78],[380,86],[330,96],[280,104],[240,112],[200,122],[150,120]];
+const arm=[[512,228],[545,238],[585,290],[628,340],[640,410],[612,465],[604,525],[570,534],[516,528],[512,486],[544,424],[548,392],[524,362],[510,300]];
+const d=a=>'M'+a.map(p=>p.join(',')).join(' L')+' Z';
+$('pHead').setAttribute('d',d(head));
+$('pHeadHole').setAttribute('d',d(headHole));
+$('pHair').setAttribute('d',d(hair));
+// body keeps a strip where the arm tucks under the shoulder, so pumping never opens a gap
+$('pArmHole').setAttribute('d',d(arm.map(([x,y])=>(x<530&&y<380)?[x+14,y]:[x,y])));
+document.querySelectorAll('.pArm').forEach(p=>p.setAttribute('d',d(arm)));
+
+// clouds and speed lines (seeded)
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const clouds=[];
+for(let i=0;i<7;i++){const x=-300+rnd()*1300,y=-200+rnd()*1300,s=.6+rnd()*1.1;clouds.push({x,y,s,sp:.4+rnd()*.8});
+ $('clouds').insertAdjacentHTML('beforeend',`<g><ellipse cx="0" cy="0" rx="${70*s}" ry="${26*s}"/><ellipse cx="${-40*s}" cy="${-10*s}" rx="${38*s}" ry="${28*s}"/><ellipse cx="${30*s}" cy="${-18*s}" rx="${44*s}" ry="${34*s}"/></g>`)}
+const cg=[...$('clouds').children];
+const lines=[];
+for(let i=0;i<22;i++){const x=-60+rnd()*840,len=80+rnd()*220,w=1.5+rnd()*3.5;lines.push({x,len,o:rnd()});
+ $('lines').insertAdjacentHTML('beforeend',`<line x1="${x.toFixed(0)}" x2="${x.toFixed(0)}" stroke-width="${w.toFixed(1)}"/>`)}
+const lg=[...$('lines').children];
+
+const C=[
+ ['gRhythm','bpm','Tempo',60,180,1,104,v=>v+' bpm'],
+ ['gRhythm','snap','Snap',0,100,1,60,v=>v+'%'],
+ ['gRhythm','ghost','Ghost nods',0,100,1,0,v=>v+'%'],
+ ['gRhythm','swing','Swing',0,100,1,0,v=>v+'%'],
+ ['gHead','nod','Intensity',0,100,1,55,v=>v+'%'],
+ ['gHead','tilt','Head tilt',0,100,1,30,v=>v+'%'],
+ ['gHead','hair','Hair flutter',0,100,1,50,v=>v+'%'],
+ ['gHead','lean','Look down',-50,50,1,0,v=>v],
+ ['gBody','float','Hover float',0,100,1,45,v=>v+'%'],
+ ['gBody','sway','Body tilt',0,100,1,30,v=>v+'%'],
+ ['gBody','arm','Arm pump',0,100,1,35,v=>v+'%'],
+ ['gBody','speed','Speed lines',0,100,1,40,v=>v+'%'],
+];
+const S={},defaults={};
+C.forEach(([g,id,lab,mn,mx,st,def,fmt])=>{
+ defaults[id]=def;
+ $(g).insertAdjacentHTML('beforeend',`<div class="ctl"><label for="s-${id}">${lab}</label><output id="o-${id}"></output><input type="range" id="s-${id}" min="${mn}" max="${mx}" step="${st}" value="${def}"></div>`);
+ const el=$('s-'+id);
+ const upd=()=>{S[id]=+el.value;$('o-'+id).textContent=fmt(S[id]);el.style.setProperty('--p',((S[id]-mn)/(mx-mn)*100)+'%');if(id==='bpm')$('bpmBig').firstChild.nodeValue=S[id]};
+ el.addEventListener('input',upd);upd();
+});
+const set=(id,v)=>{const el=$('s-'+id);el.value=v;el.dispatchEvent(new Event('input'))};
+const P={
+ Cruise:{bpm:80,snap:25,ghost:0,swing:0,nod:35,tilt:45,hair:40,lean:-10,float:70,sway:45,arm:25,speed:20},
+ Groove:{bpm:104,snap:60,ghost:0,swing:0,nod:55,tilt:30,hair:50,lean:0,float:45,sway:30,arm:35,speed:40},
+ 'Boom bap':{bpm:90,snap:75,ghost:45,swing:60,nod:65,tilt:20,hair:60,lean:15,float:35,sway:20,arm:55,speed:35},
+ Hype:{bpm:128,snap:85,ghost:25,swing:0,nod:80,tilt:15,hair:80,lean:20,float:55,sway:20,arm:70,speed:75},
+ Headbang:{bpm:150,snap:100,ghost:0,swing:0,nod:100,tilt:5,hair:100,lean:30,float:30,sway:10,arm:90,speed:100},
+};
+$('presets').innerHTML=Object.keys(P).map(k=>`<button data-p="${k}">${k}</button>`).join('');
+$('presets').addEventListener('click',e=>{const k=e.target.dataset.p;if(k)Object.entries(P[k]).forEach(([id,v])=>set(id,v))});
+
+let feel=1,cam='full',bg='sky';
+const setSeg=(g,v)=>{$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ if(g==='feel')feel=+v;else if(g==='cam')cam=v;else{bg=v;const sh=(id,on)=>$(id).style.display=on?'':'none';sh('bgSky',v==='sky');sh('clouds',v==='sky');sh('bgChecker',v==='checker');sh('bgDark',v==='dark');$('lines').setAttribute('stroke',v==='checker'?'#0b0d12':'#fff')}};
+['feel','cam','bg'].forEach(g=>$(g).addEventListener('click',e=>{if(e.target.dataset.v)setSeg(g,e.target.dataset.v)}));
+$('reset').onclick=()=>{Object.entries(defaults).forEach(([id,v])=>set(id,v));setSeg('feel','1');setSeg('cam','full');setSeg('bg','sky')};
+
+let playing=true;
+const togglePlay=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-pressed',playing)};
+$('play').onclick=togglePlay;
+let taps=[];
+const tap=()=>{const t=performance.now();taps=taps.filter(x=>t-x<2500);taps.push(t);if(taps.length>1){const dd=(taps[taps.length-1]-taps[0])/(taps.length-1);set('bpm',Math.max(60,Math.min(180,Math.round(60000/dd))))}};
+$('tap').onclick=tap;
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.code!=='Space')return;if(e.code==='Space'){e.preventDefault();togglePlay()}else if(e.key==='t'||e.key==='T')tap()});
+
+// drum machine (needs a click)
+let ac=null,soundOn=false,lastSched=-1,nb=null,beats=0;
+$('sound').onclick=()=>{
+ try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+ soundOn=!soundOn;$('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent=soundOn?'Beat sound on':'Beat sound off';lastSched=Math.floor(beats*2);
+};
+const noiseBuf=()=>{const b=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return b};
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)}
+function noise(t,dur,freq,vol,type){nb=nb||noiseBuf();const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;f.type=type;f.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(ac.destination);s.start(t);s.stop(t+dur+.02)}
+const swingPoint=()=>.5+S.swing/100*.17;
+function schedule(bn,bps){
+ if(!soundOn||!ac||!playing)return;
+ const horizon=bn+.12*bps*feel;
+ for(let h=lastSched+1;h<=Math.floor(horizon*2);h++){
+  const half=h%2,beat=Math.floor(h/2),pos=beat+(half?swingPoint():0),dt=(pos-bn)/(bps*feel);
+  if(dt<-.02){lastSched=h;continue}
+  const t=ac.currentTime+Math.max(0,dt);
+  if(!half){const b=((beat%4)+4)%4;kick(t);if(b%2)noise(t,.18,1800,.5,'bandpass');noise(t,.05,7000,.12,'highpass')}
+  else{noise(t,.04,8000,.09,'highpass');if(S.ghost>40&&beat%4===3)kick(t)}
+  lastSched=h;
+ }
+}
+
+// motion
+const attack=f=>{const a=.36-S.snap/100*.3;return f<a?Math.sin(f/a*Math.PI/2):Math.pow(1-(f-a)/(1-a),2)};
+function pulse(b){const f=b-Math.floor(b),sp=swingPoint();let v=attack(f);if(S.ghost>0&&f>=sp)v=Math.max(v,attack((f-sp)/(1-sp)*.9)*S.ghost/100*.55);return v}
+let last=performance.now(),clock=0;
+const hs={y:0,vy:0,a:0,va:0};
+const vb={x:-40,y:-30,w:800,h:1110};
+const tr=(el,s)=>el.setAttribute('transform',s);
+const dots=[...$('dots').children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HX=360,HY=250; // neck pivot
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ const bps=S.bpm/60;
+ if(playing){beats+=dt*bps*feel;clock+=dt}
+ schedule(beats,bps);
+ const amt=reduce?.4:1,v=pulse(beats)*amt,sw=Math.sin(Math.PI*beats),nod=S.nod/100,lean=S.lean/50;
+ // head: chin drops (counter-clockwise about the neck) and the head dips
+ const hy=nod*6*v+lean*3;
+ const hr=-(nod*5*v+lean*4)+S.tilt/100*5*Math.sin(Math.PI*beats+.6)*amt;
+ tr($('head'),`translate(${(-nod*2*v).toFixed(2)} ${hy.toFixed(2)}) rotate(${hr.toFixed(2)} ${HX} ${HY})`);
+ // hair follow-through: damped spring chasing the head
+ hs.vy+=(120*(hy-hs.y)-9*hs.vy)*dt;hs.y+=hs.vy*dt;hs.va+=(120*(hr-hs.a)-9*hs.va)*dt;hs.a+=hs.va*dt;
+ const H=S.hair/100,ly=(hs.y-hy)*H,la=(hs.a-hr)*H,sq=Math.max(-.06,Math.min(.06,ly*.012));
+ tr($('hair'),`translate(0 ${(ly*.4).toFixed(2)}) rotate(${(la*1.2).toFixed(2)} 300 110) translate(300 110) scale(1 ${(1+sq).toFixed(4)}) translate(-300 -110)`);
+ // whole hero: hover float + beat dip + tilt
+ const F=S.float/100;
+ const fy=F*16*Math.sin(clock*1.6)*amt+F*6*v;
+ const br=S.sway/100*3*sw*amt+lean*1.5;
+ tr($('all'),`translate(0 ${fy.toFixed(2)}) rotate(${br.toFixed(2)} 400 520)`);
+ // back arm pumps from the shoulder
+ const A=S.arm/100;
+ tr($('arm'),`rotate(${(A*(-7*v+3*Math.sin(Math.PI*beats-.8))*amt).toFixed(2)} 522 246)`);
+ // clouds drift down past (we fly up) and speed lines streak
+ const Sp=S.speed/100,rise=clock*(30+Sp*160);
+ cg.forEach((g,i)=>{const c=clouds[i];const y=((c.y+rise*c.sp)%1500+1500)%1500-300;g.setAttribute('transform',`translate(${c.x.toFixed(0)} ${y.toFixed(0)})`)});
+ lg.forEach((l,i)=>{const L=lines[i];const y=((L.o*1400+rise*2.2)%1400)-200;l.setAttribute('y1',y.toFixed(0));l.setAttribute('y2',(y+L.len).toFixed(0))});
+ $('lines').setAttribute('opacity',(Sp*(.25+.45*v)).toFixed(3));
+ // camera
+ const T=cam==='close'?{x:120,y:-20,w:440,h:440}:{x:-40,y:-30,w:800,h:1110};
+ const e=1-Math.pow(.001,dt);
+ for(const q in vb)vb[q]+=(T[q]-vb[q])*e;
+ $('svg').setAttribute('viewBox',`${vb.x.toFixed(2)} ${vb.y.toFixed(2)} ${vb.w.toFixed(2)} ${vb.h.toFixed(2)}`);
+ const bi=((Math.floor(beats)%4)+4)%4;
+ dots.forEach((dd,i)=>dd.classList.toggle('on',i===bi&&pulse(beats)>.25));
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
