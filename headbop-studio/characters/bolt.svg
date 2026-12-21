@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" width="900" height="1500">
+<defs>
+ <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#43e0cd"/><stop offset=".7" stop-color="#22b3a3"/><stop offset="1" stop-color="#168a7e"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#f7f9fc"/><stop offset=".72" stop-color="#dde3ec"/><stop offset="1" stop-color="#b7c1cf"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2033"/><stop offset="1" stop-color="#0c0e18"/></linearGradient>
+</defs>
+<g stroke="#1b1d2b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <!-- legs -->
+ <g id="legL">
+  <path d="M255 600 L252 745" stroke="#1b1d2b" stroke-width="62"/><path d="M255 600 L252 745" stroke="#4a5266" stroke-width="48"/>
+  <path d="M252 745 L250 868" stroke="#1b1d2b" stroke-width="58"/><path d="M252 745 L250 868" stroke="#4a5266" stroke-width="44"/>
+  <circle cx="252" cy="745" r="25" fill="#ffcf3f"/>
+  <path d="M282 862 L212 862 Q176 864 172 900 L172 918 L290 918 Z" fill="#ff5d73"/>
+  <path d="M172 904 L290 904" stroke-width="5"/><path d="M200 880 L240 880" stroke="#fff" stroke-width="6"/>
+ </g>
+ <g id="legR">
+  <path d="M345 600 L348 745" stroke="#1b1d2b" stroke-width="62"/><path d="M345 600 L348 745" stroke="#4a5266" stroke-width="48"/>
+  <path d="M348 745 L350 868" stroke="#1b1d2b" stroke-width="58"/><path d="M348 745 L350 868" stroke="#4a5266" stroke-width="44"/>
+  <circle cx="348" cy="745" r="25" fill="#ffcf3f"/>
+  <path d="M318 862 L388 862 Q424 864 428 900 L428 918 L310 918 Z" fill="#ff5d73"/>
+  <path d="M310 904 L428 904" stroke-width="5"/><path d="M360 880 L400 880" stroke="#fff" stroke-width="6"/>
+ </g>
+ <!-- pelvis -->
+ <rect x="218" y="585" width="164" height="38" rx="14" fill="#3a4152"/>
+ <!-- arms -->
+ <g id="armL">
+  <path d="M207 418 L166 522" stroke="#1b1d2b" stroke-width="56"/><path d="M207 418 L166 522" stroke="#4a5266" stroke-width="42"/>
+  <path d="M166 522 L154 615" stroke="#1b1d2b" stroke-width="52"/><path d="M166 522 L154 615" stroke="#4a5266" stroke-width="38"/>
+  <circle cx="166" cy="522" r="21" fill="#ffcf3f"/>
+  <path d="M130 618 Q124 660 150 664 Q182 666 182 630 Q182 608 158 606 Q134 606 130 618 Z" fill="url(#metal)"/>
+  <path d="M178 628 Q196 626 194 642" fill="none"/>
+ </g>
+ <g id="armR">
+  <path d="M393 418 L434 522" stroke="#1b1d2b" stroke-width="56"/><path d="M393 418 L434 522" stroke="#4a5266" stroke-width="42"/>
+  <path d="M434 522 L446 615" stroke="#1b1d2b" stroke-width="52"/><path d="M434 522 L446 615" stroke="#4a5266" stroke-width="38"/>
+  <circle cx="434" cy="522" r="21" fill="#ffcf3f"/>
+  <path d="M470 618 Q476 660 450 664 Q418 666 418 630 Q418 608 442 606 Q466 606 470 618 Z" fill="url(#metal)"/>
+  <path d="M422 628 Q404 626 406 642" fill="none"/>
+ </g>
+ <!-- torso -->
+ <rect x="196" y="380" width="208" height="222" rx="42" fill="url(#body)"/>
+ <path d="M214 392 Q300 372 386 392" fill="none" stroke="#7af0e2" stroke-width="6"/>
+ <rect x="234" y="424" width="132" height="98" rx="16" fill="url(#screen)"/>
+ <g stroke="none">
+  <rect x="250" y="476" width="14" height="32" rx="3" fill="#7cf0ff"/><rect x="270" y="456" width="14" height="52" rx="3" fill="#ffcf3f"/>
+  <rect x="290" y="440" width="14" height="68" rx="3" fill="#ff5d73"/><rect x="310" y="462" width="14" height="46" rx="3" fill="#ffcf3f"/>
+  <rect x="330" y="482" width="14" height="26" rx="3" fill="#7cf0ff"/>
+ </g>
+ <rect x="196" y="560" width="208" height="26" fill="#1f6f68"/>
+ <rect x="282" y="560" width="36" height="26" fill="#ffcf3f"/>
+ <circle cx="207" cy="414" r="29" fill="#ffcf3f"/><circle cx="393" cy="414" r="29" fill="#ffcf3f"/>
+ <!-- neck -->
+ <rect x="272" y="344" width="56" height="44" fill="#4a5266"/>
+ <path d="M272 360 L328 360 M272 374 L328 374" stroke-width="5"/>
+ <!-- antenna -->
+ <path d="M300 122 L300 70"/><circle cx="300" cy="58" r="17" fill="#ffcf3f"/><circle cx="294" cy="52" r="5" fill="#fff" stroke="none"/>
+ <!-- head -->
+ <rect x="186" y="160" width="228" height="196" rx="50" fill="url(#metal)"/>
+ <rect x="212" y="196" width="176" height="122" rx="32" fill="url(#screen)"/>
+ <rect x="244" y="228" width="32" height="46" rx="16" fill="#7cf0ff" stroke="none"/><rect x="324" y="228" width="32" height="46" rx="16" fill="#7cf0ff" stroke="none"/>
+ <circle cx="254" cy="240" r="6" fill="#fff" stroke="none"/><circle cx="334" cy="240" r="6" fill="#fff" stroke="none"/>
+ <path d="M262 290 Q300 318 338 290" fill="none" stroke="#7cf0ff" stroke-width="8"/>
+ <ellipse cx="236" cy="294" rx="11" ry="7" fill="#ff5d73" stroke="none" opacity=".75"/><ellipse cx="364" cy="294" rx="11" ry="7" fill="#ff5d73" stroke="none" opacity=".75"/>
+ <circle cx="206" cy="336" r="5" fill="#b7c1cf"/><circle cx="394" cy="336" r="5" fill="#b7c1cf"/>
+ <!-- headphones -->
+ <path d="M178 258 Q176 120 300 116 Q424 120 422 258" fill="none" stroke="#1b1d2b" stroke-width="30"/>
+ <path d="M178 258 Q176 120 300 116 Q424 120 422 258" fill="none" stroke="#8a6cff" stroke-width="16"/>
+ <rect x="156" y="212" width="42" height="86" rx="18" fill="#8a6cff"/><rect x="402" y="212" width="42" height="86" rx="18" fill="#8a6cff"/>
+ <rect x="164" y="226" width="12" height="58" rx="6" fill="#b9a6ff" stroke="none"/><rect x="424" y="226" width="12" height="58" rx="6" fill="#6a4fe0" stroke="none"/>
+</g>
+</svg>

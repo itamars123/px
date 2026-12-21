@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1000" width="900" height="1500">
+<defs>
+ <linearGradient id="hood" x1="0" x2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".7" stop-color="#ff7a45"/><stop offset="1" stop-color="#e2592b"/></linearGradient>
+ <linearGradient id="jean" x1="0" x2="1"><stop offset="0" stop-color="#5677c4"/><stop offset="1" stop-color="#34508f"/></linearGradient>
+ <radialGradient id="skin" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#e0a576"/><stop offset="1" stop-color="#b9784a"/></radialGradient>
+</defs>
+<g stroke="#2a1b1f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <!-- legs (jeans) -->
+ <g id="legL">
+  <path d="M258 605 L252 745" stroke="#2a1b1f" stroke-width="66"/><path d="M258 605 L252 745" stroke="#4a68b2" stroke-width="52"/>
+  <path d="M252 745 L250 862" stroke="#2a1b1f" stroke-width="62"/><path d="M252 745 L250 862" stroke="#4a68b2" stroke-width="48"/>
+  <path d="M236 700 Q248 712 262 700" fill="none" stroke="#34508f" stroke-width="5"/>
+  <path d="M284 856 L214 856 Q176 860 172 898 L172 918 L292 918 Z" fill="#fff"/>
+  <path d="M172 904 L292 904" stroke-width="6"/><path d="M204 874 L250 868 M208 888 L254 880" stroke="#ff5d73" stroke-width="7"/>
+ </g>
+ <g id="legR">
+  <path d="M342 605 L348 745" stroke="#2a1b1f" stroke-width="66"/><path d="M342 605 L348 745" stroke="#4a68b2" stroke-width="52"/>
+  <path d="M348 745 L350 862" stroke="#2a1b1f" stroke-width="62"/><path d="M348 745 L350 862" stroke="#4a68b2" stroke-width="48"/>
+  <path d="M338 700 Q352 712 364 700" fill="none" stroke="#34508f" stroke-width="5"/>
+  <path d="M316 856 L386 856 Q424 860 428 898 L428 918 L308 918 Z" fill="#fff"/>
+  <path d="M308 904 L428 904" stroke-width="6"/><path d="M396 874 L350 868 M392 888 L346 880" stroke="#ff5d73" stroke-width="7"/>
+ </g>
+ <path d="M214 590 L386 590 L392 636 L208 636 Z" fill="url(#jean)"/>
+ <!-- arms (sleeves) -->
+ <g id="armL">
+  <path d="M212 420 L172 522" stroke="#2a1b1f" stroke-width="58"/><path d="M212 420 L172 522" stroke="#ff8a52" stroke-width="44"/>
+  <path d="M172 522 L160 606" stroke="#2a1b1f" stroke-width="54"/><path d="M172 522 L160 606" stroke="#ff8a52" stroke-width="40"/>
+  <path d="M140 600 L182 606" stroke-width="16" stroke="#2a1b1f"/><path d="M141 600 L181 606" stroke-width="6" stroke="#e2592b"/>
+  <circle cx="158" cy="630" r="24" fill="url(#skin)"/>
+ </g>
+ <g id="armR">
+  <path d="M388 420 L428 522" stroke="#2a1b1f" stroke-width="58"/><path d="M388 420 L428 522" stroke="#ff8a52" stroke-width="44"/>
+  <path d="M428 522 L440 606" stroke="#2a1b1f" stroke-width="54"/><path d="M428 522 L440 606" stroke="#ff8a52" stroke-width="40"/>
+  <path d="M460 600 L418 606" stroke-width="16" stroke="#2a1b1f"/><path d="M459 600 L419 606" stroke-width="6" stroke="#e2592b"/>
+  <circle cx="442" cy="630" r="24" fill="url(#skin)"/>
+ </g>
+ <!-- hoodie -->
+ <path d="M206 412 Q206 378 244 374 L356 374 Q394 378 394 412 L400 600 Q300 618 200 600 Z" fill="url(#hood)"/>
+ <path d="M244 516 L356 516 L368 578 L232 578 Z" fill="#e8652f"/>
+ <path d="M300 520 L300 578" stroke-width="5"/>
+ <path d="M286 392 L282 452 M314 392 L318 452" stroke="#fff" stroke-width="6"/>
+ <circle cx="282" cy="456" r="5" fill="#fff"/><circle cx="318" cy="456" r="5" fill="#fff"/>
+ <!-- neck and hood collar -->
+ <rect x="280" y="336" width="40" height="44" fill="#b9784a"/>
+ <path d="M236 382 Q300 352 364 382 Q300 404 236 382 Z" fill="#e8652f"/>
+ <!-- headphones round the neck -->
+ <path d="M238 368 Q300 410 362 368" fill="none" stroke="#2a1b1f" stroke-width="24"/>
+ <path d="M238 368 Q300 410 362 368" fill="none" stroke="#ffcf3f" stroke-width="12"/>
+ <circle cx="236" cy="364" r="20" fill="#ffcf3f"/><circle cx="364" cy="364" r="20" fill="#ffcf3f"/>
+ <!-- head -->
+ <ellipse cx="218" cy="268" rx="18" ry="24" fill="url(#skin)"/><ellipse cx="382" cy="268" rx="18" ry="24" fill="url(#skin)"/>
+ <ellipse cx="300" cy="262" rx="84" ry="96" fill="url(#skin)"/>
+ <!-- hair -->
+ <g fill="#2b1d1a">
+  <circle cx="232" cy="200" r="46"/><circle cx="262" cy="156" r="52"/><circle cx="306" cy="140" r="56"/>
+  <circle cx="350" cy="158" r="50"/><circle cx="374" cy="204" r="42"/><circle cx="300" cy="196" r="52" stroke="none"/>
+ </g>
+ <path d="M226 214 Q262 196 300 206 Q340 194 376 216" fill="none" stroke="#2a1b1f" stroke-width="7"/>
+ <g stroke="none" fill="#4a3530"><circle cx="262" cy="140" r="12"/><circle cx="312" cy="120" r="10"/><circle cx="352" cy="146" r="9"/></g>
+ <!-- face -->
+ <path d="M256 236 Q272 226 288 234 M312 234 Q328 226 344 236" fill="none" stroke-width="6"/>
+ <ellipse cx="272" cy="262" rx="15" ry="17" fill="#fff"/><ellipse cx="328" cy="262" rx="15" ry="17" fill="#fff"/>
+ <circle cx="275" cy="265" r="8" fill="#2a1b1f" stroke="none"/><circle cx="331" cy="265" r="8" fill="#2a1b1f" stroke="none"/>
+ <circle cx="278" cy="261" r="3" fill="#fff" stroke="none"/><circle cx="334" cy="261" r="3" fill="#fff" stroke="none"/>
+ <path d="M296 282 Q300 292 306 286" fill="none" stroke-width="5"/>
+ <path d="M274 306 Q300 332 326 306 Z" fill="#8b2b2b"/><path d="M282 310 Q300 316 318 310" fill="none" stroke="#fff" stroke-width="5"/>
+ <ellipse cx="252" cy="296" rx="12" ry="7" fill="#ff7a7a" stroke="none" opacity=".55"/><ellipse cx="348" cy="296" rx="12" ry="7" fill="#ff7a7a" stroke="none" opacity=".55"/>
+</g>
+</svg>

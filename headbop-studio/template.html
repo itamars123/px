@@ -10,14 +10,28 @@
    COLOUR stage black #07060c, ink #f1eff8, accent electric violet #8a6cff, beat yellow #ffd23f
    TYPE Rubik 900 for display, Rubik for text (Hebrew and Latin in one family)
    LAYOUT laptop: stage 60% left, tabbed desk right; phone: sticky stage on top, desk below */
-:root{color-scheme:dark;--bg:#07060c;--panel:#110f1a;--card:#1a1726;--line:#2b2740;--ink:#f1eff8;--mute:#a19cba;--acc:#8a6cff;--hot:#ffd23f;--bad:#ff6b7a}
+:root{color-scheme:dark;--bg:#07060c;--panel:#110f1a;--card:#1a1726;--line:#2b2740;--ink:#f1eff8;--mute:#a19cba;--acc:#8a6cff;--hot:#ffd23f;--bad:#ff6b7a;--press:#2b2160;--glass:#07060cd9;--onacc:#fff;--onhot:#120f00;--val:var(--hot);--stage:#000}
+:root[data-skin=sunset]{--bg:#0f0807;--panel:#1a0f0e;--card:#271715;--line:#43261f;--ink:#fff3ee;--mute:#cfaaa0;--acc:#ff6b4a;--hot:#ffd166;--press:#5a2416;--glass:#0f0807d9}
+:root[data-skin=ocean]{--bg:#03111a;--panel:#071d27;--card:#0c2a36;--line:#164454;--ink:#eafcff;--mute:#8fbac6;--acc:#14b8cc;--hot:#ffe066;--press:#0b4552;--glass:#03111ad9;--onacc:#03111a}
+:root[data-skin=lime]{--bg:#080f07;--panel:#0f1a0d;--card:#172615;--line:#283f22;--ink:#f1fbe9;--mute:#a7c09b;--acc:#6fcf3f;--hot:#ffd23f;--press:#244a14;--glass:#080f07d9;--onacc:#081006}
+:root[data-skin=candy]{--bg:#140812;--panel:#200e1c;--card:#2c1427;--line:#4a2343;--ink:#fff0fb;--mute:#d2a6c7;--acc:#ff4fa3;--hot:#7ef0ff;--press:#5c1842;--glass:#140812d9;--onhot:#04141a}
+:root[data-skin=light]{color-scheme:light;--bg:#ece9f4;--panel:#ffffff;--card:#f4f2fa;--line:#dcd6ea;--ink:#1b1728;--mute:#625b78;--acc:#6a4cf0;--hot:#f2b705;--press:#e6e0ff;--glass:#ffffffe6;--val:#8a5a00;--onhot:#1b1400}
+:root[data-skin=light] button[aria-pressed=true]{color:var(--ink)}
+:root[data-skin=light] .seg button[aria-pressed=true]{color:#fff}
+.skins{display:flex;gap:6px;align-items:center}
+.skins button{width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.skins button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--acc)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 .app{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr);height:100%}
 .stage{position:relative;overflow:hidden;background:#000}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.zoomui{position:absolute;inset-inline-start:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;direction:ltr;z-index:2}
+.zoomui button{min-height:36px;min-width:36px;padding:0 10px;background:#07060ccc;border-color:#ffffff26;font-weight:700}
+@media (max-width:640px){.zoomui{gap:3px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}.zoomui button{min-height:30px;min-width:30px;padding:0 7px;font-size:12px;opacity:.85}}
 .hud{position:absolute;inset-inline-start:max(14px,env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px;background:#07060ccc;border:1px solid #ffffff1f;border-radius:12px;padding:6px 12px;pointer-events:none;direction:ltr}
 .bpm{font:900 30px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums}
 .bpm small{font-size:12px;font-weight:500;color:var(--mute);margin-left:4px}
@@ -27,8 +41,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-u
 .dots i.on:first-child{background:var(--hot);box-shadow:0 0 10px var(--hot)}
 .stagebar{position:absolute;inset-inline:max(14px,env(safe-area-inset-left,0px)) max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:none}
 .stagebar>*{pointer-events:auto}
-.drop{position:absolute;inset:12px;border:3px dashed var(--hot);border-radius:18px;display:grid;place-items:center;background:#07060cd9;font:900 24px Rubik,sans-serif;color:var(--hot);text-align:center;padding:20px}
-.edithint{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;max-width:min(320px,60%);background:#07060ce6;border:1px solid var(--hot);border-radius:12px;padding:8px 12px;font-size:13px}
+.drop{position:absolute;inset:12px;border:3px dashed var(--hot);border-radius:18px;display:grid;place-items:center;background:var(--glass);font:900 24px Rubik,sans-serif;color:var(--hot);text-align:center;padding:20px}
+.edithint{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:14px;max-width:min(320px,60%);background:var(--glass);border:1px solid var(--hot);border-radius:12px;padding:8px 12px;font-size:13px}
 .desk{background:var(--panel);border-inline-start:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
 .top{padding:18px max(18px,2.4vw) 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 h1{font:900 clamp(28px,2.6vw,36px)/1.05 Rubik,sans-serif;letter-spacing:-.02em;margin:0}
@@ -43,31 +57,31 @@ button,select{font:500 14px Rubik,sans-serif;color:var(--ink);background:var(--c
 button:hover:not(:disabled){border-color:var(--acc)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;min-width:96px}
-.hotbtn{background:var(--hot);border-color:var(--hot);color:#120f00;font-weight:700}
-button[aria-pressed=true]{background:#2b2160;border-color:var(--acc);color:#fff}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700;min-width:96px}
+.hotbtn{background:var(--hot);border-color:var(--hot);color:var(--onhot);font-weight:700}
+button[aria-pressed=true]{background:var(--press);border-color:var(--acc);color:#fff}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
 .seg button{border:0;border-radius:0;background:transparent;min-width:56px}
-.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 h2{font:700 13px Rubik,sans-serif;color:var(--mute);margin:16px 0 8px}
 h2:first-child{margin-top:0}
 .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .ch{position:relative;aspect-ratio:3/4;border-radius:12px;border:2px solid var(--line);background:#0b0a12 center/contain no-repeat;padding:0;overflow:hidden}
 .ch[aria-pressed=true]{border-color:var(--hot);background-color:#0b0a12}
-.ch span{position:absolute;inset-inline:0;bottom:0;background:#07060cd9;font-size:12px;padding:3px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch span{position:absolute;inset-inline:0;bottom:0;background:var(--glass);font-size:12px;padding:3px 6px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch.add{display:grid;place-items:center;font:900 34px Rubik,sans-serif;color:var(--hot);border-style:dashed;background:none}
 .ch.add span{font-size:12px;font-weight:500;color:var(--ink)}
-.del{position:absolute;top:4px;inset-inline-end:4px;min-height:28px;width:28px;padding:0;border-radius:8px;font-size:16px;line-height:1;background:#07060ccc}
+.del{position:absolute;top:4px;inset-inline-end:4px;min-height:28px;width:28px;padding:0;border-radius:8px;font-size:16px;line-height:1;background:var(--glass)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;padding:4px 0}
 .ctl label{font-weight:500;font-size:14px}
-.ctl output{font-variant-numeric:tabular-nums;color:var(--hot);font-size:14px;white-space:nowrap;direction:ltr}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--val);font-size:14px;white-space:nowrap;direction:ltr}
 .ctl input{grid-column:1/-1}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to var(--dir,right),var(--acc) var(--p,50%),#2b2740 var(--p,50%))}
-input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to var(--dir,right),var(--acc) var(--p,50%),#2b2740 var(--p,50%))}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to var(--dir,right),var(--acc) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(to var(--dir,right),var(--acc) var(--p,50%),var(--line) var(--p,50%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--acc);margin-top:-7px}
 input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
 [dir=rtl] input[type=range]{--dir:left}
@@ -79,7 +93,7 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
 .modes button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:58px;padding:8px 12px;text-align:start}
 .modes button b{font-weight:700;font-size:14px}.modes button small{color:var(--mute);font-size:12px;line-height:1.3}
-.modes button[aria-pressed=true]{background:#2b2160;border-color:var(--hot)}
+.modes button[aria-pressed=true]{background:var(--press);border-color:var(--hot)}
 .parts{display:grid;gap:6px}
 .part{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
 [dir=rtl] .part{padding:6px 12px 6px 6px}
@@ -87,12 +101,12 @@ input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-rad
 .part .seg button{min-width:0;padding:0 10px;min-height:38px;font-size:13px}
 .hideadv .adv{display:none!important}
 @media(max-width:420px){.part{grid-template-columns:1fr}}
-.bar{height:10px;border-radius:5px;background:#2b2740;overflow:hidden;margin-top:12px}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--hot))}
 .status{font-size:14px;margin-top:8px;min-height:21px}
 .status.err{color:var(--bad)}
 kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 5px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1f1b30;border:1px solid var(--acc);border-radius:12px;padding:10px 16px;z-index:20;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card);border:1px solid var(--acc);border-radius:12px;padding:10px 16px;z-index:20;max-width:calc(100% - 32px)}
 @media(max-width:860px){
  html,body{height:auto}
  .app{grid-template-columns:1fr;height:auto}
@@ -107,7 +121,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
 <div class="app">
  <div class="stage" id="stage">
   <canvas id="cv" aria-label="Animated character"></canvas>
-  <div class="hud"><div class="bpm"><span id="bpmBig">96</span><small>BPM</small></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="zoomui" id="zoomui"><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset zoom">100%</button><button id="zIn" aria-label="Zoom in">+</button></div>
   <div class="edithint" id="editHint" hidden data-t="editHint"></div>
   <div class="stagebar" id="editBar" hidden><button class="hotbtn" id="editDone" data-t="done"></button></div>
   <div class="drop" id="drop" hidden data-t="dropHere"></div>
@@ -116,7 +130,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
  <div class="desk" id="desk">
   <div class="top">
    <div><h1 data-t="title"></h1><p class="sub" data-t="sub"></p></div>
-   <button class="lang" id="lang">EN</button>
+   <div class="row" style="margin:0;flex-wrap:wrap;justify-content:flex-end"><div class="skins" id="skins" role="group"></div><button class="hotbtn" id="install" hidden data-t="install"></button><button class="lang" id="lang">EN</button></div>
   </div>
   <div class="transport">
    <button class="primary" id="play" data-t="pause"></button>
@@ -221,6 +235,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
 </div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="__THREE_SRC__"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -230,11 +245,11 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 // ---------- language ----------
 const T={
 he:{title:'סטודיו הד-בופ',sub:'בחרו דמות או העלו תמונה משלכם, כוונו את הקצב והורידו את האנימציה.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
-tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה.',
+tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה ולא עולות לשום שרת. בולט ומיקה הם דמויות מקוריות של הסטודיו.',
 rigTitle:'כוונון הדמות שהעליתם',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכי טוב עובד עם תמונה על רקע אחיד (לבן, שחור או משבצות). אם הרקע מסובך, כבו את "הסר רקע".',
 editHint:'גררו את העיגול על הראש, את הידיות כדי לשנות גודל, את הנקודה האדומה לצוואר, את הקווים לשיער ולמותניים, ואת נקודות הגפיים למפרקים.',done:'סיום',dropHere:'שחררו כאן כדי להוסיף את התמונה',
-half:'חצי',normal:'רגיל',double:'כפול',soundT:'מוזיקה',sndSong:'השיר שלי',songPick:'בחרו שיר מהמחשב',songEarly:'התנועה מאחרת',songLate:'התנועה מקדימה',songRedo:'זהה קצב מחדש',songBpm:'קצב שזוהה: ',songLoading:'מנתח את השיר...',songBad:'לא הצלחתי לקרוא את הקובץ הזה כשיר. נסו MP3.',songNote:'אפשר לשמור צליל מטיק טוק או שיר שיש לכם אליו זכויות כקובץ (MP3), ולבחור אותו כאן. הקצב והפעימות מזוהים אוטומטית והדמות זזה בדיוק לפי השיר. אם הקצב יצא כפול או חצי, תקנו עם סליידר הטמפו או "הקש קצב". השיר נשאר רק בדפדפן שלכם ונכנס להורדת וידאו.',sndFunk:'פאנק',sndBoom:'בום באפ',sndDisco:'דיסקו',sndSimple:'תופים בלבד',soundNote:'המוזיקה נוצרת בזמן אמת ומסונכרנת לנענוע: תופים, בס סלאפ וקלאבינט עם וואו. הסווינג משנה גם את הגרוב. נכנסת גם להורדת וידאו (ל-GIF אין צליל).',modeT:'מצב תנועה',partsT:'איברים שזזים',advanced:'הגדרות מתקדמות',editPts:'כוונון נקודות',autoPlace:'מקם מחדש',lv0:'כבוי',lv1:'עדין',lv2:'רגיל',lv3:'חזק',handPart:'כף יד / זרוע אחורית',notFound:'לא נמצא בתמונה. הדליקו כדי להוסיף ולמקם ידנית.',badPlace:'הנקודות לא יושבות על האיבר. לחצו על "כוונון נקודות" וגררו אותן, או בחרו "עדין".',limbAdded:'נוספו איברים במיקום משוער. אם משהו נראה לא טוב, לחצו על "כוונון נקודות".',custom:'מותאם אישית',customD:'ההגדרות שלכם',mHead:'ראש בלבד',mHeadD:'רק הראש והשיער. הכי בטוח לכל תמונה.',mGroove:'ראש וגוף',mGrooveD:'נענוע עם קפיצה ונדנוד של הגוף.',mDance:'ריקוד',mDanceD:'כל הגוף: ידיים ורגליים בעדינות.',mWave:'נפנוף',mWaveD:'יד אחת מנופפת, השאר רגוע.',mJump:'קפיצות',mJumpD:'קופץ על כל פעימה.',mWalk:'הליכה במקום',mWalkD:'רגליים וידיים מתחלפות.',mIdle:'מנוחה',mIdleD:'נשימה ומבט לצדדים, איטי.',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
+half:'חצי',normal:'רגיל',double:'כפול',soundT:'מוזיקה',sndSong:'השיר שלי',songPick:'בחרו שיר מהמחשב',songEarly:'התנועה מאחרת',songLate:'התנועה מקדימה',songRedo:'זהה קצב מחדש',songBpm:'קצב שזוהה: ',songLoading:'מנתח את השיר...',songBad:'לא הצלחתי לקרוא את הקובץ הזה כשיר. נסו MP3.',songNote:'אפשר לשמור צליל מטיק טוק או שיר שיש לכם אליו זכויות כקובץ (MP3), ולבחור אותו כאן. הקצב והפעימות מזוהים אוטומטית והדמות זזה בדיוק לפי השיר. אם הקצב יצא כפול או חצי, תקנו עם סליידר הטמפו או "הקש קצב". השיר נשאר רק בדפדפן שלכם ונכנס להורדת וידאו.',sndFunk:'פאנק',sndBoom:'בום באפ',sndDisco:'דיסקו',sndSimple:'תופים בלבד',soundNote:'המוזיקה נוצרת בזמן אמת ומסונכרנת לנענוע: תופים, בס סלאפ וקלאבינט עם וואו. הסווינג משנה גם את הגרוב. נכנסת גם להורדת וידאו (ל-GIF אין צליל).',install:'התקן כאפליקציה',modeT:'מצב תנועה',partsT:'איברים שזזים',advanced:'הגדרות מתקדמות',editPts:'כוונון נקודות',autoPlace:'מקם מחדש',lv0:'כבוי',lv1:'עדין',lv2:'רגיל',lv3:'חזק',handPart:'כף יד / זרוע אחורית',notFound:'לא נמצא בתמונה. הדליקו כדי להוסיף ולמקם ידנית.',badPlace:'הנקודות לא יושבות על האיבר. לחצו על "כוונון נקודות" וגררו אותן, או בחרו "עדין".',limbAdded:'נוספו איברים במיקום משוער. אם משהו נראה לא טוב, לחצו על "כוונון נקודות".',custom:'מותאם אישית',customD:'ההגדרות שלכם',mHead:'ראש בלבד',mHeadD:'רק הראש והשיער. הכי בטוח לכל תמונה.',mGroove:'ראש וגוף',mGrooveD:'נענוע עם קפיצה ונדנוד של הגוף.',mDance:'ריקוד',mDanceD:'כל הגוף: ידיים ורגליים בעדינות.',mWave:'נפנוף',mWaveD:'יד אחת מנופפת, השאר רגוע.',mJump:'קפיצות',mJumpD:'קופץ על כל פעימה.',mWalk:'הליכה במקום',mWalkD:'רגליים וידיים מתחלפות.',mIdle:'מנוחה',mIdleD:'נשימה ומבט לצדדים, איטי.',gRhythm:'קצב',gHead:'ראש וצוואר',gBody:'גוף',gArms:'ידיים',gLegs:'רגליים',stSwing:'נדנוד',stPump:'אגרוף',stWave:'גל',stStep:'צעד',stTap:'הקשה',stKick:'בעיטה',opp:'צדדים מתחלפים',armL:'יד שמאל (בתמונה)',armR:'יד ימין (בתמונה)',legL:'רגל שמאל (בתמונה)',legR:'רגל ימין (בתמונה)',legs:'שתי הרגליים',noLimbs:'אין לדמות הזו גפיים נפרדות.',limbNote:'בדמות שהעליתם: סמנו גפה, ואז גררו על הבמה את שלוש הנקודות שלה: כתף או ירך, מרפק או ברך, כף יד או רגל.',limbScale:'עובי גפיים',quality:'איכות',qNormal:'רגילה',qHigh:'גבוהה',qMax:'מקסימלית',vidQ:'איכות וידאו',keys:'רווח: נגן/השהה · T: הקשת קצב',
 backdrop:'רקע',bdStage:'במה',bdSky:'שמיים',bdClub:'מועדון',bdColor:'צבע',bdClear:'שקוף',bgColorL:'צבע רקע',accentL:'צבע אורות',camera:'מצלמה',camFull:'גוף מלא',camClose:'תקריב',
 format:'פורמט',video:'וידאו',frame:'מסגרת',aPortrait:'לאורך',aSquare:'ריבוע',aLand:'לרוחב',length:'אורך',beats:'פעימות',gifSize:'גודל GIF',download:'הורד',cancel:'ביטול',
 exNoteGif:'GIF בלולאה מושלמת. איכות גבוהה מחליקה קצוות, מקסימלית מוסיפה גם מעברי צבע חלקים. רקע "שקוף" נשמר עם שקיפות.',exNoteVideo:'הווידאו מוקלט בזמן אמת, עם המוזיקה אם היא פועלת.',exNotePng:'תמונה של הרגע הנוכחי.',
@@ -243,11 +258,11 @@ loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקוב
 s:{vol:'עוצמת שמע',bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
 en:{title:'Headbop studio',sub:'Pick a character or upload your own picture, set the beat, and download the animation.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
-tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser only.',
+tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser and are never uploaded anywhere. Bolt and Mika are the studio\'s own original characters.',
 rigTitle:'Tune your uploaded character',editRig:'Edit points',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Works best on a plain background (white, black or a checkerboard). If the background is busy, turn off "Remove background".',
 editHint:'Drag the circle onto the head, the handles to resize, the red dot to the neck, the lines to the hairline and hips, and the limb dots onto the joints.',done:'Done',dropHere:'Drop to add this picture',
-half:'Half',normal:'Normal',double:'Double',soundT:'Music',sndSong:'My song',songPick:'Choose a song from your computer',songEarly:'Motion is late',songLate:'Motion is early',songRedo:'Detect tempo again',songBpm:'Detected tempo: ',songLoading:'Analysing the song...',songBad:'Could not read that file as audio. Try an MP3.',songNote:'Save a TikTok sound or a song you have the rights to as a file (MP3) and pick it here. The tempo and beats are detected automatically and the character moves exactly with the song. If the tempo comes out double or half, fix it with the Tempo slider or Tap tempo. The song stays in your browser and goes into video downloads.',sndFunk:'Funk',sndBoom:'Boom bap',sndDisco:'Disco',sndSimple:'Drums only',soundNote:'The music is played live and locked to the nod: drums, slap bass and wah clavinet. Swing changes the groove too. It is included in video downloads (GIFs have no sound).',modeT:'Motion mode',partsT:'Parts that move',advanced:'Advanced settings',editPts:'Edit points',autoPlace:'Re-place',lv0:'Off',lv1:'Gentle',lv2:'Normal',lv3:'Strong',handPart:'Hand / back arm',notFound:'Not found in the picture. Turn on to add it and place it by hand.',badPlace:'The dots are not on the limb. Press "Edit points" and drag them, or choose "Gentle".',limbAdded:'Limbs were added at a guessed position. If something looks off, press "Edit points".',custom:'Custom',customD:'Your own settings.',mHead:'Head only',mHeadD:'Just the head and hair. Safest for any picture.',mGroove:'Head and body',mGrooveD:'Nodding with body bounce and sway.',mDance:'Dance',mDanceD:'Whole body: arms and legs, gently.',mWave:'Wave',mWaveD:'One hand waves, the rest stays calm.',mJump:'Jumps',mJumpD:'Hops on every beat.',mWalk:'Walk in place',mWalkD:'Legs and arms alternate.',mIdle:'Idle',mIdleD:'Breathing and looking around, slow.',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
+half:'Half',normal:'Normal',double:'Double',soundT:'Music',sndSong:'My song',songPick:'Choose a song from your computer',songEarly:'Motion is late',songLate:'Motion is early',songRedo:'Detect tempo again',songBpm:'Detected tempo: ',songLoading:'Analysing the song...',songBad:'Could not read that file as audio. Try an MP3.',songNote:'Save a TikTok sound or a song you have the rights to as a file (MP3) and pick it here. The tempo and beats are detected automatically and the character moves exactly with the song. If the tempo comes out double or half, fix it with the Tempo slider or Tap tempo. The song stays in your browser and goes into video downloads.',sndFunk:'Funk',sndBoom:'Boom bap',sndDisco:'Disco',sndSimple:'Drums only',soundNote:'The music is played live and locked to the nod: drums, slap bass and wah clavinet. Swing changes the groove too. It is included in video downloads (GIFs have no sound).',install:'Install app',modeT:'Motion mode',partsT:'Parts that move',advanced:'Advanced settings',editPts:'Edit points',autoPlace:'Re-place',lv0:'Off',lv1:'Gentle',lv2:'Normal',lv3:'Strong',handPart:'Hand / back arm',notFound:'Not found in the picture. Turn on to add it and place it by hand.',badPlace:'The dots are not on the limb. Press "Edit points" and drag them, or choose "Gentle".',limbAdded:'Limbs were added at a guessed position. If something looks off, press "Edit points".',custom:'Custom',customD:'Your own settings.',mHead:'Head only',mHeadD:'Just the head and hair. Safest for any picture.',mGroove:'Head and body',mGrooveD:'Nodding with body bounce and sway.',mDance:'Dance',mDanceD:'Whole body: arms and legs, gently.',mWave:'Wave',mWaveD:'One hand waves, the rest stays calm.',mJump:'Jumps',mJumpD:'Hops on every beat.',mWalk:'Walk in place',mWalkD:'Legs and arms alternate.',mIdle:'Idle',mIdleD:'Breathing and looking around, slow.',gRhythm:'Rhythm',gHead:'Head and neck',gBody:'Body',gArms:'Arms',gLegs:'Legs',stSwing:'Swing',stPump:'Pump',stWave:'Wave',stStep:'Step',stTap:'Tap',stKick:'Kick',opp:'Sides alternate',armL:'Arm on image left',armR:'Arm on image right',legL:'Leg on image left',legR:'Leg on image right',legs:'Both legs',noLimbs:'This character has no separate limbs.',limbNote:'On an uploaded character: tick a limb, then drag its three dots on the stage to the shoulder or hip, the elbow or knee, and the hand or foot.',limbScale:'Limb thickness',quality:'Quality',qNormal:'Standard',qHigh:'High',qMax:'Maximum',vidQ:'Video quality',keys:'Space: play/pause · T: tap tempo',
 backdrop:'Backdrop',bdStage:'Stage',bdSky:'Sky',bdClub:'Club',bdColor:'Colour',bdClear:'Transparent',bgColorL:'Backdrop colour',accentL:'Light colour',camera:'Camera',camFull:'Full body',camClose:'Close-up',
 format:'Format',video:'Video',frame:'Frame',aPortrait:'Portrait',aSquare:'Square',aLand:'Landscape',length:'Length',beats:'beats',gifSize:'GIF size',download:'Download',cancel:'Cancel',
 exNoteGif:'A perfectly looping GIF. High smooths the edges; Maximum also smooths colour gradients. The Transparent backdrop keeps transparency.',exNoteVideo:'Video records in real time, with the music if it is on.',exNotePng:'A still of the current moment.',
@@ -275,7 +290,7 @@ C.forEach(([g,id,mn,mx,def,fmt])=>{
  DEF[id]=def;
  $(g).insertAdjacentHTML('beforeend',`<div class="ctl${['gHead','gBody','gArms','gLegs'].includes(g)&&!BASIC.includes(id)?' adv':''}"><label for="s-${id}" data-s="${id}"></label><output id="o-${id}"></output><input type="range" id="s-${id}" min="${mn}" max="${mx}" value="${def}"></div>`);
  const el=$('s-'+id);
- el._upd=()=>{S[id]=+el.value;$('o-'+id).textContent=fmt(S[id]);el.style.setProperty('--p',((S[id]-mn)/(mx-mn)*100)+'%');if(id==='bpm')$('bpmBig').textContent=S[id];saveSettings()};
+ el._upd=()=>{S[id]=+el.value;$('o-'+id).textContent=fmt(S[id]);el.style.setProperty('--p',((S[id]-mn)/(mx-mn)*100)+'%');saveSettings()};
  el.addEventListener('input',el._upd);el._upd();
  if(['gHead','gBody','gArms','gLegs'].includes(g))el.addEventListener('input',()=>{if(!applyingMode)markCustom()});
 });
@@ -308,7 +323,7 @@ function applyLang(){
  document.querySelectorAll('#presets button').forEach(b=>b.textContent=T[L].p[b.dataset.p]);
  $('lang').textContent=L==='he'?'EN':'עב';
  $('play').textContent=t(playing?'pause':'play');$('sound').textContent=t(soundOn?'soundOn':'soundOff');
- renderChars();renderLimbs();renderModes();
+ renderChars();renderLimbs();renderModes();if(typeof skinLabels==='function')skinLabels();
 }
 $('lang').onclick=()=>{L=L==='he'?'en':'he';try{localStorage.setItem('hb.lang',L)}catch(e){}applyLang()};
 
@@ -614,6 +629,7 @@ function makeMesh(alphaAt,box,g,weightAt,w,h){
  return{nv,p0,uv,idx:new Uint16Array(idx),bi,bw,out:new Float32Array(nv*2)};
 }
 async function build(ch){
+ if(ch.three&&window.THREE){const l=build3d(ch);if(l)return l}
  const img=await loadImg(ch.src),w=img.naturalWidth,h=img.naturalHeight;
  // work at up to 2x the picture's size, sharpened, so exports stay crisp
  const k=Math.max(1,Math.min(2,1600/Math.max(w,h))),W=Math.round(w*k),H=Math.round(h*k);
@@ -753,6 +769,130 @@ function boneMatrices(p,sm,rest){
   if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1]))}
   else{M[lb.bone+1]=par;M[lb.bone+2]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]*.5+ang[1]))}});
  return M;
+}
+
+// ---------- 3D characters (three.js): a real 3D robot driven by the same beat, modes and limb levels ----------
+let T3=null;
+function three3(){
+ if(T3)return T3;const THREE=window.THREE;if(!THREE)return null;
+ try{
+  if(THREE.ColorManagement)THREE.ColorManagement.legacyMode=false;
+  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-3,3,5,-5,.1,100);camera.position.set(0,0,30);
+  scene.add(new THREE.HemisphereLight(0xe6edff,0x2a2240,.85));
+  const key=new THREE.DirectionalLight(0xffffff,1.7);key.position.set(-4,6,9);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x9d84ff,1.6);rim.position.set(6,4,-7);scene.add(rim);
+  const fill=new THREE.DirectionalLight(0x7fe6ff,.45);fill.position.set(6,-2,6);scene.add(fill);
+  T3={THREE,renderer,scene,camera,rim,models:{}};
+ }catch(e){console.warn('3D unavailable',e);T3=null}
+ return T3;
+}
+const W3=(x,y)=>[(x-300)/100,(500-y)/100]; // picture coordinates (600 x 1000) -> 3D units
+function rbox(THREE,w,h,d,r){
+ r=Math.max(.01,Math.min(r,w/2-.01,h/2-.01));const s=new THREE.Shape();
+ s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);
+ s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+ const b=Math.min(.09,d/4),g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.01,d-2*b),bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:4,curveSegments:12});
+ g.translate(0,0,-Math.max(.01,d-2*b)/2);g.computeVertexNormals();return g;
+}
+function boltModel(THREE){
+ const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:o.r??.42,metalness:o.m??.15,emissive:o.e??0,emissiveIntensity:o.ei??1});
+ const mat={white:M(0xeef2f8,{r:.32,m:.25}),dark:M(0x10131f,{r:.25,m:.1}),teal:M(0x14ae9c,{r:.36,m:.2}),tealD:M(0x1a7d73,{r:.5}),
+  gray:M(0x4a5266,{r:.5,m:.35}),yellow:M(0xffcf3f,{r:.35,m:.25}),red:M(0xff3d5e,{r:.42}),sole:M(0xf4f4f6,{r:.6}),
+  purple:M(0x8a6cff,{r:.35,m:.25}),cyan:M(0x7cf0ff,{e:0x3fd8ff,ei:1.4}),pink:M(0xff5d73,{e:0xff3b5c,ei:.4})};
+ const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
+ const pivot=(parent,wx,wy,wz=0)=>{const g=new THREE.Group(),o=parent.userData.o||[0,0,0];g.position.set(wx-o[0],wy-o[1],wz-o[2]);g.userData.o=[wx,wy,wz];parent.add(g);return g};
+ const capsule=(r,len,m)=>{const g=new THREE.CapsuleGeometry(r,Math.max(.01,len),6,16);const o=new THREE.Mesh(g,m);o.position.y=-len/2;return o};
+ const all=new THREE.Group();all.userData.o=[0,0,0];
+ const [cx0,cy0]=W3(300,480);const piv=pivot(all,cx0,cy0);const yaw=pivot(piv,cx0,cy0);
+ // lower body
+ const [hx,hy]=W3(300,598);
+ const pelvis=mesh(rbox(THREE,1.64,.4,1.2,.14),mat.gray);const pp=W3(300,604);pelvis.position.set(pp[0]-cx0,pp[1]-cy0,0);yaw.add(pelvis);
+ const legs={};
+ for(const[side,sx]of[['L',255],['R',345]]){
+  const hp=W3(sx,604),hip=pivot(yaw,hp[0],hp[1]);hip.add(capsule(.26,1.3,mat.gray));
+  const knee=new THREE.Group();knee.position.y=-1.41;hip.add(knee);knee.add(mesh(new THREE.SphereGeometry(.27,24,16),mat.yellow));
+  knee.add(capsule(.24,1.3,mat.gray));
+  const foot=new THREE.Group();foot.position.y=-1.5;knee.add(foot);
+  const s=side==='L'?-1:1;foot.add(mesh(rbox(THREE,.95,.42,1.2,.16),mat.red,s*.22,-.08,.2));foot.add(mesh(rbox(THREE,.98,.12,1.24,.05),mat.sole,s*.22,-.3,.2));
+  legs[side]={hip,knee};
+ }
+ // upper body, pivoting at the hips
+ const upper=pivot(yaw,hx,hy);
+ const tp=W3(300,491);upper.add(mesh(rbox(THREE,2.08,2.22,1.4,.42),mat.teal,tp[0]-hx,tp[1]-hy,0));
+ const sc=W3(300,473);upper.add(mesh(rbox(THREE,1.32,.98,.12,.16),mat.dark,sc[0]-hx,sc[1]-hy,.7));
+ const bars=[];const barC=[0x7cf0ff,0xffcf3f,0xff5d73,0xffcf3f,0x7cf0ff];
+ barC.forEach((c,i)=>{const b=mesh(new THREE.BoxGeometry(.14,.7,.06),M(c,{e:c,ei:.55}),(i-2)*.2+sc[0]-hx,sc[1]-hy-.05,.78);b.geometry.translate(0,.35,0);b.position.y-=.35;upper.add(b);bars.push(b)});
+ const bp=W3(300,573);upper.add(mesh(new THREE.BoxGeometry(2.14,.26,1.44),mat.tealD,bp[0]-hx,bp[1]-hy,0));upper.add(mesh(new THREE.BoxGeometry(.36,.28,.1),mat.yellow,bp[0]-hx,bp[1]-hy,.74));
+ const arms={};
+ for(const[side,sx,rest,erest]of[['L',207,-.375,.29],['R',393,.375,-.29]]){
+  const sp=W3(sx,414),sh=pivot(upper,sp[0],sp[1]);sh.add(mesh(new THREE.SphereGeometry(.32,24,16),mat.yellow));
+  const arm=new THREE.Group();arm.rotation.z=rest;sh.add(arm);arm.add(capsule(.21,1.0,mat.gray));
+  const el=new THREE.Group();el.position.y=-1.12;el.rotation.z=erest;arm.add(el);el.add(mesh(new THREE.SphereGeometry(.22,20,14),mat.yellow));
+  el.add(capsule(.19,1.05,mat.gray));const hand=mesh(new THREE.SphereGeometry(.32,24,16),mat.white,0,-1.25,0);hand.scale.set(1,.9,.85);el.add(hand);
+  arms[side]={sh,arm,el,rest,erest,base:sh.position.y};
+ }
+ // neck and head
+ const np=W3(300,366);const neck=mesh(new THREE.CylinderGeometry(.27,.3,.46,24),mat.gray);neck.position.set(np[0]-hx,np[1]-hy,0);upper.add(neck);
+ const head=pivot(upper,np[0],np[1]);
+ const hc=W3(300,258),hl=(x,y)=>[x-np[0],y-np[1]];
+ const H=mesh(rbox(THREE,2.28,1.96,1.72,.48),mat.white);H.position.set(...hl(hc[0],hc[1]),0);head.add(H);
+ const face=mesh(rbox(THREE,1.76,1.22,.1,.32),mat.dark);face.position.set(...hl(hc[0],hc[1]-.0),.88);head.add(face);
+ const eyes=[];for(const ex of[-.4,.4]){const e=mesh(new THREE.CapsuleGeometry(.15,.16,6,12),mat.cyan);e.position.set(...hl(hc[0]+ex,hc[1]+.15),.95);head.add(e);eyes.push(e)}
+ const smile=mesh(new THREE.TorusGeometry(.38,.055,10,28,Math.PI),mat.cyan);smile.rotation.z=Math.PI;smile.position.set(...hl(hc[0],hc[1]-.12),.95);head.add(smile);
+ for(const ex of[-.64,.64]){const c=mesh(new THREE.CircleGeometry(.11,20),mat.pink);c.scale.y=.6;c.position.set(...hl(hc[0]+ex,hc[1]-.33),.945);head.add(c)}
+ const band=mesh(new THREE.TorusGeometry(1.3,.1,12,40,Math.PI),mat.purple);band.position.set(...hl(hc[0],hc[1]-.05),0);head.add(band);
+ for(const ex of[-1.22,1.22]){const cup=mesh(new THREE.CylinderGeometry(.3,.3,.42,28),mat.purple);cup.rotation.z=Math.PI/2;cup.position.set(...hl(hc[0]+ex,hc[1]-.05),0);head.add(cup)}
+ const ap=W3(300,152);const antenna=pivot(head,ap[0],ap[1]);
+ antenna.add(mesh(new THREE.CylinderGeometry(.035,.035,.55,10),mat.gray,0,.27,0));const ball=mesh(new THREE.SphereGeometry(.18,20,14),M(0xffcf3f,{e:0xffb800,ei:.35}),0,.6,0);antenna.add(ball);
+ yaw.rotation.y=-.32;
+ return{root:all,piv,yaw,upper,head,antenna,arms,legs,bars,eyes,headBase:head.position.clone(),upperBase:upper.position.clone()};
+}
+function build3d(ch){
+ const t=three3();if(!t)return null;
+ const r=ch.rig;
+ const limbs=(r.limbs||[]).filter(l=>l.on).map((l,i)=>({l,P:l.pts,kind:l.kind,side:l.side,sign:l.sign??(l.side==='R'?-1:1),behind:false,sep:false,inline:false,bone:0}));
+ if(!t.models[ch.id]){t.models[ch.id]=boltModel(t.THREE)}
+ return{is3d:true,model:t.models[ch.id],w:600,h:1000,k:1,sheets:[],main:null,limbs,bbox:{x0:150,y0:38,x1:450,y1:922},hb:{x0:150,y0:40,x1:450,y1:360},
+  headR:160,border:[0,0,0],keep:false,r,neck:[300,366],hairPivot:[300,152],aMap:null};
+}
+function render3d(W,H,sc,ox,oy,p,sm,o){
+ const t=three3();if(!t||!L8?.model)return false;const m=L8.model,THREE=t.THREE,b=sm.beats,amt=o.rest?0:(reduce?.4:1),d2r=Math.PI/180;
+ // camera frames exactly what the 2D camera frames
+ const x0=(0-ox)/sc,x1=(W-ox)/sc,y0=(0-oy)/sc,y1=(H-oy)/sc;
+ t.camera.left=(x0-300)/100;t.camera.right=(x1-300)/100;t.camera.top=(500-y0)/100;t.camera.bottom=(500-y1)/100;t.camera.updateProjectionMatrix();
+ t.rim.color.set($('accent').value);
+ // whole figure
+ m.piv.position.y=(500-480)/100-p.allY/100;m.piv.rotation.z=-p.allR*d2r;
+ m.yaw.rotation.y=-.32+S.sway/100*.22*Math.sin(Math.PI*b)*amt;
+ // upper body bounce/sway/breath
+ m.upper.rotation.z=-p.upR*d2r;m.upper.scale.set(p.upSx,p.upS,1);
+ // head: a real nod (tips forward), tilt, look around, neck slide
+ m.head.position.set(m.headBase.x+p.hx/100,m.headBase.y-p.hy/100*.3,m.headBase.z);
+ m.head.rotation.set(p.hy/L8.headR*2.2,S.tilt/100*.38*Math.sin(Math.PI*b/2+.3)*amt,-p.hr*d2r);
+ // antenna follows through like hair
+ const Hh=S.hair/100,ly=(sm.hs.y-p.hy)*Hh,la=(sm.hs.a-p.hr)*Hh;
+ m.antenna.rotation.set(-ly/L8.headR*3.2,0,-la*2.2*d2r);
+ // arms and legs, with the same levels, styles and limits as the 2D characters
+ for(const lb of L8.limbs){const[a,c]=limbAngles(lb,b,amt);
+  if(lb.kind==='arm'){const A=m.arms[lb.side];if(!A)continue;A.arm.rotation.z=A.rest-a*d2r;A.el.rotation.z=A.erest-c*d2r;A.sh.position.y=A.base-(p.shrug||0)/100}
+  else{const Lg=m.legs[lb.side];if(!Lg)continue;Lg.hip.rotation.set(a*lb.sign*1.15*d2r,0,-a*.35*d2r);Lg.knee.rotation.x=Math.abs(c)*1.25*d2r}}
+ for(const side of['L','R']){if(!L8.limbs.some(l=>l.kind==='arm'&&l.side===side)){const A=m.arms[side];A.arm.rotation.z=A.rest;A.el.rotation.z=A.erest;A.sh.position.y=A.base}
+  if(!L8.limbs.some(l=>l.kind==='leg'&&l.side===side)){m.legs[side].hip.rotation.set(0,0,0);m.legs[side].knee.rotation.x=0}}
+ // chest equaliser and blinking
+ m.bars.forEach((bar,i)=>{bar.scale.y=o.rest?.6:.25+.75*Math.abs(Math.sin(Math.PI*(b*(1+i%3)/2+i*.37)))*(.45+.55*p.v)});
+ const blink=((b/8)%1+1)%1>.965?.15:1;m.eyes.forEach(e=>e.scale.y=blink);
+ if(!t.scene.children.includes(m.root)){Object.values(t.models).forEach(x=>t.scene.remove(x.root));t.scene.add(m.root)}
+ t.renderer.setSize(W,H,false);t.renderer.render(t.scene,t.camera);
+ return true;
+}
+function thumb3d(ch){ // a small picture of the 3D character for its card
+ const t=three3();if(!t)return null;const keepL=L8;
+ try{L8=build3d(ch);const c=canvasOf(120,160),x=c.getContext('2d');const sm={beats:0,hs:{y:0,vy:0,a:0,va:0},cam:null};
+  const p=pose(sm,true),s=Math.min(120/330,160/900),ox=60-300*s,oy=80-480*s;
+  if(render3d(120,160,s,ox,oy,p,sm,{rest:true}))x.drawImage(t.renderer.domElement,0,0);return c.toDataURL('image/png')}
+ catch(e){return null}finally{L8=keepL}
 }
 
 // ---------- characters ----------
@@ -957,6 +1097,28 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const b=cv.getBoundingClie
  rebuildSoon()});
 const endDrag=()=>{if(drag){drag=null;rebuildSoon()}};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+// zoom with two fingers, the mouse wheel or the buttons; drag to move; double-tap or 100% to reset
+const zoom={z:1,px:0,py:0},ptrs=new Map();let pinch=null,lastTap=0;
+const showZoom=()=>{$('zReset').textContent=Math.round(zoom.z*100)+'%'};
+function zoomAt(sx,sy,nz){nz=Math.max(.5,Math.min(5,nz));const W=CW/dpr,H=CH/dpr;
+ if(!view||editing){zoom.z=nz;showZoom();return}
+ const cx=(W/2+zoom.px*W-view.ox)/view.s,cy=(H/2+zoom.py*H-view.oy)/view.s,ix=(sx-view.ox)/view.s,iy=(sy-view.oy)/view.s,s2=view.s/zoom.z*nz;
+ zoom.px=(sx-ix*s2-W/2+cx*s2)/W;zoom.py=(sy-iy*s2-H/2+cy*s2)/H;zoom.z=nz;showZoom()}
+const resetZoom=()=>{zoom.z=1;zoom.px=0;zoom.py=0;showZoom()};
+const local=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.addEventListener('pointerdown',e=>{if(drag)return;ptrs.set(e.pointerId,local(e));try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ if(ptrs.size===2){const[a,c]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-c[0],a[1]-c[1]),m:[(a[0]+c[0])/2,(a[1]+c[1])/2]}}
+ else{const n=performance.now();if(n-lastTap<300&&!editing)resetZoom();lastTap=n}});
+cv.addEventListener('pointermove',e=>{if(drag||!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId),now=local(e);ptrs.set(e.pointerId,now);if(editing)return;
+ const W=CW/dpr,H=CH/dpr;
+ if(ptrs.size>=2&&pinch){const[a,c]=[...ptrs.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]),m=[(a[0]+c[0])/2,(a[1]+c[1])/2];
+  zoom.px+=(m[0]-pinch.m[0])/W;zoom.py+=(m[1]-pinch.m[1])/H;zoomAt(m[0],m[1],zoom.z*d/(pinch.d||d));pinch={d,m}}
+ else if(ptrs.size===1){zoom.px+=(now[0]-prev[0])/W;zoom.py+=(now[1]-prev[1])/H}});
+const ptrUp=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null};
+cv.addEventListener('pointerup',ptrUp);cv.addEventListener('pointercancel',ptrUp);
+cv.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=local(e);zoomAt(x,y,zoom.z*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))},{passive:false});
+cv.addEventListener('dblclick',resetZoom);
+$('zIn').onclick=()=>zoomAt(CW/dpr/2,CH/dpr/2,zoom.z*1.25);$('zOut').onclick=()=>zoomAt(CW/dpr/2,CH/dpr/2,zoom.z/1.25);$('zReset').onclick=resetZoom;
 
 // ---------- motion ----------
 const attack=f=>{const a=.36-S.snap/100*.3;return f<a?Math.sin(f/a*Math.PI/2):Math.pow(1-(f-a)/(1-a),2)};
@@ -1049,7 +1211,7 @@ function draw(x,W,H,sm,o){
  backdrop(x,W,H,p,b,bd);
  const tg=camTarget(W,H,o.cam==='close');
  if(!sm.cam||o.snapCam)sm.cam={...tg};else{const e=1-Math.pow(.002,o.dt||.016);for(const k in tg)sm.cam[k]+=(tg[k]-sm.cam[k])*e}
- const punch=1+S.punch/100*.035*p.v,sc=sm.cam.s*punch,ox=W/2-sm.cam.cx*sc,oy=H/2-sm.cam.cy*sc;
+ const punch=1+S.punch/100*.035*p.v,zz=o.rest&&editing?1:zoom.z,sc=sm.cam.s*punch*zz,ox=W/2+(o.rest&&editing?0:zoom.px)*W-sm.cam.cx*sc,oy=H/2+(o.rest&&editing?0:zoom.py)*H-sm.cam.cy*sc;
  if(o.preview)view={s:sc,ox,oy};
  x.setTransform(sc,0,0,sc,ox,oy);
  const bb=L8.bbox,fw=bb.x1-bb.x0;
@@ -1059,7 +1221,8 @@ function draw(x,W,H,sm,o){
  if(S.shadow>0&&!L8.keep&&bd!=='sky'){const lift=Math.max(0,-p.allY);x.globalAlpha=S.shadow/100*.5*Math.max(.3,1-lift/(fw*.4));x.fillStyle='#000';x.beginPath();x.ellipse((bb.x0+bb.x1)/2,bb.y1-fw*.01,fw*.38*(1-p.v*.04),fw*.05,0,0,7);x.fill();x.globalAlpha=1}
  const cx=(bb.x0+bb.x1)/2,cy=(bb.y0+bb.y1)/2;
  const V=mul([sc,0,0,sc,ox,oy],mul(Tm(0,p.allY),RS(cx,cy,p.allR)));
- if(glOK){renderGL(W,H,V,boneMatrices(p,sm,o.rest));x.setTransform(1,0,0,1,0,0);x.drawImage(glc,0,0,W,H)}
+ if(L8.is3d){x.setTransform(1,0,0,1,0,0);if(render3d(W,H,sc,ox,oy,p,sm,o))x.drawImage(T3.renderer.domElement,0,0,W,H)}
+ else if(glOK){renderGL(W,H,V,boneMatrices(p,sm,o.rest));x.setTransform(1,0,0,1,0,0);x.drawImage(glc,0,0,W,H)}
  else{x.setTransform(V[0],V[1],V[2],V[3],V[4],V[5]);x.imageSmoothingQuality='high';L8.sheets.forEach(s=>x.drawImage(s.canvas,0,0,L8.w,L8.h))}
  // rig editor overlay
  if(o.preview&&editing&&cur?.custom){
@@ -1079,7 +1242,6 @@ const ctx=cv.getContext('2d');let dpr=1,CW=0,CH=0;
 function resize(){const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);CW=Math.round(r.width*dpr);CH=Math.round(r.height*dpr);cv.width=CW;cv.height=CH}
 new ResizeObserver(resize).observe($('stage'));resize();
 let last=performance.now(),rec=null;
-const dots=[...$('dots').children];
 function frame(now){
  const dt=Math.min(.05,(now-last)/1000);last=now;
  const rate=S.bpm/60*+segs.feel;
@@ -1090,7 +1252,6 @@ function frame(now){
  draw(ctx,CW,CH,sim,{bd:segs.bd,cam:editing?'full':segs.cam,preview:true,rest:editing,dt});
  if(view){view={s:view.s/dpr,ox:view.ox/dpr,oy:view.oy/dpr}}
  if(rec)recFrame(dt);
- const bi=((Math.floor(sim.beats)%4)+4)%4;dots.forEach((d,i)=>d.classList.toggle('on',playing&&i===bi&&pulse(sim.beats)>.25));
  requestAnimationFrame(frame);
 }
 
@@ -1216,13 +1377,31 @@ function lzw(idx,out){
  out.push(0);
 }
 
+// ---------- colour themes for the whole app ----------
+const SKINS=[['violet','#8a6cff'],['sunset','#ff6b4a'],['ocean','#14b8cc'],['lime','#6fcf3f'],['candy','#ff4fa3'],['light','#ece9f4']];
+const SKIN_T={violet:['סגול לילה','Violet night'],sunset:['שקיעה','Sunset'],ocean:['אוקיינוס','Ocean'],lime:['ליים','Lime'],candy:['ממתק','Candy'],light:['בהיר','Light']};
+function setSkin(k,{lights=true}={}){document.documentElement.dataset.skin=k;$('skins').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));
+ if(lights){const a=SKINS.find(s=>s[0]===k)?.[1];if(a&&k!=='light'){$('accent').value=a}else if(k==='light')$('accent').value='#6a4cf0'}
+ try{localStorage.setItem('hb.skin',k)}catch(e){}saveSettings()}
+$('skins').innerHTML=SKINS.map(([k,c])=>`<button data-skin="${k}" style="background:${c}"></button>`).join('');
+$('skins').addEventListener('click',e=>{const b=e.target.closest('[data-skin]');if(b)setSkin(b.dataset.skin)});
+const skinLabels=()=>$('skins').querySelectorAll('button').forEach(b=>{const n=SKIN_T[b.dataset.skin][L==='he'?0:1];b.title=n;b.setAttribute('aria-label',n)});
+
+// ---------- installable app (only on the website, which ships a manifest) ----------
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;$('install').hidden=true};
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 // ---------- boot ----------
 (async()=>{
  try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv}}catch(e){}
  setSeg('fmt',segs.fmt,true);
  syncAdv();
+ let sk='violet';try{sk=localStorage.getItem('hb.skin')||'violet'}catch(e){}setSkin(sk,{lights:false});
  applyLang();
  // small thumbnails of the built-ins, made once
+ chars.forEach(c=>{if(c.three&&window.THREE&&!c.thumb){const th=thumb3d(c);if(th)c.thumb=th}});
  await Promise.all(chars.map(async c=>{if(c.thumb)return;try{const i=await loadImg(c.src),tc=canvasOf(120,160),k=Math.min(120/i.naturalWidth,160/i.naturalHeight);tc.getContext('2d').drawImage(i,(120-i.naturalWidth*k)/2,(160-i.naturalHeight*k)/2,i.naturalWidth*k,i.naturalHeight*k);c.thumb=tc.toDataURL('image/jpeg',.85)}catch(e){}}));
  idb=await dbOpen();
  const saved=await dbAll();saved.sort((a,b)=>a.id<b.id?-1:1).forEach(c=>chars.push(c));renderChars();
