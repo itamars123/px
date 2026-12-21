@@ -85,7 +85,11 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest">'
        '<meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-title" content="AI Headbop">'
        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
-(site / "index.html").write_text(head + pwa + tpl.replace("__THREE_SRC__", "three.min.js"))
+(site / "app.html").write_text(head + pwa + tpl.replace("__THREE_SRC__", "three.min.js"))
+# small start page: loads the full studio (app.html) and shows it in place
+(site / "index.html").write_text(head + pwa + '<title>AI Headbop</title><style>body{margin:0;background:#07060c;color:#c9c3e6;font:16px system-ui;display:grid;place-items:center;height:100vh}</style>'
+  '<body>AI Headbop…<script>fetch("app.html").then(r=>r.text()).then(t=>{document.open();document.write(t);document.close()})'
+  '.catch(()=>{document.body.textContent="AI Headbop needs a connection the first time it opens."})</script>\n')
 vend = here / "vendor" / "three.min.js"
 if vend.exists():
     shutil.copy(vend, site / "three.min.js")
@@ -99,7 +103,7 @@ if vend.exists():
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, ensure_ascii=False, indent=1))
 (site / "sw.js").write_text("""// Keeps the studio working offline once it has been opened.
-const CACHE='headbop-v2',FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
+const CACHE='headbop-v2',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
