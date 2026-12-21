@@ -83,14 +83,14 @@ site.mkdir(exist_ok=True)
 pwa = ('<link rel="manifest" href="manifest.webmanifest">'
        '<meta name="theme-color" content="#110f1a">'
        '<meta name="apple-mobile-web-app-capable" content="yes">'
-       '<meta name="apple-mobile-web-app-title" content="Headbop">'
+       '<meta name="apple-mobile-web-app-title" content="AI Headbop">'
        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
 (site / "index.html").write_text(head + pwa + tpl.replace("__THREE_SRC__", "three.min.js"))
 vend = here / "vendor" / "three.min.js"
 if vend.exists():
     shutil.copy(vend, site / "three.min.js")
 (site / "manifest.webmanifest").write_text(json.dumps({
-    "name": "Headbop studio", "short_name": "Headbop", "lang": "he", "dir": "rtl",
+    "name": "AI Headbop", "short_name": "AI Headbop", "lang": "he", "dir": "rtl",
     "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": "#07060c", "theme_color": "#110f1a",
     "description": "Make any character bop its head to the beat and download it as a GIF or video.",

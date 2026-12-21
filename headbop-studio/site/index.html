@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#110f1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Headbop"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<title>Headbop studio</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#110f1a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AI Headbop"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>AI Headbop</title>
 <meta name="claude:search" content="A head-bop animation studio: pick a character or upload your own picture, and it is cut from its background and rigged so its head nods, hair bounces and body sways to an adjustable beat. Sliders set tempo, snap, swing, intensity, tilt, bounce, sway, hover and effects; backdrops include a stage, a sky and a club. Export the animation as a looping GIF, a video or a PNG. Hebrew and English interface.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -247,7 +247,7 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 
 // ---------- language ----------
 const T={
-he:{title:'סטודיו הד-בופ',sub:'בחרו דמות או העלו תמונה משלכם, כוונו את הקצב והורידו את האנימציה.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
+he:{title:'AI Headbop',sub:'בחרו דמות או העלו תמונה משלכם, כוונו את הקצב והורידו את האנימציה.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
 tabChar:'דמות',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'דמויות',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה ולא עולות לשום שרת. בולט ומיקה הם דמויות מקוריות של הסטודיו.',
 rigTitle:'כוונון הדמות שהעליתם',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכי טוב עובד עם תמונה על רקע אחיד (לבן, שחור או משבצות). אם הרקע מסובך, כבו את "הסר רקע".',
@@ -260,7 +260,7 @@ rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט'
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
 s:{vol:'עוצמת שמע',bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
-en:{title:'Headbop studio',sub:'Pick a character or upload your own picture, set the beat, and download the animation.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
+en:{title:'AI Headbop',sub:'Pick a character or upload your own picture, set the beat, and download the animation.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
 tabChar:'Character',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'Characters',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser and are never uploaded anywhere. Bolt and Mika are the studio\'s own original characters.',
 rigTitle:'Tune your uploaded character',editRig:'Edit points',autoRig:'Auto-detect',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Works best on a plain background (white, black or a checkerboard). If the background is busy, turn off "Remove background".',
@@ -1272,7 +1272,7 @@ const prog=f=>{$('bar').hidden=f==null;$('barI').style.width=((f||0)*100)+'%'};
 let toastT;function toast(m){$('toast').textContent=m;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,2600)}
 const ASPECT={portrait:[9,16],square:[1,1],landscape:[16,9]};
 function frameSize(long){const[a,b]=ASPECT[segs.aspect];const k=long/Math.max(a,b);return[Math.round(a*k/2)*2,Math.round(b*k/2)*2]}
-const fileBase=()=>('headbop-'+((cur?.name?.en||cur?.name||'character')+'').replace(/[^\w֐-׿-]+/g,'-').toLowerCase()).slice(0,40);
+const fileBase=()=>('ai-headbop-'+((cur?.name?.en||cur?.name||'character')+'').replace(/[^\w֐-׿-]+/g,'-').toLowerCase()).slice(0,40);
 let cancelFlag=false;
 $('cancel').onclick=()=>{cancelFlag=true;if(rec)rec.stop(true)};
 $('go').onclick=async()=>{
