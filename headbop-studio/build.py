@@ -69,7 +69,20 @@ mika = {
     },
 }
 
-builtin = json.dumps([bolt, mika], ensure_ascii=False).replace("<", "\\u003c")
+# The rest of the cast is built from shapes in the page (see CAST in template.html), so it needs no pictures.
+# They share Bolt's joints. Bolt and Mika keep a flat drawing for browsers without 3D.
+def cast(id_, kind, he, en, backdrop):
+    return {"id": id_, "name": {"he": he, "en": en}, "three": kind, "backdrop": backdrop,
+            "motion": {"float": 0}, "rig": bolt["rig"]}
+
+
+bolt["three"], bolt["name"] = "bolt", {"he": "בולט", "en": "Bolt"}
+mika["three"] = "mika"
+bolt["backdrop"], mika["backdrop"] = "club", "sunset"
+builtins = [bolt, cast("o3", "kiki", "קיקי", "Kiki", "disco"), cast("o4", "zog", "זוג", "Zog", "space"),
+            cast("o5", "bones", "בונז", "Bones", "tunnel"), mika, cast("o6", "rexy", "רקסי", "Rexy", "sunset"),
+            cast("o7", "bao", "באו", "Bao", "city"), cast("o8", "pom", "פום", "Pom", "disco")]
+builtin = json.dumps(builtins, ensure_ascii=False).replace("<", "\\u003c")
 tpl = (here / "template.html").read_text().replace("__BUILTIN__", builtin)
 CDN = "https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"
 page = tpl.replace("__THREE_SRC__", CDN)
@@ -103,7 +116,7 @@ if vend.exists():
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, ensure_ascii=False, indent=1))
 (site / "sw.js").write_text("""// Keeps the studio working offline once it has been opened.
-const CACHE='headbop-v2',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
+const CACHE='headbop-v3',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;

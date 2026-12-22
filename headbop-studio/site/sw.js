@@ -1,5 +1,5 @@
 // Keeps the studio working offline once it has been opened.
-const CACHE='headbop-v2',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
+const CACHE='headbop-v3',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./three.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
