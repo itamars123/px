@@ -29,4 +29,9 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.a
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||!(u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))||/(offline\\.html|\\.mp4)$/.test(u.pathname))return;
  e.respondWith(fetch(r).then(s=>{if(s.ok||s.type==='opaque'){const c=s.clone();caches.open(CACHE).then(x=>x.put(r,c))}return s}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('./app.html'):Response.error()))))});
 """)
+# hosts may cache the big pages for a long time, so the start pages ask for them by content version
+import hashlib
+for start, big in (("app.html", "studio.html"), ("index.html", "landing.html")):
+    v = hashlib.md5((site / big).read_bytes()).hexdigest()[:8]
+    (site / start).write_text((site / start).read_text().replace(f'fetch("{big}")', f'fetch("{big}?v={v}")'))
 print({p.name: p.stat().st_size // 1024 for p in site.iterdir()})

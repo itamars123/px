@@ -106,6 +106,10 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest">'
 vend = here / "vendor" / "three.min.js"
 if vend.exists():
     shutil.copy(vend, site / "three.min.js")
+# hosts may cache app.html for a long time, so the start page asks for it by content version
+import hashlib
+v = hashlib.md5((site / "app.html").read_bytes()).hexdigest()[:8]
+(site / "index.html").write_text((site / "index.html").read_text().replace('fetch("app.html")', f'fetch("app.html?v={v}")'))
 (site / "manifest.webmanifest").write_text(json.dumps({
     "name": "AI Headbop", "short_name": "AI Headbop", "lang": "he", "dir": "rtl",
     "start_url": "./", "scope": "./", "display": "standalone",
