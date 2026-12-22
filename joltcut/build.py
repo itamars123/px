@@ -23,7 +23,7 @@ if (src / "index.html").exists():
 (site / "manifest.webmanifest").write_text(json.dumps({"name": "Joltcut", "short_name": "Joltcut", "id": "joltcut", "lang": "he", "dir": "rtl", "start_url": "app.html", "scope": "./", "display": "standalone",
   "background_color": "#141415", "theme_color": "#141415", "categories": ["photo", "video"], "description": "Video editor with transitions, effects and beat sync",
   "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False))
-(site / "sw.js").write_text("""const CACHE='joltcut-v1',FILES=['./app.html','./studio.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+(site / "sw.js").write_text("""const CACHE='joltcut-v2',FILES=['./app.html','./studio.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith('joltcut')).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||!(u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))||/(offline\\.html|\\.mp4)$/.test(u.pathname))return;
@@ -34,4 +34,5 @@ import hashlib
 for start, big in (("app.html", "studio.html"), ("index.html", "landing.html")):
     v = hashlib.md5((site / big).read_bytes()).hexdigest()[:8]
     (site / start).write_text((site / start).read_text().replace(f'fetch("{big}")', f'fetch("{big}?v={v}")'))
+    (site / "sw.js").write_text((site / "sw.js").read_text().replace(f"'./{big}'", f"'./{big}?v={v}'"))
 print({p.name: p.stat().st_size // 1024 for p in site.iterdir()})
