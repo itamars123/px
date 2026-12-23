@@ -19,7 +19,7 @@ const TRANS={
  cut:{n:['ללא','None'],g:0,f:'o=p<.5?a(v):b(v);'},
  fade:{n:['עמעום','Fade'],g:1,f:'o=mix(a(v),b(v),eio(p));'},
  black:{n:['דרך שחור','Dip to black'],g:1,f:'o=p<.5?a(v)*(1.-p*2.):b(v)*(p*2.-1.);o.a=1.;'},
- flash:{n:['פלאש','Flash'],g:1,pre:SW,f:'o=S(v)+pow(bump,3.)*1.5;'},
+ flash:{n:['פלאש','Flash'],g:1,pre:SW,f:'o=S(v)+pow(bump,9.)*1.1;'},
  whipL:{n:['וויפ שמאלה','Whip left'],g:2,pre:SW,f:'float e=ex(p),s=bump*bump*.16;vec4 c=vec4(0);for(int i=0;i<24;i++){vec2 u=v+vec2(e+(float(i)/23.-.5)*s,0.);c+=u.x<1.?a(u):b(u-vec2(1,0));}o=c/24.;'},
  whipR:{n:['וויפ ימינה','Whip right'],g:2,pre:SW,f:'float e=ex(p),s=bump*bump*.16;vec4 c=vec4(0);for(int i=0;i<24;i++){vec2 u=v-vec2(e+(float(i)/23.-.5)*s,0.);c+=u.x>0.?a(u):b(u+vec2(1,0));}o=c/24.;'},
  whipU:{n:['וויפ למעלה','Whip up'],g:2,pre:SW,f:'float e=ex(p),s=bump*bump*.16;vec4 c=vec4(0);for(int i=0;i<24;i++){vec2 u=v-vec2(0.,e+(float(i)/23.-.5)*s);c+=u.y>0.?a(u):b(u+vec2(0,1));}o=c/24.;'},

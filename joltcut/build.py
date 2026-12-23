@@ -10,17 +10,21 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color
        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joltcut"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
 js = "\n".join(r("src/" + f) for f in ("engine.js", "catalog.js", "core.js", "ml.js", "ai.js", "app.js", "ui.js"))
 mux = r("vendor/mp4-muxer.js").replace("</script", "<\\/script")
-bops = ["data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((here / "bops").glob("*.webp"))]
-js = "const BOPI=" + json.dumps(bops) + ";\n" + js
 page = r("src/app.html").replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
 (site / "studio.html").write_text(head % ",maximum-scale=1" + pwa + page)
 # app.html is a small start page: it loads the full editor and shows it in place
 (site / "app.html").write_text(head % ",maximum-scale=1" + pwa + '<title>Joltcut</title><style>body{margin:0;background:#141415;color:#a3a29d;font:16px system-ui;display:grid;place-items:center;height:100vh}</style><body>Joltcut'
   '<script>fetch("studio.html").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()}).catch(()=>{document.body.textContent="Joltcut needs a connection the first time it opens."})</script>\n')
 (site / "joltcut-offline.html").write_text(head % ",maximum-scale=1" + page)
+say = here.parent / "saycut" / "site"
+say.mkdir(parents=True, exist_ok=True)
+# short clips shown while a video exports: each app shows the others
+for f, d in (("promo-say.mp4", site), ("promo-bop.mp4", site), ("promo-bop.mp4", say), ("promo-jolt.mp4", say)):
+    if (here / "promo" / f).exists():
+        shutil.copy(here / "promo" / f, d / f)
 if (src / "index.html").exists():
     land = r("src/index.html")
-    for f in ("demo.mp4", "wall.mp4"):  # new clips get new addresses, because hosts cache them for a long time
+    for f in ("demo.mp4", "wall.mp4", "promo-bop.mp4"):  # new clips get new addresses, because hosts cache them for a long time
         land = land.replace(f'"{f}"', f'"{f}?v={hashlib.md5((site / f).read_bytes()).hexdigest()[:8]}"')
     (site / "landing.html").write_text(head % "" + pwa + land)
     # index.html only loads landing.html, so the host needs just a few tiny files
@@ -44,7 +48,6 @@ hb = here.parent / "headbop-studio" / "site"
 bop = (hb / "app.html").read_text().replace('<link rel="manifest" href="manifest.webmanifest">', "")
 (site / "bop-full.html").write_text(bop)
 (site / "bop.html").write_text('<!doctype html><meta charset="utf-8"><script>fetch("bop-full.html?v=%s").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()})</script>\n' % hashlib.md5(bop.encode()).hexdigest()[:8])
-shutil.copy(hb / "three.min.js", site / "three.min.js")
 for k in ("selfie", "face"):
     shutil.copytree(here / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
 # Saycut: the talk-first editor, same engine
@@ -60,11 +63,7 @@ sv = hashlib.md5((say / "studio.html").read_bytes()).hexdigest()[:8]
 (say / "index.html").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (say / "index.html").read_text()))
 (say / "manifest.webmanifest").write_text((site / "manifest.webmanifest").read_text().replace("Joltcut", "Saycut").replace("joltcut", "saycut").replace("#141415", "#ffe000").replace("app.html", "./").replace("Video editor with transitions, effects and beat sync", "Edit videos by saying what you want"))
 (say / "sw.js").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (site / "sw.js").read_text()).replace("joltcut", "saycut").replace("./app.html", "./"))
-for f in ("bop.html", "bop-full.html", "three.min.js"):
+for f in ("bop.html", "bop-full.html"):
     shutil.copy(site / f, say / f)
 shutil.copytree(site / "ml", say / "ml", dirs_exist_ok=True)
-# short clips shown while a video exports: each app shows the others
-for f, d in (("promo-say.mp4", site), ("promo-bop.mp4", site), ("promo-bop.mp4", say), ("promo-jolt.mp4", say)):
-    if (here / "promo" / f).exists():
-        shutil.copy(here / "promo" / f, d / f)
 print({p.name: p.stat().st_size // 1024 for p in site.iterdir()})

@@ -1,4 +1,4 @@
-const CACHE='saycut-v3',FILES=['./','./studio.html?v=d281924e','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='saycut-v3',FILES=['./','./studio.html?v=69115b21','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith('saycut')).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||!(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))||/(offline\.html|\.mp4)$/.test(u.pathname))return;
