@@ -1,7 +1,9 @@
 // every text: Hebrew, English, Arabic, Russian, Spanish, French
 const ORDER=['he','en','ar','ru','es','fr'],W={
-h1:['מבקשים. זה מצויר.','Wish it. See it.','تمنَّ. وشاهدها مرسومة.','Загадай. Нарисовано.','Pídelo. Ya está dibujado.','Demandez. C’est dessiné.'],
-sub:['כותבים כמה מילים ומקבלים ארבע תמונות. בחינם, בלי הרשמה, ואפשר לשנות עד שזה מושלם.','Type a few words and get four pictures. Free, no sign-up, and you can tweak until it is right.','اكتب بضع كلمات واحصل على أربع صور. مجاناً وبلا تسجيل، ويمكنك التعديل حتى تكتمل.','Напишите пару слов и получите четыре картинки. Бесплатно, без регистрации, меняйте сколько хотите.','Escribe unas palabras y recibe cuatro imágenes. Gratis, sin registro, y cámbialas hasta que queden bien.','Écrivez quelques mots et recevez quatre images. Gratuit, sans inscription, à retoucher autant que vous voulez.'],
+h1:['כמה מילים, ארבע תמונות','A few words, four pictures','بضع كلمات، أربع صور','Пара слов, четыре картинки','Unas palabras, cuatro imágenes','Quelques mots, quatre images'],
+from:['צויר כאן מהמילים','Drawn here from the words','رُسمت هنا من الكلمات','Нарисовано здесь по словам','Dibujado aquí con las palabras','Dessiné ici avec les mots'],
+fromQ:['סירה בים בלילה','boat on the sea at night','قارب في البحر ليل','лодка в море ночь','barco en el mar noche','bateau en mer nuit'],
+sub:['כותבים מה רוצים לראות, והאפליקציה מציירת. בחינם, בלי הרשמה, ואפשר לשנות עד שזה מושלם.','Write what you want to see and the app draws it. Free, no sign-up, and you can tweak until it is right.','اكتب ما تريد رؤيته والتطبيق يرسمه. مجاناً وبلا تسجيل، ويمكنك التعديل حتى تكتمل.','Напишите, что хотите увидеть, и приложение это нарисует. Бесплатно, без регистрации, меняйте сколько хотите.','Escribe lo que quieres ver y la app lo dibuja. Gratis, sin registro, y cámbialas hasta que queden bien.','Écrivez ce que vous voulez voir, l’application le dessine. Gratuit, sans inscription, à retoucher autant que vous voulez.'],
 ph:['מה לצייר?','What should I draw?','ماذا أرسم؟','Что нарисовать?','¿Qué dibujo?','Je dessine quoi ?'],
 go:['לצייר','Draw it','ارسم','Рисуй','Dibujar','Dessiner'],
 more:['עוד ארבע','Four more','أربع أخرى','Ещё четыре','Cuatro más','Encore quatre'],

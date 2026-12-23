@@ -6,8 +6,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#07060c",
- "theme_color": "#110f1a",
+ "background_color": "#121213",
+ "theme_color": "#1a1a1b",
  "description": "Make any picture bop its head to the beat and download it as a GIF or video.",
  "icons": [
   {

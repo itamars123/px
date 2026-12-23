@@ -23,14 +23,14 @@ head = ('<!doctype html>\n<html lang="he"><meta charset="utf-8">'
 site = here / "site"
 site.mkdir(exist_ok=True)
 pwa = ('<link rel="manifest" href="manifest.webmanifest">'
-       '<meta name="theme-color" content="#110f1a">'
+       '<meta name="theme-color" content="#1a1a1b">'
        '<meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-title" content="AI Headbop">'
        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
 (site / "app.html").write_text(head + pwa + webmeta.head("headbop") + tpl.replace("<title>AI Headbop</title>", "<title>" + webmeta.APPS["headbop"]["title"] + "</title>", 1))
 webmeta.write("headbop", site)
 # small start page: loads the full studio (app.html) and shows it in place
-(site / "index.html").write_text(head + pwa + webmeta.head("headbop", False) + webmeta.splash("headbop", "app.html", "#07060c", "#c9c3e6"))
+(site / "index.html").write_text(head + pwa + webmeta.head("headbop", False) + webmeta.splash("headbop", "app.html", "#121213", "#f2f1ee"))
 # the on-device AI models (face finder and person cut-out) are shared with Joltcut
 for k in ("selfie", "face"):
     if (here.parent / "joltcut" / "vendor" / k).exists():
@@ -42,7 +42,7 @@ v = hashlib.md5((site / "app.html").read_bytes()).hexdigest()[:8]
 (site / "manifest.webmanifest").write_text(json.dumps({
     "name": "AI Headbop", "short_name": "AI Headbop", "lang": "he", "dir": "rtl",
     "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#07060c", "theme_color": "#110f1a",
+    "background_color": "#121213", "theme_color": "#1a1a1b",
     "description": "Make any picture bop its head to the beat and download it as a GIF or video.",
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},

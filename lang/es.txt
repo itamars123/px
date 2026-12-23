@@ -804,3 +804,6 @@ Salida
 #730
 Bucle
 Wishpop: imágenes con palabras
+Escríbelo y el vídeo se edita
+Escribe lo que quieres ver y recibe cuatro imágenes para descargar.
+Abrir Wishpop
