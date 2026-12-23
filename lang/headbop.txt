@@ -1,4 +1,5 @@
 @es
+emptyN=Con una cara bien visible sale mejor
 looksT=Estilos listos
 figT=Estilo de la imagen
 crewT=Cuántos bailarines
@@ -200,6 +201,7 @@ del=Borrar
 s=Volumen|Tempo|Golpe|Cabeceos extra|Swing|Intensidad|Inclinar cabeza|Rebote del pelo|Mirar abajo|Altura del salto|Deslizar cuello|Estirar cuello|Inclinar cuerpo|Respiración|Mover brazos|Doblar codo|Encoger hombros|Mover piernas|Doblar rodilla|Rebote del cuerpo|Balanceo|Flotar|Mover mano|Efectos al ritmo|Zoom al ritmo|Sombra
 p=Chill|Groove|Boom bap|Hype|Headbang|Deslizar cuello
 @fr
+emptyN=Un visage bien net, c’est l’idéal
 looksT=Styles prêts
 figT=Style de l'image
 crewT=Combien de danseurs
@@ -401,6 +403,7 @@ del=Supprimer
 s=Volume|Tempo|Impact|Petits hochements|Swing|Intensité|Inclinaison tête|Rebond cheveux|Regard bas|Hauteur du saut|Glisser le cou|Étirer le cou|Pencher le corps|Respiration|Bouger les bras|Plier le coude|Hausser les épaules|Bouger les jambes|Plier le genou|Rebond du corps|Balancement|Flotter|Bouger la main|Effets au rythme|Zoom au rythme|Ombre
 p=Chill|Groove|Boom bap|Hype|Headbang|Glisser le cou
 @ru
+emptyN=Лучше всего, когда лицо видно чётко
 looksT=Готовые образы
 figT=Стиль картинки
 crewT=Сколько танцоров
@@ -602,6 +605,7 @@ del=Удалить
 s=Громкость|Темп|Резкость|Лишние кивки|Свинг|Сила|Наклон головы|Прыжок волос|Взгляд вниз|Высота прыжка|Сдвиг шеи|Вытягивание шеи|Наклон тела|Дыхание|Мах руками|Сгиб локтя|Пожать плечами|Движение ног|Сгиб колена|Прыжок тела|Качание|Парение|Движение кисти|Эффекты под бит|Зум под бит|Тень
 p=Чилл|Грув|Бум-бэп|Хайп|Хедбэнг|Сдвиг шеи
 @ar
+emptyN=الوجه الواضح يعطي أفضل نتيجة
 looksT=إطلالات جاهزة
 figT=نمط الصورة
 crewT=عدد الراقصين
