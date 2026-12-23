@@ -1,0 +1,116 @@
+# L look: id|he|en|ar|ru|es|fr|brightness,contrast,saturation,warmth,tint,fade,shadow rgb,highlight rgb
+L|tokyo|טוקיו בלילה|Tokyo night|ليل طوكيو|Ночной Токио|Noche de Tokio|Nuit de Tokyo|-.03,1.18,1.2,-.04,.05,.01,.01,-.03,.12,.07,-.01,.03
+L|summer|קיץ|Summer|صيف|Лето|Verano|Été|.05,1.06,1.22,.07,0,.01,0,.01,.01,.04,.03,-.04
+L|autumn|סתיו|Autumn|خريف|Осень|Otoño|Automne|0,1.08,1.05,.12,.02,.03,.03,0,-.03,.07,.02,-.06
+L|winter|חורף|Winter|شتاء|Зима|Invierno|Hiver|.05,1.04,.72,-.1,0,.04,-.01,.01,.06,.01,.03,.06
+L|spring|אביב|Spring|ربيع|Весна|Primavera|Printemps|.07,.98,1.15,.02,.01,.04,.01,.03,.02,.03,.03,.01
+L|horror|אימה|Horror|رعب|Хоррор|Terror|Horreur|-.1,1.34,.42,-.04,-.05,0,-.02,.03,.01,0,.03,-.01
+L|western|מערב פרוע|Western|الغرب المتوحش|Вестерн|Oeste|Western|.02,1.14,.78,.14,.02,.05,.05,.01,-.05,.07,.03,-.06
+L|space|חלל|Deep space|الفضاء|Космос|Espacio|Espace|-.07,1.26,1.1,-.08,.05,0,.02,-.03,.14,.04,0,.09
+L|jungle|ג׳ונגל|Jungle|أدغال|Джунгли|Selva|Jungle|-.03,1.14,1.18,.03,-.09,.01,-.04,.04,-.02,.03,.04,-.04
+L|neonl|אורות ניאון|Neon lights|أضواء النيون|Неоновые огни|Luces de neón|Néons|-.03,1.22,1.55,-.02,.07,0,.05,-.05,.12,.06,-.03,.06
+L|cocoa|קקאו|Cocoa|كاكاو|Какао|Cacao|Cacao|-.03,1.12,.55,.12,.03,.06,.05,.02,-.02,.05,.02,-.04
+L|peach|אפרסק|Peach|خوخ|Персик|Melocotón|Pêche|.07,.95,1.02,.07,.03,.06,.05,.01,0,.06,.02,-.01
+L|lavend|לבנדר|Lavender|لافندر|Лаванда|Lavanda|Lavande|.04,.98,.98,-.03,.06,.06,.03,0,.07,.03,0,.05
+L|lemon|לימון|Lemon|ليمون|Лимон|Limón|Citron|.05,1.04,1.18,.06,-.05,.02,-.01,.03,-.02,.05,.05,-.08
+L|cherry|דובדבן|Cherry|كرز|Вишня|Cereza|Cerise|0,1.16,1.25,.04,.07,.01,.06,-.03,.01,.06,-.02,.01
+L|olive|זית|Olive|زيتون|Олива|Oliva|Olive|-.01,1.02,.72,.05,-.06,.07,.01,.03,-.02,.04,.04,-.05
+L|navy|כחול ים|Navy|كحلي|Тёмно-синий|Azul marino|Bleu marine|-.05,1.18,.85,-.09,0,.02,-.05,-.01,.12,.02,.02,.05
+L|copper|נחושת|Copper|نحاس|Медь|Cobre|Cuivre|0,1.2,.85,.13,.03,.01,.04,0,-.05,.09,.02,-.08
+L|pearl|פנינה|Pearl|لؤلؤ|Жемчуг|Perla|Perle|.08,.92,.62,0,.02,.07,.02,.01,.03,.03,.02,.03
+L|ash|אפר|Ash|رماد|Пепел|Ceniza|Cendre|-.02,1.1,.25,-.02,0,.06,0,0,.01,.01,.01,.01
+L|hdr|חדות גבוהה|High detail|تفاصيل عالية|Высокая детализация|Alto detalle|Haute définition|.03,1.38,1.28,0,0,0,-.02,0,.02,.02,.02,.01
+L|soap|פסטל|Pastel|باستيل|Пастель|Pastel|Pastel|.1,.84,.88,.01,.02,.08,.03,.02,.05,.03,.01,.03
+L|sin|עיר החטאים|Ink city|مدينة الحبر|Город теней|Ciudad de tinta|Ville d’encre|-.05,1.75,.1,0,0,0,0,0,0,0,0,0
+L|sunburn|שזוף|Sunburnt|لفحة شمس|Загар|Bronceado|Hâlé|.02,1.12,1.2,.15,.05,.01,.05,0,-.03,.07,.01,-.07
+L|aqua|אקווה|Aqua|أكوا|Аква|Aqua|Aqua|.03,1.06,1.12,-.11,-.05,.02,-.04,.04,.06,-.01,.05,.04
+L|velvet|קטיפה|Velvet|مخمل|Бархат|Terciopelo|Velours|-.06,1.22,.95,.01,.07,.02,.05,-.03,.06,.05,-.01,.01
+L|drama|דרמה|Drama|دراما|Драма|Drama|Drame|-.04,1.32,.78,-.02,0,.01,-.03,0,.04,.04,.02,-.02
+L|old70|שנות ה־70|Seventies|السبعينات|70-е|Años 70|Années 70|.03,.96,.9,.12,-.01,.09,.05,.03,-.03,.06,.04,-.08
+L|old80|שנות ה־80|Eighties|الثمانينات|80-е|Años 80|Années 80|.02,1.1,1.28,.01,.05,.04,.04,-.02,.08,.06,0,.03
+L|old90|שנות ה־90|Nineties|التسعينات|90-е|Años 90|Années 90|.02,1.02,.92,-.03,-.03,.07,0,.03,.04,.03,.03,-.01
+L|ghibl|שדה פתוח|Open field|حقل مفتوح|Чистое поле|Campo abierto|Grand champ|.06,1.02,1.28,.03,-.04,.03,-.01,.03,.04,.03,.04,-.01
+L|shonen|קרב|Battle|معركة|Битва|Batalla|Combat|0,1.28,1.35,.04,.01,0,-.03,-.01,.05,.07,.02,-.05
+L|villain|נבל|Villain|شرير|Злодей|Villano|Méchant|-.07,1.32,1.05,-.05,.08,0,.05,-.04,.08,.03,-.04,.04
+L|street|רחוב|Street|شارع|Улица|Calle|Rue|0,1.22,.8,.01,-.02,.03,-.02,.02,.03,.05,.03,-.03
+L|sport|ספורט|Sport|رياضة|Спорт|Deporte|Sport|.03,1.26,1.2,-.02,0,0,-.03,0,.04,.03,.02,.02
+L|food|אוכל|Food|طعام|Еда|Comida|Cuisine|.05,1.1,1.25,.07,.01,0,.01,0,-.01,.04,.02,-.03
+L|skin|עור רך|Soft skin|بشرة ناعمة|Мягкая кожа|Piel suave|Peau douce|.06,.94,1.02,.04,.02,.03,.03,.01,.01,.03,.01,.01
+L|cloudy|מעונן|Overcast|غائم|Пасмурно|Nublado|Couvert|.02,.96,.6,-.05,0,.05,-.01,.01,.03,.01,.02,.03
+L|radio|רדיואקטיבי|Radioactive|مشع|Радиация|Radiactivo|Radioactif|.01,1.28,1.4,0,-.16,0,-.03,.07,-.03,.04,.1,-.08
+L|blueh|השעה הכחולה|Blue hour|الساعة الزرقاء|Синий час|Hora azul|Heure bleue|-.03,1.08,.95,-.13,.02,.03,-.02,0,.11,.02,.01,.07
+L|clay|חימר|Clay|طين|Глина|Arcilla|Argile|.02,1.02,.68,.1,.03,.06,.05,.02,0,.05,.02,-.02
+L|ruby|אודם|Ruby|ياقوت|Рубин|Rubí|Rubis|-.02,1.24,1.18,.05,.08,0,.08,-.03,0,.08,-.02,-.01
+L|jade|ירקן|Jade|يشم|Нефрит|Jade|Jade|0,1.1,1.02,-.04,-.08,.02,-.03,.05,.02,0,.05,.01
+L|sapph|ספיר|Sapphire|ياقوت أزرق|Сапфир|Zafiro|Saphir|-.02,1.18,1.15,-.12,.03,0,-.03,-.01,.12,0,.02,.09
+L|honeyl|דבש|Honey|عسل|Мёд|Miel|Miel|.03,1.08,1.05,.14,0,.03,.03,.02,-.05,.07,.04,-.08
+L|x2077|עתיד|Future|مستقبل|Будущее|Futuro|Futur|0,1.24,1.22,-.03,0,0,-.05,.04,.1,.1,.04,-.06
+# A in/out animation, O loop: kind|id|he|en|ar|ru|es|fr|javascript
+A|fromBig|ענק לקטן|Giant in|من ضخم|Из огромного|Desde gigante|Géant|q=>({s:1+6*(1-q)**4,o:cl(q*2,0,1),bl:.5*(1-out(q))})
+A|elastic|גומי|Elastic|مرن|Резинка|Elástico|Élastique|q=>({s:q>=1?1:1-Math.pow(2,-8*q)*Math.cos(q*20),o:cl(q*5,0,1)})
+A|bounceUp|קפיצות מלמטה|Bounce up|ارتداد للأعلى|Прыжок снизу|Rebote|Rebond|q=>({y:.9*(1-EASE.bounce.f(q))})
+A|cornerL|מהפינה|From the corner|من الزاوية|Из угла|Desde la esquina|Depuis le coin|q=>({x:-.9*(1-out(q)),y:.9*(1-out(q)),r:-40*(1-out(q))})
+A|cornerR|מהפינה השנייה|From the far corner|من الزاوية الأخرى|Из другого угла|Desde la otra esquina|Depuis l’autre coin|q=>({x:.9*(1-out(q)),y:-.9*(1-out(q)),r:40*(1-out(q))})
+A|coinIn|מטבע|Coin flip|قلب عملة|Монетка|Moneda|Pièce|q=>({ry:-540*(1-out(q)),s:.4+.6*out(q),o:cl(q*5,0,1)})
+A|barrel|גלגול חבית|Barrel roll|لفة برميلية|Бочка|Tonel|Tonneau|q=>({rx:-360*(1-out(q)),o:cl(q*5,0,1)})
+A|peekIn|הצצה|Peek|نظرة خاطفة|Подглядывание|Asomarse|Coup d’œil|q=>({x:q<.5?-.95+.25*Math.sin(q*Math.PI):-.7*(1-out((q-.5)*2)),r:q<.5?12:12*(1-out((q-.5)*2))})
+A|rocket|טיל|Rocket|صاروخ|Ракета|Cohete|Fusée|q=>({y:1.3*(1-out(q))**2,sy:1+1.4*(1-out(q)),sx:1-.45*(1-out(q)),bl:.4*(1-q)})
+A|stampIn|חותמת|Stamp|ختم|Печать|Sello|Tampon|q=>({s:q<.4?1+2.6*(1-q/.4):1,r:q<.4?-18*(1-q/.4):0,x:q>.4&&q<.7?.012*Math.sin(q*140):0,o:cl(q*6,0,1)})
+A|paperIn|דף נייר|Paper drop|سقوط ورقة|Падение листа|Hoja que cae|Feuille qui tombe|q=>({y:-.9*(1-q),x:.14*Math.sin(q*9)*(1-q),r:22*Math.sin(q*9+1)*(1-q),rx:35*Math.sin(q*7)*(1-q),o:cl(q*5,0,1)})
+A|glitchIn|כניסת גליץ׳|Glitch in|دخول متقطع|Глитч|Entrada glitch|Entrée glitch|q=>{const f=Math.floor(q*13),h=Math.sin(f*91.7);return{x:q<.85?.2*h*(1-q):0,sx:q<.85?1+.5*Math.sin(f*31):1,o:q<.85&&h>.55?0:1}}
+A|tvOn|הדלקת מסך|Screen on|تشغيل الشاشة|Включение экрана|Encender pantalla|Écran allumé|q=>({sy:q<.5?.02:.02+.98*out((q-.5)*2),sx:q<.5?out(q*2):1})
+A|unfold|פתיחה|Unfold|انفتاح|Раскрытие|Desplegar|Dépliage|q=>({rx:-90*(1-back(q)),sy:.2+.8*out(q),o:cl(q*5,0,1)})
+A|whipIn|וויפ|Whip in|دخول خاطف|Рывок|Latigazo|Fouetté|q=>({x:1.6*(1-out(q))**2,bl:.9*(1-out(q)),sx:1+.8*(1-out(q))})
+A|spiralIn|ספירלה|Spiral in|دخول حلزوني|По спирали|Entrada en espiral|Entrée en spirale|q=>{const e=1-out(q);return{x:.7*e*Math.cos(e*9),y:.7*e*Math.sin(e*9),s:.2+.8*(1-e),r:-300*e,o:cl(q*4,0,1)}}
+A|heavy|כבד|Heavy landing|هبوط ثقيل|Тяжёлое падение|Caída pesada|Chute lourde|q=>({y:q<.45?-1.2*(1-(q/.45)**2):0,sy:q>.45?1-.3*Math.exp(-(q-.45)*12)*Math.cos((q-.45)*34):1.15,sx:q>.45?1+.2*Math.exp(-(q-.45)*12)*Math.cos((q-.45)*34):.92})
+A|stepIn|מדרגות|Steps|خطوات|Ступени|Escalones|Marches|q=>{const f=Math.min(1,Math.ceil(q*5)/5);return{x:-1*(1-f),y:.5*(1-f)}}
+A|breathIn|נשימה|Breathe in|شهيق|Вдох|Inspirar|Inspiration|q=>({s:.86+.14*Math.sin(q*Math.PI/2),o:q*q})
+A|blink3|שלושה הבהובים|Three blinks|ثلاث ومضات|Три вспышки|Tres parpadeos|Trois clignements|q=>({o:q>=.9?1:Math.floor(q*6.6)%2?1:0})
+A|slideFade|החלקה עדינה|Soft slide|انزلاق ناعم|Мягкий сдвиг|Deslizamiento suave|Glissé doux|q=>({y:.09*(1-out(q)),o:q})
+A|swingIn|נדנדה|Swing in|تأرجح للداخل|Качели|Entrada en balanceo|Entrée balancée|q=>({r:60*Math.pow(2,-7*q)*Math.cos(q*16)*(1-q),y:-.25*(1-out(q)),o:cl(q*5,0,1)})
+A|portalIn|פורטל|Portal|بوابة سحرية|Портал|Portal|Portail|q=>({sx:Math.max(.02,out(q)**2),s:.6+.4*back(q),r:90*(1-out(q)),o:cl(q*4,0,1)})
+A|tumble|התהפכות|Tumble|تشقلب|Кувырок|Voltereta|Culbute|q=>({x:.9*(1-out(q)),rx:220*(1-out(q)),ry:160*(1-out(q)),o:cl(q*4,0,1)})
+O|dance|ריקוד|Dance|رقص|Танец|Baile|Danse|(t,b)=>({r:7*Math.sin(t*6.3),y:-.03*b,sx:1+.05*b,sy:1-.05*b})
+O|hop|קפיצות|Hopping|قفز|Прыжки|Saltitos|Petits sauts|t=>({y:-.07*Math.abs(Math.sin(t*6.3)),sy:1+.06*Math.sin(t*12.6)})
+O|orbitL|מסלול|Orbit|مدار|Орбита|Órbita|Orbite|t=>({x:.06*Math.cos(t*2.2),y:.05*Math.sin(t*2.2)})
+O|eight|שמינייה|Figure eight|رقم ثمانية|Восьмёрка|Ocho|Huit|t=>({x:.08*Math.sin(t*2),y:.04*Math.sin(t*4)})
+O|panicL|פאניקה|Panic|ذعر|Паника|Pánico|Panique|t=>{const f=Math.floor(t*22);return{x:.022*Math.sin(f*12.9),y:.018*Math.sin(f*7.7),r:4*Math.sin(f*3.3)}}
+O|bobL|נדנוד ראש|Nod|إيماء|Кивок|Cabeceo|Hochement|(t,b)=>({rx:18*b,y:.02*b})
+O|flagL|מתנופף|Waving|ترفرف|Развевается|Ondeando|Ondulation|t=>({ry:16*Math.sin(t*3),r:3*Math.sin(t*3+1),sx:1+.03*Math.sin(t*6)})
+O|heli|מסוק|Helicopter|مروحية|Вертолёт|Helicóptero|Hélicoptère|t=>({r:t*720%360})
+O|tick|תקתוק|Tick tock|تكتكة|Тик-так|Tictac|Tic-tac|t=>({r:(Math.floor(t*2)%2?1:-1)*9*Math.min(1,(t*2%1)*7)})
+O|beatHop|קפיצה בקצב|Beat hop|قفزة إيقاعية|Прыжок в бит|Salto al ritmo|Saut rythmé|(t,b)=>({y:-.08*b,s:1+.05*b})
+O|beatTilt|הטיה בקצב|Beat tilt|إمالة إيقاعية|Наклон в бит|Inclinación al ritmo|Inclinaison rythmée|(t,b)=>({r:(Math.floor(t*2)%2?1:-1)*10*b})
+O|neonL|נורה מקולקלת|Broken bulb|مصباح معطل|Мигающая лампа|Bombilla rota|Ampoule cassée|t=>({o:Math.sin(Math.floor(t*17)*78.2)>.72?.25:1})
+O|sailL|הפלגה|Sailing|إبحار|Плавание|Navegar|Navigation|t=>({y:.02*Math.sin(t*1.8),r:4*Math.sin(t*1.3),x:.02*Math.sin(t*.9)})
+O|coinL|מטבע מסתובב|Spinning coin|عملة دوارة|Крутящаяся монета|Moneda giratoria|Pièce qui tourne|t=>({ry:t*260%360})
+# P template: id|names|descriptions he/en/ar/ru/es/fr joined with ;|javascript body
+P|battle|קרב|Battle|معركة|Битва|Batalla|Combat|חתכים, אנרגיה וגלי הדף;Slashes, energy and shockwaves;قطعات وطاقة وموجات صدمة;Разрезы, энергия и ударные волны;Cortes, energía y ondas de choque;Entailles, énergie et ondes de choc|im:3,tune:'phonk',ev:2,tn:['xslash','energy','cutin','burst','crash'],curve:'hero',look:'shonen',fx:[['power~beat',.8],['shock',.7],['cuts',.5]],al:'pulse'
+P|nature|טבע|Nature|طبيعة|Природа|Naturaleza|Nature|עלים, עננים ואור רך;Leaves, clouds and soft light;أوراق وغيوم وضوء ناعم;Листья, облака и мягкий свет;Hojas, nubes y luz suave;Feuilles, nuages et lumière douce|im:2,tune:'chill',ev:4,tn:['leaves','clouds','flood','petalst'],curve:null,look:'ghibl',fx:[['leavesf',.8],['softf',.4]],al:'zoomSlow'
+P|galaxy|גלקסיה|Galaxy|مجرة|Галактика|Galaxia|Galaxie|כוכבים, מהירות אור וחורים שחורים;Stars, light speed and black holes;نجوم وسرعة الضوء وثقوب سوداء;Звёзды, скорость света и чёрные дыры;Estrellas, velocidad luz y agujeros negros;Étoiles, vitesse lumière et trous noirs|im:7,tune:'synth',ev:4,tn:['hole','tunnelT','ball','glowd'],curve:null,look:'space',fx:[['stars',.9],['warp~beat',.6]],al:'zoomSlow'
+P|paper|סקראפבוק|Scrapbook|سجل قصاصات|Скрапбук|Álbum de recortes|Scrapbook|נייר קרוע, קיפולים ומדבקות;Torn paper, folds and cutouts;ورق ممزق وطيات وقصاصات;Рваная бумага, складки и вырезки;Papel rasgado, pliegues y recortes;Papier déchiré, plis et découpes|im:6,tune:'chill',ev:2,tn:['torn','paperfold','book','crumple'],curve:null,look:'soap',fx:[['papercut',.55],['stutter~beat',.35]],al:null
+P|game|משחק וידאו|Video game|لعبة فيديو|Видеоигра|Videojuego|Jeu vidéo|פיקסלים, 8 ביט ומסך קרב;Pixels, 8-bit and a battle screen;بكسلات و8 بت وشاشة قتال;Пиксели, 8 бит и боевой экран;Píxeles, 8 bits y pantalla de combate;Pixels, 8 bits et écran de combat|im:5,tune:'synth',ev:2,tn:['bit8','gridpop','codefall','windows'],curve:null,look:'neonl',fx:[['hud',.8],['bit8~beat',.6]],al:null
+P|club|מועדון|Club|نادٍ|Клуб|Club|Club|לייזרים, אלומות וכדור דיסקו;Lasers, beams and a disco ball;ليزر وحزم ضوئية وكرة ديسكو;Лазеры, лучи и диско-шар;Láseres, haces y bola de disco;Lasers, faisceaux et boule disco|im:6,tune:'house',ev:1,tn:['clubs','flarehit','spin','neonw'],curve:null,look:'neonl',fx:[['beams',.8],['disco',.45],['zoomBeat',.8]],al:null
+P|fireice|אש וקרח|Fire and ice|نار وجليد|Огонь и лёд|Fuego y hielo|Feu et glace|להבות, כפור וסופות;Flames, frost and storms;لهب وصقيع وعواصف;Пламя, иней и бури;Llamas, escarcha y tormentas;Flammes, givre et tempêtes|im:0,tune:'epic',ev:2,tn:['fire','frost','lava','blizzard'],curve:'montage',look:'drama',fx:[['fireb',.6],['embers',.6],['shake~beat',.5]],al:'pulse'
+P|old|סרט ישן|Old cinema|سينما قديمة|Старое кино|Cine antiguo|Vieux cinéma|מקרן, שריטות וצבע ישן;Projector, scratches and early color;جهاز عرض وخدوش وألوان قديمة;Проектор, царапины и старый цвет;Proyector, arañazos y color antiguo;Projecteur, rayures et couleurs anciennes|im:2,tune:'chill',ev:4,tn:['projector','roll','eye','exposure'],curve:null,look:'old70',fx:[['scratch',.8],['twostrip',.7],['filmfr',1]],al:'zoomOut'
+P|popart|פופ־ארט|Pop art|بوب آرت|Поп-арт|Pop art|Pop art|צבעים חזקים ונקודות דפוס;Loud colors and print dots;ألوان قوية ونقاط طباعة;Яркие цвета и точки печати;Colores fuertes y puntos de imprenta;Couleurs vives et points d’impression|im:4,tune:'house',ev:2,tn:['print','burst','ctiles','sunburst'],curve:null,look:'pop',fx:[['popart~blink',.9],['zoomBeat',.7]],al:null
+P|horror|אימה|Horror|رعب|Хоррор|Terror|Horreur|הפרעות, רעמים ומצלמה שיכורה;Static, thunder and a dizzy camera;تشويش ورعد وكاميرا دائخة;Помехи, гром и пьяная камера;Estática, truenos y cámara mareada;Parasites, tonnerre et caméra ivre|im:1,tune:'drill',ev:4,tn:['channel','thunder','magnet','eye'],curve:null,look:'horror',fx:[['static~beat',.6],['drunk',.5],['vig',.8]],al:null
+P|threeD|תלת־ממד|3D world|عالم ثلاثي|3D-мир|Mundo 3D|Monde 3D|דלתות, קובייה וכדור מסתובב;Doors, boxes and spinning balls;أبواب وصناديق وكرات دوارة;Двери, кубы и вращающиеся шары;Puertas, cajas y bolas giratorias;Portes, boîtes et boules tournantes|im:5,tune:'trap',ev:2,tn:['door','carousel','cylinder','flyaway','gates'],curve:null,look:'hdr',fx:[['tiltp',.6],['shock',.5]],al:'orbit3'
+P|art|גלריה|Gallery|معرض|Галерея|Galería|Galerie|צבעי מים, מכחול וציור שמן;Watercolor, brush and oil paint;ألوان مائية وفرشاة وزيت;Акварель, кисть и масло;Acuarela, pincel y óleo;Aquarelle, pinceau et huile|im:3,tune:'epic',ev:4,tn:['drops','ink2','splat','lumamelt'],curve:null,look:'summer',fx:[['wcolor',.85]],al:'zoomSlow'
+# S sound: id|he|en|ar|ru|es|fr|seconds|javascript (osc, noise, kick, snare, clap, hat)
+S|thud|חבטה|Thud|ارتطام|Глухой удар|Golpe sordo|Choc sourd|.7|osc('sine',90,0,1,.45,{to:32,gl:.2});noise(0,.35,.1,'lowpass',500)
+S|glass|זכוכית נשברת|Glass break|كسر زجاج|Стекло разбилось|Cristal roto|Verre brisé|1.2|noise(0,.8,.12,'highpass',4000);for(let i=0;i<14;i++)osc('sine',2600+((i*1373)%5200),.02+i*.045,.12,.16)
+S|thunder|רעם|Thunder|رعد|Гром|Trueno|Tonnerre|2.4|noise(0,1,.14,'highpass',1800);noise(.05,1,2,'lowpass',420,{to:70});osc('sine',60,.05,.7,1.6,{to:28})
+S|rainS|גשם|Rain|مطر|Дождь|Lluvia|Pluie|2.4|noise(0,.35,2.1,'highpass',3500,{a:.2});for(let i=0;i<40;i++)noise(.05+((i*.619)%2.1),.18,.02,'bandpass',2500+((i*877)%4000),{q:5})
+S|powerup|טעינת כוח|Power up|شحن الطاقة|Прилив силы|Subida de energía|Montée en puissance|1.5|osc('sawtooth',90,0,.35,1.3,{to:900,a:.2,lp:500,lpTo:6000});osc('square',180,.1,.12,1.2,{to:1800,a:.2});noise(.2,.25,1.1,'bandpass',600,{to:6000,a:.6})
+S|levelup|עליית רמה|Level up|مستوى جديد|Новый уровень|Subir de nivel|Niveau supérieur|.9|[523,659,784,1047,1319].forEach((f,i)=>osc('square',f,i*.08,.2,.14));osc('triangle',1568,.42,.25,.4)
+S|fail|פספוס|Fail|فشل|Провал|Fallo|Raté|1.4|[392,370,349,311].forEach((f,i)=>osc('sawtooth',f,i*.27,.28,i>2?.55:.22,{lp:1400}))
+S|scratchS|סקראץ׳|Record scratch|خدش أسطوانة|Скретч|Scratch|Scratch|.5|noise(0,.8,.12,'bandpass',800,{to:3800,q:3});noise(.14,.8,.1,'bandpass',3600,{to:700,q:3});noise(.26,.8,.16,'bandpass',900,{to:4200,q:3})
+S|bubbleS|בועות|Bubbles|فقاعات|Пузыри|Burbujas|Bulles|1|for(let i=0;i<9;i++)osc('sine',300+((i*211)%500),i*.09,.35,.08,{to:900+((i*317)%900)})
+S|steps|צעדים|Footsteps|خطوات|Шаги|Pasos|Pas|1.6|for(let i=0;i<4;i++){noise(i*.38,.55,.07,'lowpass',700);noise(i*.38+.05,.18,.05,'highpass',2600)}
+S|knock|דפיקה בדלת|Knock|طرق الباب|Стук|Toc toc|Toc toc|.8|for(const x of[0,.17,.42]){osc('triangle',190,x,.7,.08,{to:110});noise(x,.4,.03,'bandpass',900)}
+S|clockS|תקתוק|Ticking|تكتكة|Тиканье|Tictac|Tic-tac|2|for(let i=0;i<4;i++)noise(i*.5,.6,.02,'bandpass',i%2?2400:3300,{q:7})
+S|magic|קסם|Magic|سحر|Волшебство|Magia|Magie|1.6|[0,4,7,11,14,18,21,26].forEach((n,i)=>osc('sine',660*2**(n/12),i*.07,.18,.7));noise(0,.1,1.2,'highpass',7000,{a:.3})
+S|robotS|רובוט|Robot|روبوت|Робот|Robot|Robot|.9|[220,330,180,440,260].forEach((f,i)=>osc('square',f,i*.15,.25,.12,{to:f*1.3,lp:1600}))
+S|horn|צופר|Air horn|بوق|Гудок|Bocina|Corne|1.4|for(const x of[0,.22,.44])for(const f of[466,587,698])osc('sawtooth',f,x,.2,x>.4?.7:.14,{dr:2})
+S|cheer|קהל|Crowd|جمهور|Толпа|Público|Foule|2.4|noise(0,.45,2,'bandpass',1100,{a:.5,q:.7,to:1500});noise(0,.25,2,'bandpass',2600,{a:.7,q:1.2});for(let i=0;i<26;i++)noise(.2+((i*.733)%1.9),.16,.03,'bandpass',1500+((i*631)%1800),{q:3})

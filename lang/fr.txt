@@ -379,7 +379,7 @@ Cet edit a été fait dans Joltcut, avec les modèles et effets de l'app.
 styles de texte
 effets sonores
 chansons originales
-Les chiffres incluent les variations : directions, couleurs et finitions de 61 transitions, 80 effets et 34 filtres de base.
+Les chiffres incluent les variations : directions, couleurs et finitions de 161 transitions, 218 effets et 80 filtres de base.
 Dites-le, elle monte
 L'assistant intégré comprend l'hébreu et l'anglais et modifie le projet sous vos yeux. Ça ne plaît pas ? Annulez en un geste.
 Fais-moi un edit manga

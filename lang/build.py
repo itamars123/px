@@ -10,7 +10,13 @@ def table(only=None):
     cols[3] = [fr(s) for s in cols[3]]
     assert all(len(c) == len(en) for c in cols)
     pad = lambda e, s: e[:len(e) - len(e.lstrip())] + s.strip() + e[len(e.rstrip()):] if s.strip() else e
-    return {e: [pad(e, c[i]) for c in cols] for i, e in enumerate(en) if e and (only is None or e in only)}
+    out = {e: [pad(e, c[i]) for c in cols] for i, e in enumerate(en) if e and (only is None or e in only)}
+    if only is None:  # the editors also need the names in the effect pack
+        import sys
+        sys.path.insert(0, str(here.parent / "joltcut" / "src" / "pack"))
+        import pack
+        for e, v in pack.names().items(): out.setdefault(e, v)
+    return out
 # picks the saved language, or the first one the device asks for that we have
 JS = '''const LANGS=%s,LXI={ar:0,ru:1,es:2,fr:3};
 const pickLang=k=>{const ok=x=>LANGS.some(l=>l[0]===x);try{const s=localStorage.getItem(k);if(ok(s))return s}catch(e){}for(const n of navigator.languages||[navigator.language||'']){const c=n.toLowerCase().split('-')[0].replace('iw','he');if(ok(c))return c}return'en'};
@@ -18,7 +24,7 @@ const langMenu=(sel,cur,fn)=>{sel.innerHTML=LANGS.map(([k,n])=>`<option value="$
 ''' % json.dumps(LANGS, ensure_ascii=False)
 def script(only=None):
     return JS + "const LX=" + json.dumps(table(only), ensure_ascii=False, separators=(",", ":")) + ''';
-const isRTL=l=>l==='he'||l==='ar',trL=(l,en)=>{if(l==='en'||l==='he'||!en)return en;const r=LX[en];if(r)return r[LXI[l]];return en.includes(' · ')?en.split(' · ').map(x=>trL(l,x)).join(' · '):en};
+const isRTL=l=>l==='he'||l==='ar',trL=(l,en)=>{if(l==='en'||l==='he'||!en)return en;const r=LX[en];if(r)return r[LXI[l]];const ar=en.match(/^(.+) ([←↑→↓↔↕])$/);if(ar&&LX[ar[1]])return LX[ar[1]][LXI[l]]+' '+ar[2];return en.includes(' · ')?en.split(' · ').map(x=>trL(l,x)).join(' · '):en};
 '''
 def headbop():
     out, cur = {}, None

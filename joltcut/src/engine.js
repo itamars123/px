@@ -11,6 +11,11 @@ vec2 io(vec2 u){return (u-.5)*OM+.5;}vec4 a(vec2 u){return texture(A,mr(io(u)));
 vec4 a0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(A,io(u));}vec4 b0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(B,io(u));}
 vec2 rot(vec2 u,float r){float s=sin(r),c=cos(r);u=(u-.5)*vec2(R.x/R.y,1.);u=mat2(c,-s,s,c)*u;return u/vec2(R.x/R.y,1.)+.5;}
 vec2 asp(vec2 u){return (u-.5)*vec2(R.x/R.y,1.);}float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}float eio(float x){return x*x*(3.-2.*x);}float ex(float x){return x<.5?16.*x*x*x*x*x:1.-pow(-2.*x+2.,5.)/2.;}
+float fbm(vec2 x){return ns(x)*.5+ns(x*2.1+7.)*.27+ns(x*4.3+3.)*.15+ns(x*8.7)*.08;}
+vec3 vo(vec2 u){vec2 i=floor(u),c=i;float d=9.,e=9.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++){vec2 g=i+vec2(x,y);float l=length(u-g-vec2(h2(g),h2(g+7.3)));if(l<d){e=d;d=l;c=g;}else if(l<e)e=l;}return vec3(d,e-d,h2(c+1.7));}
+float bx(vec2 q,vec2 s){vec2 d=abs(q)-s;return length(max(d,0.))+min(max(d.x,d.y),0.);}mat2 m2(float r){float s=sin(r),c=cos(r);return mat2(c,-s,s,c);}
+float edg(vec2 u){vec2 e=1.5/R*max(1.,R.y/900.);return length(vec2(lum(a(u+vec2(e.x,0.)).rgb)-lum(a(u-vec2(e.x,0.)).rgb),lum(a(u+vec2(0.,e.y)).rgb)-lum(a(u-vec2(0.,e.y)).rgb)));}
+vec4 blu(vec2 u,float r){vec4 c=vec4(0);for(int i=0;i<20;i++){float g=float(i)*2.4,q=sqrt((float(i)+.5)/20.)*r;c+=a(u+vec2(cos(g)*R.y/R.x,sin(g))*q);}return c/20.;}
 vec3 hsv(float h,float s,float l){return l*mix(vec3(1),clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.),s);}
 `;
 // blurred move helpers: sum of samples along a path, switching picture half way

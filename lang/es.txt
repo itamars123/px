@@ -379,7 +379,7 @@ Este edit se hizo en Joltcut, con las plantillas y efectos que tienes en la app.
 estilos de texto
 efectos de sonido
 canciones originales
-Las cifras incluyen variaciones: direcciones, colores y acabados de 61 transiciones, 80 efectos y 34 filtros base.
+Las cifras incluyen variaciones: direcciones, colores y acabados de 161 transiciones, 218 efectos y 80 filtros base.
 Díselo y lo edita
 El asistente integrado entiende hebreo e inglés y cambia el proyecto delante de ti. ¿No te gusta? Deshazlo con un toque.
 Hazme un edit manga

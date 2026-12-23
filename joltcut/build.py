@@ -11,7 +11,9 @@ demo = ["data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode() fo
 head = '<!doctype html>\n<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover%s">\n'
 pwa = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#141415"><meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joltcut"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
-js = lang.script() + "\n".join(r("src/" + f) for f in ("engine.js", "catalog.js", "core.js", "ml.js", "ai.js", "app.js", "ui.js"))
+sys.path.insert(0, str(src / "pack"))
+import pack
+js = lang.script() + pack.fill("\n".join(r("src/" + f) for f in ("engine.js", "catalog.js", "core.js", "ml.js", "ai.js", "app.js", "ui.js")))
 mux = "/*\n" + r("vendor/mp4-muxer-LICENSE.txt").strip() + "\n*/\n" + r("vendor/mp4-muxer.js").replace("</script", "<\\/script")
 page = r("src/app.html").replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
 (site / "studio.html").write_text(head % ",maximum-scale=1" + pwa + page)
