@@ -9,10 +9,11 @@ There are no built-in characters: people add their own pictures. Run from this f
 import base64, json, pathlib, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import webmeta
+from lang import build as lang
 
 here = pathlib.Path(__file__).parent
 chars = here / "characters"
-tpl = (here / "template.html").read_text()
+tpl = (here / "template.html").read_text().replace("/*LANG*/", lang.headbop())
 page = tpl
 head = ('<!doctype html>\n<html lang="he"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n')

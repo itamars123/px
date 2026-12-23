@@ -41,7 +41,7 @@ const LET={line:{n:['מתאר','Outline'],f:p=>({f:p[2],st:p[3],sw:.17})},glow:{
 const styOf=id=>{if(TSTY[id])return TSTY[id];const[a,b]=String(id).split('~');return LET[a]?.f(PAL[b]||PAL.white)||TSTY.plain};
 CAT.text=[];{const ks=['pop','slam','up','spin','fade','door','squash','drop','flick'];for(const a of ks)for(const b in PAL)for(const l in LET)CAT.text.push({id:`${l}~${b}`,ai:a,n:[0,1].map(i=>`${LET[l].n[i]} · ${PAL[b][i]} · ${ANIM[a].n[i]}`),f:l})}
 const TMODE={all:['הכול','All'],type:['הקלדה','Typing'],words:['מילה מילה','Word by word'],solo:['מילה אחת','One word'],karaoke:['הדגשה','Highlight']};
-let fontVer=0;const loadFont=f=>document.fonts?document.fonts.load(`700 40px "${f}"`,'אבגABC').then(()=>{fontVer++;dirty=true}).catch(()=>{}):0;
+let fontVer=0;const loadFont=f=>document.fonts?document.fonts.load(`700 40px "${f}"`,'אבגABCéЖяسلم').then(()=>{fontVer++;dirty=true}).catch(()=>{}):0;
 const tCache=new Map();
 function textPic(o,lt,W,H){
  const words=o.text.split(/(\s+)/),real=words.filter(w=>w.trim()),n=real.length,span=Math.min(o.len*.8,Math.max(.3,n*.32)),u=cl(lt/span,0,1);let shown=o.text,hi=-1;

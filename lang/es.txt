@@ -1,0 +1,805 @@
+#0
+No hay espacio en el navegador para guardar este proyecto
+No se pudo cargar la IA. Revisa tu conexión.
+La IA no se cargó aquí. Prueba en la web de la app.
+La IA está buscando a la persona
+Buscando caras
+Eligiendo los mejores momentos
+Primero añade vídeos o fotos
+todos los clips
+clip
+Plantilla
+#10
+Música quitada
+Música:
+Corte cada
+pulsos
+Filtro
+Imagen ajustada
+Efecto
+Efectos eliminados
+Transiciones quitadas
+Transiciones:
+#20
+al azar
+Texto
+Texto:
+Texto quitado
+Subtítulos añadidos:
+Ritmo de fotos ajustado
+Curva de velocidad
+Velocidad
+Formato
+Fondo nuevo
+#30
+La imagen llena el cuadro
+Movimiento añadido
+Recortado:
+Duración total:
+Borrado:
+Clips reordenados
+Volumen
+Sonido
+Conservé los momentos más fuertes
+Silencios cortados:
+#40
+No hay silencios
+El encuadre sigue la cara
+No se encontró ninguna cara
+El fondo ha vuelto
+Quité el fondo de detrás de la persona
+Headbop funciona con fotos. Añade una foto y prueba otra vez.
+La cabeza se mueve en
+Forma añadida
+Deshecho
+Reproduciendo
+#50
+Abriendo exportación
+La clave fue rechazada. Revísala en los ajustes de IA.
+Esta clave no tiene más cuota.
+Los subtítulos automáticos necesitan una clave de IA (la de Gemini es gratis). O pega el texto que quieras.
+La IA está escuchando
+Por ejemplo: haz un edit anime de 10 segundos con phonk
+archivos
+En Safari: botón Compartir y luego Añadir a pantalla de inicio
+En el menú del navegador elige Instalar o Añadir a pantalla de inicio
+Hazme un edit anime
+#60
+Corta al ritmo cada 2 pulsos
+Quita el fondo de detrás de la persona
+Deja solo los mejores momentos
+Haz que la cabeza de la foto se mueva
+Escribe "este momento"
+Listo.
+No lo entendí. Prueba "make a manga edit", "add phonk music" o "write hello".
+Conecta una IA en los ajustes para que entienda cualquier cosa.
+¿Qué editamos?
+Dímelo con tus palabras y yo edito el vídeo.
+#70
+Volver a antes de esto
+Cambio revertido
+Di qué hacer...
+Enviar
+Añadir archivos
+Recibí
+archivos. ¿Qué hago con ellos?
+Ajustes de IA
+Hablar
+El micrófono no está disponible
+#80
+AI Headbop funciona en la web, no en el archivo descargado.
+No se pudo animar esta imagen.
+Tardó demasiado. Prueba otra vez.
+Buscando la cara y moviendo la cabeza
+Cargando archivos
+No se pudo abrir
+Pon el cursor dentro del clip para dividirlo
+Fotograma clave quitado
+Fotograma clave añadido. Avanza en el tiempo y cambia posición o tamaño.
+Preparando el sonido
+#90
+Primero añade fotos o vídeos
+Montando el edit
+Tu edit está listo. Cambia lo que quieras.
+Primero añade música
+Este navegador no puede exportar vídeo. Prueba Chrome o Safari actualizado.
+Pausa
+Reproducir
+Transición
+Añadir medios
+Añadir música
+#100
+Movimiento y 3D
+Gráfico
+Efectos
+Máscara
+Editor IA
+Plantillas
+Medios
+Música
+Sonidos
+Transiciones
+#110
+Herramientas IA
+Headbop
+Capa
+Formas
+Stickers
+Al ritmo
+Formato
+Borrar
+Duplicar
+Volumen
+#120
+Fotograma clave
+Animar
+Posición
+Filtro
+Ajustar
+Velocidad
+Duración
+Congelar
+Reemplazar
+Editar
+#130
+Estilo
+Fusión
+Diseño
+Quitar fondo
+Cambiar efecto
+Intensidad
+Listo
+Mi texto
+Abc
+Favorito
+#140
+Buscar en
+Al azar
+Mis favoritos
+Limpio
+Aún no hay favoritos. Toca la estrella de un efecto para guardarlo aquí.
+No hay resultados. Prueba otra palabra.
+Plantillas: un edit completo con un toque
+La plantilla corta tus clips al ritmo y añade transiciones, efectos y un filtro. Si añadiste tu canción, usa esa.
+Una canción de mi dispositivo
+canciones
+#150
+La música incluida la crea la app y es de uso libre. En tu canción el ritmo se detecta solo.
+sonidos
+Normal
+efectos
+Con color
+En todo el vídeo
+Necesitas al menos dos clips para poner una transición.
+transiciones
+Sin transición aquí
+Aplicar a todos los cortes
+#160
+Transiciones al azar
+Aplicado a todos
+Duración de la foto
+Misma duración en todas las fotos
+Curva de velocidad
+Animación
+Filtros
+filtros
+Sin filtro
+Aplicar a todos los clips
+#170
+Brillo
+Contraste
+Saturación
+Calidez
+Nitidez
+Restablecer
+Posición y tamaño
+Tamaño
+Rotación
+Izquierda / derecha
+#180
+Arriba / abajo
+Opacidad
+Esquinas redondas
+Llenar el cuadro
+Voltear en horizontal
+Voltear en vertical
+También puedes arrastrar en la vista previa y pellizcar para cambiar tamaño y girar.
+Entrada gradual
+Silenciar todos los clips
+El cerebro de la IA
+#190
+Conectado:
+Ahora funciona el cerebro incluido: gratis, sin conexión y bueno con peticiones comunes. Para hablar con libertad y tener subtítulos automáticos, conecta tu clave.
+Pega tu clave de API
+Conectar
+Conectado. La clave se queda en este navegador.
+Desconectar
+Gemini ofrece una clave gratis en Google AI Studio. La clave se queda contigo y va directa a Google u OpenAI. Se envía una descripción del proyecto y, para subtítulos, el sonido.
+Primero añade fotos o vídeos
+Di qué quieres y lo edita
+Restaurar fondo
+#200
+Quitar fondo
+Deja solo a la persona. Funciona en tu dispositivo
+Seguir la cara
+Centra la cara y ajusta el cuadro
+Mejores momentos
+Encuentra la mejor parte de cada vídeo
+Cortar silencios
+Quita las pausas al hablar
+Subtítulos automáticos
+Necesita una clave de IA
+#210
+Una foto de este proyecto
+Mover la cabeza en la foto
+Foto
+Una imagen nueva sobre el vídeo
+Elegir una imagen
+Abrir el estudio completo de AI Headbop
+La cara se detecta sola y la cabeza sigue el ritmo de tu canción. Todo se queda en tu dispositivo.
+Texto nuevo
+Estilos listos
+estilos
+#220
+Diseño de la forma
+Segundo color (degradado)
+Efectos en esta capa
+Hasta 6 efectos por capa
+Banda
+Ancho
+Alto
+Suavizado
+Dentro
+Fuera
+#230
+Movimiento y 3D
+Desenfoque de movimiento activado
+Activar desenfoque de movimiento
+Cantidad de desenfoque
+Girar de lado
+Temblor
+Velocidad del temblor
+Todo aquí puede cambiar con el tiempo: añade un fotograma clave, avanza y cámbialo.
+Gráfico de movimiento
+El gráfico define cómo se mueve entre dos fotogramas clave. Añade al menos dos.
+#240
+Añadir fotograma clave aquí
+Cómo aparece el texto
+Letras y colores
+Fuente
+Abc Ñáé
+Otro color
+Espacio entre letras
+Derecha
+Centro
+Izquierda
+#250
+Trama y Sumar ocultan un fondo negro. Multiplicar oculta uno blanco.
+Quitar el fondo
+IA: fondo quitado. Toca para restaurar
+IA: dejar solo a la persona
+O por color
+No
+Pantalla verde
+Pantalla azul
+Negro
+Blanco
+#260
+Color exacto
+Tolerancia
+Cortar al ritmo
+Añade música y la app encontrará el ritmo.
+Tempo detectado:
+Las líneas de la línea de tiempo son los pulsos.
+¿Cada cuánto cortar?
+Cada pulso
+Cada 2
+Cada 4
+#270
+Cada 8
+¿Tempo incorrecto?
+Mitad
+Doble
+Mover atrás
+Mover adelante
+TikTok
+Instagram
+Cuadrado
+YouTube
+#280
+Fondo
+Llenar el cuadro en todos los clips
+Primero añade una foto o un vídeo
+Resolución
+Fotogramas por segundo
+Calidad
+Archivo pequeño
+Alta
+Máxima
+Un anuncio nuestro
+#290
+Error al exportar:
+Borrar proyecto
+¿Borrar?
+Proyecto
+Abriendo proyecto
+Faltaban algunos archivos y se quitaron
+Este navegador no tiene WebGL2, así que aquí no se puede editar.
+Preparando imágenes de ejemplo
+Preparando la demo
+Mi demo
+#300
+TU MOMENTO
+Deshacer
+Rehacer
+Atrás
+Aquí no se pueden guardar archivos. Abre la app en su web.
+Nuevo edit
+Elige fotos y vídeos
+Probar la demo
+Un edit terminado para jugar
+Proyecto vacío
+#310
+Empezar de cero
+Mis proyectos
+Aún no hay proyectos. Todo se guarda solo en este dispositivo.
+Exportar
+Exportar vídeo
+Empezar exportación
+Exportando tu vídeo
+Deja esta pantalla abierta hasta que termine.
+Cancelar
+Tu vídeo está listo
+#320
+Guardar
+Compartir
+Cerrar
+Instalar
+Dilo. Ya está editado.
+Escribe lo que quieres con tus palabras y el editor lo hace: cortes, música, efectos y texto.
+Añadir vídeos
+Probar con imágenes de ejemplo
+Abrir archivos
+Mis vídeos
+#330
+Aún no hay vídeos. Todo se guarda solo en este dispositivo.
+Joltcut: editor de vídeo completo
+AI Headbop: tu foto mueve la cabeza
+Privacidad
+Manual
+Edits
+que detienen el scroll
+Un editor de vídeo completo en tu navegador: transiciones, efectos, movimiento 3D y una IA que edita contigo. Gratis y sin registro.
+Instalar la app
+Abrir en el navegador
+#340
+Activar sonido
+Todo esto ya está dentro
+Este edit se hizo en Joltcut, con las plantillas y efectos que tienes en la app.
+estilos de texto
+efectos de sonido
+canciones originales
+Las cifras incluyen variaciones: direcciones, colores y acabados de 61 transiciones, 80 efectos y 34 filtros base.
+Díselo y lo edita
+El asistente integrado entiende hebreo e inglés y cambia el proyecto delante de ti. ¿No te gusta? Deshazlo con un toque.
+Hazme un edit manga
+#350
+Córtalo al ritmo
+Pon un título grande al principio
+Más rápido, con rayos
+Herramientas de editor
+Fotogramas clave y gráfico de movimiento
+Mueve, escala y gira cualquier capa, con curvas que dibujas tú.
+Capas, máscaras y fusión
+Cinco máscaras y 16 modos de fusión, vídeo sobre vídeo.
+Inclinación 3D y desenfoque
+Inclina en profundidad, con un desenfoque como de cámara real.
+#360
+Ritmo y velocity
+Añade una canción. Los cortes y cambios de velocidad caen en los pulsos.
+Quitar el fondo
+La IA de tu propio dispositivo recorta personas y sigue caras.
+Exporta hasta 4K
+24, 30 o 60 fotogramas por segundo, hasta donde llegue tu dispositivo. Sin marca de agua.
+Un complemento incluido: añade una foto y la cabeza se mueve con tu canción.
+Abrir AI Headbop
+¿Sin paciencia para líneas de tiempo? Di lo que quieres y el vídeo se edita en un chat.
+Abrir Saycut
+#370
+Consíguelo
+La app se instala desde esta web, sin tienda de apps. Una vez instalada también funciona sin conexión.
+Android
+Abre esta web en Chrome.
+Toca Instalar la app.
+Si no pasa nada: menú de tres puntos y Añadir a pantalla de inicio.
+iPhone y iPad
+Abre la app en Safari.
+Toca el botón Compartir.
+Elige Añadir a pantalla de inicio.
+#380
+Abrir la app
+Ordenador
+En Chrome o Edge, pulsa Instalar la app.
+O descarga un archivo que se abre en el navegador con doble clic.
+Descargar el archivo (2,5 MB)
+Tus vídeos y fotos se quedan en tu dispositivo y nunca se suben. Los personajes y la música de la demo son originales.
+Política de privacidad
+Ninguno
+Fundido
+Fundido a negro
+#390
+Destello
+Barrido izquierda
+Barrido derecha
+Barrido arriba
+Acercar
+Alejar
+Giro
+Giro con zoom
+Sacudida
+Rebote
+#400
+Estirar
+Remolino
+Deformar
+Ondas
+Glitch
+RGB separado
+Píxeles
+Quemado
+Tinta
+Círculo
+#410
+Deslizar
+Diagonal
+Persianas
+Cubo
+Voltear
+Mosaicos
+Zoom al ritmo
+Estrobo
+Destello al ritmo
+Zoom borroso
+#420
+Balanceo
+Cinta VHS
+Pantalla antigua
+Pixelar
+Película antigua
+Grano
+Brillo de sueño
+Fuga de luz
+Lluvia
+Nieve
+#430
+Chispas
+Espejo
+Cuatro partes
+Tres partes
+Caleidoscopio
+Ola
+Ojo de pez
+Bordes neón
+Cómic
+Duotono
+#440
+Térmico
+Negativo
+Ciclo de color
+Barras de cine
+Viñeta
+Original
+Pop
+Cine
+Hora dorada
+Hielo
+#450
+Noche
+Retro
+Rosa
+Ácido
+Mate
+Noir
+Plata
+Bosque
+Romper
+Reloj
+#460
+Corazón
+Estrella
+Diamante
+División
+Pasar página
+Derretir
+Puntos manga
+Polvo
+Líneas de velocidad
+Impacto
+#470
+Pincel
+Zigzag
+Viñetas manga
+Corte de espada
+Rayo
+Líquido
+Anillos
+Tiras
+Desenfoque
+Apagar TV
+#480
+Rollo de película
+Plegar
+Eco
+Cartas
+Cuatro esquinas
+Hexágonos
+Prisma
+Caída
+Barrido de luz
+Mosaico
+#490
+Tirón
+Resplandor
+Mono
+Golpe
+Líneas manga
+Sol
+Tirón de zoom
+Película
+arriba
+inverso
+#500
+abajo
+Normal
+Trama
+Sumar
+Multiplicar
+Superponer
+Luz suave
+Luz fuerte
+Sobreexponer color
+Subexponer color
+#510
+Oscurecer
+Aclarar
+Diferencia
+Exclusión
+Restar
+Color
+Luminosidad
+Tinta manga
+Manga con rojo
+Cuadros de impacto
+#520
+Aura
+Brasas
+Confeti
+Corazones
+Bokeh
+Pétalos
+Burbujas
+Niebla
+Rayos de luz
+Destello de lente
+#530
+Posterizar
+Semitono
+Boceto
+Óleo
+Rayos X
+Visión nocturna
+Oro
+Solo rojo
+Holograma
+Tono dividido
+#540
+Cortes
+Goteo de píxeles
+Lluvia digital
+Escáner
+Zoom lento
+Latido
+Giro al ritmo
+Dolly
+Cámara en mano
+RGB radial
+#550
+Borde borroso
+Miniatura
+Calor
+Bajo el agua
+Gelatina
+Reflejo
+Nueve partes
+Infinito
+Mini planeta
+Túnel
+#560
+Marco al ritmo
+Foto instantánea
+Cámara de seguridad
+Constante
+Al ritmo
+Creciente
+Decreciente
+Parpadeo
+Cálido
+Frío
+#570
+Rosa y azul
+Turquesa y naranja
+Anime
+Manga
+Sakura
+Ciber
+Desierto
+Océano
+Luz de luna
+Carmesí
+#580
+Caramelo
+Café
+Vintage
+Película cálida
+Película verde
+Decolorado
+Lo-fi
+Menta
+Uva
+Ámbar
+#590
+Acero
+Amanecer
+Tóxico
+Suave
+Intenso
+Desvaído
+Fresco
+Rosado
+Verdoso
+Vívido
+#600
+Pálido
+Claro
+Oscuro
+Montaje
+Héroe
+Bala
+Acelerar
+Frenar
+Pulsos
+Suave
+#610
+Lineal
+Entrada suave
+Salida suave
+Seco
+Pasarse
+Impulso
+Elástico
+Mantener
+Zoom
+Crecer
+#620
+Desde la izquierda
+Desde la derecha
+Desde abajo
+Entrada borrosa
+Puerta
+Inclinación
+Golpe
+Rodar
+Aplastar
+Vuelo
+#630
+Titileo
+Pulso
+Vibración
+Flotar
+Balanceo 3D
+Giro 3D
+Bamboleo
+Zoom lento
+Alejar
+Paneo
+#640
+Drift
+Trap
+House
+Chill
+Épico
+Fuuush
+Bum
+Subida
+Clic
+Cámara
+#650
+Baile
+Synthwave
+Drill
+Láser
+Moneda
+Espada
+Bofetada
+Descarga
+Swish
+Campana
+#660
+Alarma
+Teclado
+Rebobinar
+Parada de cinta
+Caída de sub
+Brillo
+Viento
+Redoble
+
+Rápido
+#670
+Lento
+Distorsionado
+Invertido
+Lejano
+Todo el cuerpo
+Solo la cabeza
+Cabeza y cuerpo
+Saltos
+Contorno
+Neón
+#680
+Caja
+Degradado
+Sombra dura
+Bloque 3D
+Hueco
+Línea doble
+Todo
+Palabra a palabra
+Una palabra
+Resaltar
+#690
+Rectángulo
+Redondeado
+Anillo
+Triángulo
+Flecha
+Línea
+Explosión
+Bocadillo
+Rayo
+Hexágono
+#700
+Cruz
+Marco
+Velocity
+Cambios de velocidad, zooms y sacudidas al ritmo
+Digital, nítido y rápido
+Fiesta
+Un corte en cada pulso, con destellos
+Cinematográfico
+Lento y amplio, con barras de cine
+Cinta
+#710
+Un vídeo casero de los noventa
+Sueño
+Suave, brillante y con chispas
+Tinta, puntos y rebotes
+Tinta negra, viñetas e impactos
+Colores vivos, rayos y brasas
+Lujo
+Oro, 3D y movimientos suaves
+Hologramas, código y glitches
+Líneas brillantes en la oscuridad
+#720
+Movimiento
+Digital
+Ambiente
+Espejos y deformación
+Color y marco
+Anime y manga
+Básico
+Distorsión
+Entrada
+Salida
+#730
+Bucle

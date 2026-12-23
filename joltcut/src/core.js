@@ -1,7 +1,7 @@
 // ---------- helpers and language ----------
 const $=id=>document.getElementById(id),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,q)=>a+(b-a)*q,uid=()=>Math.random().toString(36).slice(2,9),wait=ms=>new Promise(r=>setTimeout(r,ms));
-let L='he';try{L=localStorage.getItem('jc.lang')||((navigator.language||'').startsWith('en')?'en':'he')}catch(e){}
-const _=(he,en)=>L==='he'?he:en,nm=a=>a[L==='he'?0:1];
+let L=pickLang('jc.lang');
+const _=(he,en)=>L==='he'?he:trL(L,en),nm=a=>L==='he'?a[0]:trL(L,a[1]);
 const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const canvasOf=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
