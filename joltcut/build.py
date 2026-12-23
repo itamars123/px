@@ -1,5 +1,5 @@
 """Builds Joltcut into site/: app.html (the whole editor in one file), index.html (the landing page) and the install files."""
-import base64, json, pathlib, shutil
+import base64, hashlib, json, pathlib, shutil
 here = pathlib.Path(__file__).parent
 src, site = here / "src", here / "site"
 site.mkdir(exist_ok=True)
@@ -8,8 +8,10 @@ demo = ["data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode() fo
 head = '<!doctype html>\n<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover%s">\n'
 pwa = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#141415"><meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joltcut"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
-js = "\n".join(r("src/" + f) for f in ("engine.js", "core.js", "app.js", "ui.js"))
+js = "\n".join(r("src/" + f) for f in ("engine.js", "catalog.js", "core.js", "ml.js", "ai.js", "app.js", "ui.js"))
 mux = r("vendor/mp4-muxer.js").replace("</script", "<\\/script")
+bops = ["data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((here / "bops").glob("*.webp"))]
+js = "const BOPI=" + json.dumps(bops) + ";\n" + js
 page = r("src/app.html").replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
 (site / "studio.html").write_text(head % ",maximum-scale=1" + pwa + page)
 # app.html is a small start page: it loads the full editor and shows it in place
@@ -23,16 +25,41 @@ if (src / "index.html").exists():
 (site / "manifest.webmanifest").write_text(json.dumps({"name": "Joltcut", "short_name": "Joltcut", "id": "joltcut", "lang": "he", "dir": "rtl", "start_url": "app.html", "scope": "./", "display": "standalone",
   "background_color": "#141415", "theme_color": "#141415", "categories": ["photo", "video"], "description": "Video editor with transitions, effects and beat sync",
   "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False))
-(site / "sw.js").write_text("""const CACHE='joltcut-v2',FILES=['./app.html','./studio.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+(site / "sw.js").write_text("""const CACHE='joltcut-v3',FILES=['./app.html','./studio.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith('joltcut')).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||!(u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))||/(offline\\.html|\\.mp4)$/.test(u.pathname))return;
  e.respondWith(fetch(r).then(s=>{if(s.ok||s.type==='opaque'){const c=s.clone();caches.open(CACHE).then(x=>x.put(r,c))}return s}).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('./app.html'):Response.error()))))});
 """)
 # hosts may cache the big pages for a long time, so the start pages ask for them by content version
-import hashlib
 for start, big in (("app.html", "studio.html"), ("index.html", "landing.html")):
     v = hashlib.md5((site / big).read_bytes()).hexdigest()[:8]
     (site / start).write_text((site / start).read_text().replace(f'fetch("{big}")', f'fetch("{big}?v={v}")'))
     (site / "sw.js").write_text((site / "sw.js").read_text().replace(f"'./{big}'", f"'./{big}?v={v}'"))
+# add-ons served next to the editor: AI Headbop, and the on-device AI models
+hb = here.parent / "headbop-studio" / "site"
+(site / "bop.html").write_text((hb / "app.html").read_text().replace('<link rel="manifest" href="manifest.webmanifest">', ""))
+shutil.copy(hb / "three.min.js", site / "three.min.js")
+for k in ("selfie", "face"):
+    shutil.copytree(here / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
+# Saycut: the talk-first editor, same engine
+say = here.parent / "saycut" / "site"
+say.mkdir(parents=True, exist_ok=True)
+robot = "data:image/jpeg;base64," + base64.b64encode((here / "art" / "robot.jpg").read_bytes()).decode()
+spage = r("src/say.html").replace("/*ROBOT*/", robot).replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
+spwa = pwa.replace("Joltcut", "Saycut").replace("#141415", "#ffe000").replace("black-translucent", "default")
+(say / "studio.html").write_text(head % ",maximum-scale=1" + spwa + spage)
+(say / "artifact.html").write_text(spage)
+sv = hashlib.md5((say / "studio.html").read_bytes()).hexdigest()[:8]
+(say / "index.html").write_text((site / "app.html").read_text().replace(pwa, spwa).replace("Joltcut", "Saycut").replace("#141415", "#ffe000").replace("#a3a29d", "#1a1700"))
+(say / "index.html").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (say / "index.html").read_text()))
+(say / "manifest.webmanifest").write_text((site / "manifest.webmanifest").read_text().replace("Joltcut", "Saycut").replace("joltcut", "saycut").replace("#141415", "#ffe000").replace("app.html", "./").replace("Video editor with transitions, effects and beat sync", "Edit videos by saying what you want"))
+(say / "sw.js").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (site / "sw.js").read_text()).replace("joltcut", "saycut").replace("./app.html", "./"))
+for f in ("bop.html", "three.min.js"):
+    shutil.copy(site / f, say / f)
+shutil.copytree(site / "ml", say / "ml", dirs_exist_ok=True)
+# short clips shown while a video exports: each app shows the others
+for f, d in (("promo-say.mp4", site), ("promo-bop.mp4", site), ("promo-bop.mp4", say), ("promo-jolt.mp4", say)):
+    if (here / "promo" / f).exists():
+        shutil.copy(here / "promo" / f, d / f)
 print({p.name: p.stat().st_size // 1024 for p in site.iterdir()})

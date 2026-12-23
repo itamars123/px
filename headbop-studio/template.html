@@ -1635,6 +1635,13 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('in
 $('install').onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;$('install').hidden=true};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+// ---------- bridge: an editor that embeds this page can ask for a transparent dancing loop ----------
+if(window.parent!==window)addEventListener('message',async e=>{const q=e.data;if(e.source!==window.parent||q?.bop!=='render')return;try{
+ const ch=chars.find(c=>c.three===q.character)||chars[0];playing=false;await select(ch);segs.crew='1';segs.move=MOVES[q.move]||q.move==='mix'?q.move:'off';if(segs.move==='off'){segs.mode='groove';applyMode('groove')}else partIds().forEach(id=>{if(id!=='hand')setLevel(id,2,{silent:true})});
+ S.nod=60;S.hair=55;S.shadow=30;orbit=0;zoom.z=1;zoom.px=zoom.py=0;$('cap').value='';loopB=q.beats;const n=q.beats*q.per,cols=8,A=canvasOf(q.w*cols,q.h*Math.ceil(n/cols)),x=A.getContext('2d'),c=canvasOf(q.w,q.h),y=c.getContext('2d'),sm=newSim();for(let i=0;i<n;i++)step(sm,.03,1/q.per/.03);
+ for(let i=0;i<n;i++){sm.beats=i/q.per;draw(y,q.w,q.h,sm,{bd:'clear',cam:'full',snapCam:true});x.drawImage(c,(i%cols)*q.w,Math.floor(i/cols)*q.h);step(sm,.03,1/q.per/.03)}
+ const blob=await new Promise(r=>A.toBlob(r,'image/webp',.86));window.parent.postMessage({id:q.id,blob,n,cols,fw:q.w,fh:q.h,beats:q.beats},'*')}catch(err){window.parent.postMessage({id:q.id,err:String(err.message||err)},'*')}});
+
 // ---------- boot ----------
 (async()=>{
  try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv}}catch(e){}
@@ -1652,6 +1659,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.q
  let hadSet=false;try{hadSet=!!localStorage.getItem('hb.set')}catch(e){}
  await select(start,{applyMotion:!hadSet});
  settingsReady=true;
+ if(window.parent!==window){window.parent.postMessage({bop:'ready'},'*');if(location.pathname.endsWith('bop.html'))return}
  requestAnimationFrame(frame);
 })();
 }

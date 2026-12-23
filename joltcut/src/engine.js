@@ -1,16 +1,16 @@
 // ---------- video engine (WebGL2): sources, looks, transitions, effects ----------
 const VS=`#version 300 es
-in vec2 q;out vec2 v;uniform mat3 M;uniform float fl;void main(){v=q;vec2 p=(M*vec3(q*2.-1.,1.)).xy;gl_Position=vec4(p.x,p.y*fl,0.,1.);}`;
+in vec2 q;out vec2 vr;uniform mat3 M;void main(){vr=q;vec3 p=M*vec3(q*2.-1.,1.);gl_Position=vec4(p.xy,0.,p.z);}`;
 const HEAD=`#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform sampler2D A,B;uniform vec2 R;uniform float p,t,k,bt;
+precision highp float;in vec2 vr;vec2 v;out vec4 o;uniform sampler2D A,B;uniform mat2 OM;uniform vec2 R;uniform float p,t,k,bt;
 #define PI 3.14159265
 float h1(float n){return fract(sin(n*127.1)*43758.5453);}float h2(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
 float ns(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
 vec2 mr(vec2 u){u=mod(u,2.);return mix(u,2.-u,step(1.,u));}
-vec4 a(vec2 u){return texture(A,mr(u));}vec4 b(vec2 u){return texture(B,mr(u));}
-vec4 a0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(A,u);}vec4 b0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(B,u);}
+vec2 io(vec2 u){return (u-.5)*OM+.5;}vec4 a(vec2 u){return texture(A,mr(io(u)));}vec4 b(vec2 u){return texture(B,mr(io(u)));}
+vec4 a0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(A,io(u));}vec4 b0(vec2 u){return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0,0,0,1):texture(B,io(u));}
 vec2 rot(vec2 u,float r){float s=sin(r),c=cos(r);u=(u-.5)*vec2(R.x/R.y,1.);u=mat2(c,-s,s,c)*u;return u/vec2(R.x/R.y,1.)+.5;}
-float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}float eio(float x){return x*x*(3.-2.*x);}float ex(float x){return x<.5?16.*x*x*x*x*x:1.-pow(-2.*x+2.,5.)/2.;}
+vec2 asp(vec2 u){return (u-.5)*vec2(R.x/R.y,1.);}float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}float eio(float x){return x*x*(3.-2.*x);}float ex(float x){return x<.5?16.*x*x*x*x*x:1.-pow(-2.*x+2.,5.)/2.;}
 vec3 hsv(float h,float s,float l){return l*mix(vec3(1),clamp(abs(mod(h*6.+vec3(0,4,2),6.)-3.)-1.,0.,1.),s);}
 `;
 // blurred move helpers: sum of samples along a path, switching picture half way
@@ -89,29 +89,32 @@ const LOOKS={none:{n:['מקורי','Original'],v:[0,1,1,0,0,0,0,0,0,0,0,0]},
  pink:{n:['ורוד','Rose'],v:[.03,1.02,1.08,.03,.05,.04,.04,-.01,.04,.05,-.02,.02]},acid:{n:['חומצה','Acid'],v:[0,1.2,1.5,.02,-.07,0,-.04,.04,0,.05,.06,-.08]},
  matte:{n:['מט','Matte'],v:[.02,.86,.9,0,0,.12,0,0,.02,0,0,0]},noir:{n:['שחור לבן','Noir'],v:[-.01,1.3,0,0,0,0,0,0,0,0,0,0]},
  silver:{n:['כסף','Silver'],v:[.03,1.05,.32,-.03,0,.04,0,0,.02,0,0,.02]},forest:{n:['יער','Forest'],v:[-.01,1.06,1.05,.02,-.06,.03,-.03,.03,0,.02,.03,-.04]}};
-const SRC_F=`uniform float al,L[12],K,D[7];uniform vec3 ck;uniform float ckt;uniform float rd;uniform vec2 sz;
-void main(){vec4 c=texture(A,v);if(ckt>0.){float d=distance(c.rgb,ck);c.a*=smoothstep(ckt*.7,ckt*.7+.14,d);}
+const SRC_F=`float hrt(vec2 q){q.y=q.y*1.1+.25;q.y-=sqrt(abs(q.x))*.55;return length(q)*1.12;}float str5(vec2 q){float an=atan(q.x,q.y),s=PI*.4;an=abs(mod(an+s*.5,s)-s*.5);float r=length(q);return r*mix(1.,2.1,smoothstep(0.,s*.5,an));}uniform float al,L[12],K,D[7];uniform vec3 ck;uniform float ckt;uniform float rd;uniform vec2 sz;uniform sampler2D Mk;uniform float cut,mt,mv,mf;uniform vec4 mb;
+void main(){v=OM*(vr-.5)+.5;vec4 c=texture(A,v);if(ckt>0.){float d=distance(c.rgb,ck);c.a*=smoothstep(ckt*.7,ckt*.7+.14,d);}
+if(cut>0.){float m=texture(Mk,v).r;c.a*=smoothstep(.35,.7,m);}if(mt>0.){vec2 q=(v-.5-mb.xy)*sz/min(sz.x,sz.y)*2./mb.zw;float d=mt<1.5?length(q):mt<2.5?max(abs(q.x),abs(q.y)):mt<3.5?abs(q.y):mt<4.5?hrt(q):str5(q);float m=1.-smoothstep(1.-mf,1.+mf*.5+.01,d);c.a*=mv>.5?1.-m:m;}
 if(D[5]>0.){vec2 e=1./vec2(textureSize(A,0));vec3 n=(texture(A,v+vec2(e.x,0)).rgb+texture(A,v-vec2(e.x,0)).rgb+texture(A,v+vec2(0,e.y)).rgb+texture(A,v-vec2(0,e.y)).rgb)*.25;c.rgb+=(c.rgb-n)*D[5]*2.2;}
 vec3 s=c.rgb,q=s+L[0];q=(q-.5)*L[1]+.5;q=mix(vec3(lum(q)),q,L[2]);q+=vec3(L[3],L[4]*-1.,-L[3]);float l=clamp(lum(q),0.,1.);q+=vec3(L[6],L[7],L[8])*(1.-l)+vec3(L[9],L[10],L[11])*l;q=q*(1.-L[5])+L[5];s=mix(s,q,K);
 s+=D[0]*.35;s=(s-.5)*(1.+D[1]*.8)+.5;s=mix(vec3(lum(s)),s,1.+D[2]);s+=vec3(D[3],0.,-D[3])*.16;s=s*(1.-D[4]*.22)+D[4]*.22;s*=1.-smoothstep(.3,1.,length((v-.5)*1.4))*D[6];
 float m=1.;if(rd>0.){vec2 h=sz*.5,r=abs((v-.5)*sz)-h+rd;m=1.-smoothstep(-1.,1.,length(max(r,0.))-rd);}
 o=vec4(clamp(s,0.,1.),c.a*al*m);o.rgb*=o.a;}`;
-const BLUR_F=`uniform vec2 d;void main(){vec4 c=vec4(0);float w=0.;for(int i=-12;i<=12;i++){float g=exp(-float(i*i)/60.);c+=texture(A,clamp(v+d*float(i),0.001,.999))*g;w+=g;}o=c/w;o.rgb*=.62;o.a=1.;}`;
+const BLUR_F=`uniform vec2 d;void main(){v=OM*(vr-.5)+.5;vec4 c=vec4(0);float w=0.;for(int i=-12;i<=12;i++){float g=exp(-float(i*i)/60.);c+=texture(A,clamp(v+d*float(i),0.001,.999))*g;w+=g;}o=c/w;o.rgb*=.62;o.a=1.;}`;
 class Engine{
  constructor(cv){this.cv=cv;const gl=this.gl=cv.getContext('webgl2',{premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:false});if(!gl)throw new Error('webgl2');
   this.pr={};this.fb=[];this.w=this.h=0;const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.disable(gl.DEPTH_TEST);this.tex=new Map()}
  prog(key,body){let p=this.pr[key];if(p)return p;const gl=this.gl,mk=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(key+': '+gl.getShaderInfoLog(o));return o};
   const q=gl.createProgram();gl.attachShader(q,mk(gl.VERTEX_SHADER,VS));gl.attachShader(q,mk(gl.FRAGMENT_SHADER,HEAD+body));gl.bindAttribLocation(q,0,'q');gl.linkProgram(q);if(!gl.getProgramParameter(q,gl.LINK_STATUS))throw new Error(key+': '+gl.getProgramInfoLog(q));
   p=this.pr[key]={q,u:{}};return p}
- use(key,body){const p=this.prog(key,body);this.gl.useProgram(p.q);this.cur=p;this.f('p',0);this.i('A',0);this.i('B',1);this.gl.uniform2f(this.loc('R'),this.w,this.h);this.m(ID3);return p}
+ use(key,body){const p=this.prog(key,body);this.gl.useProgram(p.q);this.cur=p;this.f('p',0);this.i('A',0);this.i('B',1);this.gl.uniform2f(this.loc('R'),this.w,this.h);this.ori(0);this.m(ID3);return p}
+ // orientation: 0-3 quarter turns, +4 mirrored
+ ori(n){const q=n%4,s=[0,1,0,-1][q],c=[1,0,-1,0][q],m=n>3?-1:1;this.gl.uniformMatrix2fv(this.loc('OM'),false,[c*m,s,-s*m,c]);if(q%2)this.gl.uniform2f(this.loc('R'),this.h,this.w)}
  loc(n){const p=this.cur;return n in p.u?p.u[n]:(p.u[n]=this.gl.getUniformLocation(p.q,n))}
  f(n,x){this.gl.uniform1f(this.loc(n),x)}i(n,x){this.gl.uniform1i(this.loc(n),x)}m(M){this.gl.uniformMatrix3fv(this.loc('M'),false,M)}
  mkTex(){const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);return t}
  size(w,h){if(w===this.w&&h===this.h)return;this.w=w;this.h=h;this.cv.width=w;this.cv.height=h;const gl=this.gl;this.fb.forEach(o=>{gl.deleteTexture(o.t);gl.deleteFramebuffer(o.f)});
-  this.fb=[0,1,2,3,4].map(i=>{const t=this.mkTex(),s=i===4?4:1;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,Math.ceil(w/s),Math.ceil(h/s),0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w:Math.ceil(w/s),h:Math.ceil(h/s)}})}
+  this.fb=[0,1,2,3,4,5,6,7].map(i=>{const t=this.mkTex(),s=i===4?4:1;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,Math.ceil(w/s),Math.ceil(h/s),0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w:Math.ceil(w/s),h:Math.ceil(h/s)}})}
  to(i){const gl=this.gl;if(i==null){gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,this.w,this.h)}else{const o=this.fb[i];gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.viewport(0,0,o.w,o.h)}}
  bind(u,t){const gl=this.gl;gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)}
- quad(){this.f('fl',1);this.gl.drawArrays(this.gl.TRIANGLE_STRIP,0,4)}
+ quad(){this.gl.drawArrays(this.gl.TRIANGLE_STRIP,0,4)}
  // key: cache id; ver changes when the picture changes (videos: every frame)
  upload(key,src,ver){const gl=this.gl;let e=this.tex.get(key);if(!e){e={t:this.mkTex(),ver:null};this.tex.set(key,e)}e.used=performance.now();
   if(e.ver!==ver||ver==null){try{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,e.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);e.ver=ver;e.ok=true}catch(x){}}
@@ -120,16 +123,30 @@ class Engine{
  clear(r=0,g=0,b=0,a=1){this.gl.clearColor(r,g,b,a);this.gl.clear(this.gl.COLOR_BUFFER_BIT)}
  blend(m){const gl=this.gl;if(!m){gl.disable(gl.BLEND);return}gl.enable(gl.BLEND);if(m==='add')gl.blendFunc(gl.ONE,gl.ONE);else if(m==='screen')gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);else if(m==='mult')gl.blendFunc(gl.DST_COLOR,gl.ONE_MINUS_SRC_ALPHA);else gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
  // draw a picture with a transform. tr:{x,y (fraction of frame),s,r(deg),o}, iw/ih picture size
- sprite(tex,iw,ih,tr,o={}){const W=this.w,H=this.h,gl=this.gl,fit=o.px?1:o.fill?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih),w=iw*fit*tr.s*(tr.sx||1),h=ih*fit*tr.s*(tr.sy||1),c=Math.cos(-tr.r*Math.PI/180),s=Math.sin(-tr.r*Math.PI/180);
-  this.use('src',SRC_F);this.m([w*c/W*(o.fx?-1:1),w*s/H*(o.fx?-1:1),0,-h*s/W*(o.fy?-1:1),h*c/H*(o.fy?-1:1),0,tr.x*2,-tr.y*2,1]);
-  this.f('al',Math.max(0,Math.min(1,tr.o)));gl.uniform1fv(this.loc('L'),(LOOKS[o.look]||LOOKS.none).v);this.f('K',o.lk??1);const d=o.adj||{};gl.uniform1fv(this.loc('D'),[d.bri||0,d.con||0,d.sat||0,d.tmp||0,d.fade||0,d.shp||0,d.vig||0]);
+ sprite(tex,iw,ih,tr,o={}){const W=this.w,H=this.h,gl=this.gl,fit=o.px?1:o.fill?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih),w=iw*fit*tr.s*(tr.sx??1),h=ih*fit*tr.s*(tr.sy??1),g=Math.PI/180,c=Math.cos(-tr.r*g),s=Math.sin(-tr.r*g),cx=Math.cos((tr.rx||0)*g),sx=Math.sin((tr.rx||0)*g),cy=Math.cos((tr.ry||0)*g),sy=Math.sin((tr.ry||0)*g),F=1.5*Math.max(W,H),TX=tr.x*W,TY=-tr.y*H;
+  // the picture is a plane in space: spin, then tilt, then project
+  const ax=(x,y)=>{const X=x*c-y*s,Y=x*s+y*c;return[X*cy+Y*sx*sy,Y*cx,-X*sy+Y*sx*cy]},P=ax(w/2*(o.fx?-1:1),0),Q=ax(0,h/2*(o.fy?-1:1)),wp=-P[2]/F,wq=-Q[2]/F;
+  this.use('src',SRC_F);this.m([(P[0]+TX*wp)*2/W,(P[1]+TY*wp)*2/H,wp,(Q[0]+TX*wq)*2/W,(Q[1]+TY*wq)*2/H,wq,TX*2/W,TY*2/H,1]);
+  this.f('al',Math.max(0,Math.min(1,tr.o)));gl.uniform1fv(this.loc('L'),lookV(o.look));this.f('K',o.lk??1);const d=o.adj||{};gl.uniform1fv(this.loc('D'),[d.bri||0,d.con||0,d.sat||0,d.tmp||0,d.fade||0,d.shp||0,d.vig||0]);
   this.f('ckt',o.ck?o.ckt??.35:0);const k=o.ck||[0,1,0];gl.uniform3f(this.loc('ck'),...k);this.f('rd',(o.rd||0)*Math.min(w,h)*.5);gl.uniform2f(this.loc('sz'),w,h);
+  const mk=o.mask;this.f('cut',o.cutTex?1:0);this.i('Mk',2);if(o.cutTex)this.bind(2,o.cutTex);this.f('mt',mk?mk.t:0);if(mk){gl.uniform4f(this.loc('mb'),mk.x||0,-(mk.y||0),mk.w??.7,mk.h??.7);this.f('mf',mk.f??.05);this.f('mv',mk.inv?1:0)}
   this.bind(0,tex);this.blend(o.blend||'normal');this.quad();this.blend(null)}
  pass(key,body,src,dst,un={},src2){this.to(dst);this.use(key,body);this.bind(0,this.fb[src].t);if(src2!=null)this.bind(1,this.fb[src2].t);for(const n in un)this.f(n,un[n]);this.quad()}
- trans(k,A,B,dst,p,t){const T=TRANS[k]||TRANS.fade;this.pass('t_'+k,(T.pre||'').replace(/float bump=[^;]*;/,'')+'void main(){'+(T.pre?'float bump=sin(p*PI);':'')+T.f+'o.a=1.;}',A,dst,{p,t},B)}
- fx(k,src,dst,o){const F=FX[k];if(!F)return;this.pass('f_'+k,'void main(){'+F.f+'o.a=1.;}',src,dst,o)}
+ run(key,body,src,dst,un,src2,ori){this.to(dst);this.use(key,body);this.ori(ori||0);this.bind(0,this.fb[src].t);if(src2!=null)this.bind(1,this.fb[src2].t);for(const n in un)this.f(n,un[n]);this.quad()}
+ // id: base~orientation~finish. A finish uses buffer 7 on the way
+ trans(id,A,B,dst,p,t){const[k,or,fin]=String(id).split('~'),T=TRANS[k]||TRANS.fade,F=fin&&FINISH[fin];
+  this.run('t_'+k,(T.pre||'').replace(/float bump=[^;]*;/,'')+'void main(){v=OM*(vr-.5)+.5;float bump=sin(p*PI);'+T.f+'o.a=1.;}',A,F?7:dst,{p,t},B,+or||0);
+  if(F)this.run('fin_'+fin,'void main(){v=vr;float bump=sin(p*PI);'+F.f+'o.a=1.;}',7,dst,{p,t})}
+ // id: base~mode~tone. Layer mode keeps the picture's own transparency
+ fx(id,src,dst,o,layer){const[k,mode,tone]=String(id).split('~'),F=FX[k];if(!F){this.copy(src,dst);return}const m=FXMODE[mode]||FXMODE.on,q=m.f(o),T=tone&&FXTONE[tone];
+  const end=layer?'float al=clamp(max(texture(A,vr).a,max(o.r,max(o.g,o.b))),0.,1.);o=vec4(min(o.rgb,vec3(al)),al);':'o.a=1.;';
+  this.run((layer?'l_':'f_')+k,'void main(){v=OM*(vr-.5)+.5;'+F.f+end+'}',src,T?7:dst,{...o,k:q.k,bt:q.bt});
+  if(T)this.run('tn_'+tone,'void main(){v=vr;vec4 c=texture(A,v);float l=lum(c.rgb);vec3 g;'+T.f+'o=vec4(mix(c.rgb,g,k),c.a);}',7,dst,{k:Math.min(1,q.k*1.15)})}
+ // blend the layer in buffer src over buffer base
+ mix(base,src,dst,mode){this.run('mix','uniform float md;vec3 sat(vec3 c,float s){float l=lum(c);return l+(c-l)*s;}void main(){v=vr;vec4 d=texture(A,v),s=texture(B,v);vec3 c=s.a>0.?s.rgb/s.a:vec3(0),x=d.rgb,r=c;'+BLENDS.map((b,i)=>`if(md>${i-.5}&&md<${i+.5}){${b[2]}}`).join('')+'o=vec4(mix(x,clamp(r,0.,1.),s.a),1.);}',base,dst,{md:Math.max(0,BLENDS.findIndex(b=>b[0]===mode))},src)}
+ blur(src,tmp,dst,r){const g='uniform vec2 d;void main(){v=vr;vec4 c=vec4(0);float w=0.;for(int i=-10;i<=10;i++){float q=exp(-float(i*i)/36.);c+=texture(A,clamp(v+d*float(i),.001,.999))*q;w+=q;}o=c/w;}';const go=(s,d,x,y)=>{this.to(d);this.use('gblur',g);this.bind(0,this.fb[s].t);this.gl.uniform2f(this.loc('d'),x,y);this.quad()};go(src,tmp,r*.012*this.h/this.w,0);go(tmp,dst,0,r*.012)}
  bgBlur(tex,iw,ih,dst){const s=1.15;this.to(4);this.clear();const w=this.w,h=this.h;this.w=this.fb[4].w;this.h=this.fb[4].h;this.sprite(tex,iw,ih,{x:0,y:0,s,r:0,o:1},{fill:true});this.w=w;this.h=h;
   this.pass('blur',BLUR_F,4,3,{});this.gl.uniform2f(this.loc('d'),2/this.w*1.6,0);this.quad();this.pass('blur',BLUR_F,3,dst,{});this.gl.uniform2f(this.loc('d'),0,2/this.h*1.6);this.quad()}
- copy(src,dst){this.pass('copy','void main(){o=texture(A,v);}',src,dst)}
+ copy(src,dst){this.pass('copy','void main(){v=OM*(vr-.5)+.5;o=texture(A,v);}',src,dst)}
 }
 const ID3=[1,0,0,0,1,0,0,0,1];
