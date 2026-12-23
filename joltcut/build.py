@@ -10,7 +10,7 @@ r = lambda p: (here / p).read_text()
 demo = ["data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode() for p in sorted((here / "demo").glob("*.jpg"))]
 head = '<!doctype html>\n<html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover%s">\n'
 pwa = ('<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#141415"><meta name="apple-mobile-web-app-capable" content="yes">'
-       '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joltcut"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
+       '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Joltcut"><link rel="icon" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3">\n')
 sys.path.insert(0, str(src / "pack"))
 import pack
 js = lang.script() + pack.fill("\n".join(r("src/" + f) for f in ("engine.js", "catalog.js", "core.js", "ml.js", "ai.js", "app.js", "ui.js")))
@@ -38,7 +38,7 @@ if (src / "index.html").exists():
 webmeta.write("joltcut", site)
 (site / "manifest.webmanifest").write_text(json.dumps({"name": "Joltcut", "short_name": "Joltcut", "id": "joltcut", "lang": "he", "dir": "rtl", "start_url": "app.html", "scope": "./", "display": "standalone",
   "background_color": "#141415", "theme_color": "#141415", "categories": ["photo", "video"], "description": "Video editor with transitions, effects and beat sync",
-  "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False))
+  "icons": [{"src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png"}, {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False))
 (site / "sw.js").write_text("""const CACHE='joltcut-v3',FILES=['./app.html','./studio.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE&&x.startsWith('joltcut')).map(x=>caches.delete(x)))));self.clients.claim()});
@@ -61,8 +61,7 @@ for k in ("selfie", "face"):
 # Saycut: the talk-first editor, same engine
 say = here.parent / "saycut" / "site"
 say.mkdir(parents=True, exist_ok=True)
-robot = "data:image/jpeg;base64," + base64.b64encode((here / "art" / "robot.jpg").read_bytes()).decode()
-spage = r("src/say.html").replace("/*ROBOT*/", robot).replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
+spage = __import__("re").sub(r"/\*BOT-(\w+)\*/", lambda m: "data:image/webp;base64," + base64.b64encode((here / "art" / f"bot-{m[1]}.webp").read_bytes()).decode(), r("src/say.html")).replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
 spwa = pwa.replace("Joltcut", "Saycut").replace("#141415", "#ffe000").replace("black-translucent", "default")
 (say / "studio.html").write_text(head % ",maximum-scale=1" + spwa + webmeta.head("saycut") + spage)
 (say / "artifact.html").write_text(spage)

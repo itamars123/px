@@ -26,7 +26,7 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest">'
        '<meta name="theme-color" content="#1a1a1b">'
        '<meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-title" content="AI Headbop">'
-       '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
+       '<link rel="icon" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3">\n')
 (site / "app.html").write_text(head + pwa + webmeta.head("headbop") + tpl.replace("<title>AI Headbop</title>", "<title>" + webmeta.APPS["headbop"]["title"] + "</title>", 1))
 webmeta.write("headbop", site)
 # small start page: loads the full studio (app.html) and shows it in place
@@ -44,9 +44,9 @@ v = hashlib.md5((site / "app.html").read_bytes()).hexdigest()[:8]
     "start_url": "./", "scope": "./", "display": "standalone",
     "background_color": "#121213", "theme_color": "#1a1a1b",
     "description": "Make any picture bop its head to the beat and download it as a GIF or video.",
-    "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-              {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+    "icons": [{"src": "icon-192.png?v=3", "sizes": "192x192", "type": "image/png"},
+              {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png"},
+              {"src": "icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
 }, ensure_ascii=False, indent=1))
 (site / "sw.js").write_text("""// Keeps the studio working offline once it has been opened.
 const CACHE='headbop-v5',FILES=['./','./index.html','./app.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];

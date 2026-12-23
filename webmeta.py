@@ -71,15 +71,24 @@ RIGHTS = {
 }
 for _l, _r in RIGHTS.items():  # goes before the last line, which is the link back
     PRIV[_l][-1:-1] = _r
+WEB = {
+ "he": " ב-Wishpop, מילים שהאפליקציה לא מכירה נשלחות לחיפוש בוויקיפדיה, וצילומים חופשיים נטענים מוויקישיתוף.",
+ "en": " In Wishpop, words the app does not know are sent to Wikipedia's search, and free photos load from Wikimedia Commons.",
+ "ar": " في Wishpop تُرسل الكلمات غير المعروفة إلى بحث ويكيبيديا، وتُحمَّل الصور الحرة من ويكيميديا كومنز.",
+ "ru": " В Wishpop незнакомые слова отправляются в поиск Википедии, а свободные фото загружаются с Викисклада.",
+ "es": " En Wishpop, las palabras desconocidas se envían al buscador de Wikipedia y las fotos libres se cargan de Wikimedia Commons.",
+ "fr": " Dans Wishpop, les mots inconnus sont envoyés à la recherche de Wikipédia et les photos libres viennent de Wikimedia Commons."
+}
 def privacy(k):
     from lang import build as lang
     n = APPS[k]["name"]
-    h = PRIV["he"]
+    P = {l: [x + WEB[l] if i == 4 and k == "wishpop" else x for i, x in enumerate(v)] for l, v in PRIV.items()}
+    h = P["he"]
     body = "".join(f"<{t} data-i={i}>{h[i].replace('{n}', n)}</{t}>" for i, t in enumerate(["h1"] + ["h2", "p"] * 6))
     key = {"headbop": "hb.lang", "wishpop": "wp.lang"}.get(k, "jc.lang")
     return f'''<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>body{{font:17px/1.65 system-ui;max-width:640px;margin:auto;padding:28px 20px;color:#1b1b1d;background:#fff}}h1{{font-size:30px;line-height:1.2}}h2{{font-size:20px;margin:26px 0 4px}}p{{margin:0}}select{{font:16px system-ui;min-height:44px;padding:0 10px}}a{{display:inline-block;margin-top:26px}}</style>
 <select id="lang" aria-label="Language"></select>{body}<a href="./" data-i=13>{h[13].replace("{n}", n)}</a>
-<script>{lang.JS}const X={json.dumps(PRIV, ensure_ascii=False)},K="{key}",go=l=>{{document.documentElement.lang=l;document.documentElement.dir=l==="he"||l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>e.textContent=X[l][e.dataset.i].replace("{{n}}","{n}"))}};let L=pickLang(K);go(L);langMenu(document.getElementById("lang"),L,l=>{{try{{localStorage.setItem(K,l)}}catch(e){{}}go(l)}})</script>
+<script>{lang.JS}const X={json.dumps(P, ensure_ascii=False)},K="{key}",go=l=>{{document.documentElement.lang=l;document.documentElement.dir=l==="he"||l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>e.textContent=X[l][e.dataset.i].replace("{{n}}","{n}"))}};let L=pickLang(K);go(L);langMenu(document.getElementById("lang"),L,l=>{{try{{localStorage.setItem(K,l)}}catch(e){{}}go(l)}})</script>
 '''
 def write(k, site):
     u = APPS[k]["url"]

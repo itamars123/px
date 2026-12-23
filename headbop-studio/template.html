@@ -42,7 +42,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Rubik,system-u
 @media (max-width:640px){.edithint{top:auto;bottom:calc(56px + env(safe-area-inset-bottom,0px));inset-inline:10px;max-width:none;font-size:12px;padding:6px 10px;opacity:.92}}
 .desk{background:var(--panel);border-inline-start:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column}
 .top{padding:18px max(18px,2.4vw) 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-h1{font:600 26px/1.1 Rubik,sans-serif;margin:0}
+h1{font:600 26px/1.1 Rubik,sans-serif;margin:0;display:flex;align-items:center;gap:10px}.mark{width:40px;height:40px;border-radius:10px;flex:none}h1 span{white-space:nowrap}
+.nodder{width:clamp(120px,15vw,190px);height:auto;margin-inline-start:-12px}.nodg{transform-origin:256px 370px;animation:nodg 1.25s cubic-bezier(.5,0,.3,1) infinite}@keyframes nodg{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-12deg)}}@media(prefers-reduced-motion:reduce){.nodg{animation:none;transform:rotate(16deg)}}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}.looks button{position:relative;aspect-ratio:3/4;min-height:0;padding:0;overflow:hidden;border-width:2px;background:var(--card) center/cover}.looks button span{position:absolute;inset-inline:0;bottom:0;background:#0b0b0cb8;color:#fff;font-size:13px;padding:4px}.looks button[aria-pressed=true]{border-color:var(--hot)}#fig button{aspect-ratio:3/4}
 .sub{color:var(--mute);margin:8px 0 0;font-size:14px;max-width:44ch}
 .lang{min-width:54px}
 .transport{display:flex;flex-wrap:wrap;gap:8px;padding:6px max(18px,2.4vw) 12px}
@@ -107,6 +109,7 @@ input[type=text]:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
 .part .seg button{min-width:0;padding:0 10px;min-height:38px;font-size:13px}
 .hideadv .adv{display:none!important}
 @media(max-width:420px){.part{grid-template-columns:1fr}}
+@media(max-width:860px){.empty{padding-bottom:24px}.nodder{width:84px}.empty b{font-size:32px}}
 .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:var(--acc)}
 .status{font-size:14px;margin-top:8px;min-height:21px}
@@ -129,7 +132,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
  <div class="stage" id="stage">
   <canvas id="cv" aria-label="Animated character"></canvas>
   <div class="zoomui" id="zoomui"><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Reset zoom">100%</button><button id="zIn" aria-label="Zoom in">+</button><button id="full" aria-label="Full screen"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9"/></svg></button></div>
-  <div class="empty" id="empty" dir="auto" hidden><div class="beat" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b data-t="emptyT"></b><span data-t="emptyS"></span><button class="hotbtn" id="emptyAdd" data-t="emptyB"></button></div>
+  <div class="empty" id="empty" dir="auto" hidden><svg class="nodder" viewBox="88 60 336 384" aria-hidden="true"><path d="M212 330h88v110h-88z" fill="#c9607c"/><g class="nodg"><rect x="150" y="116" width="212" height="244" rx="100" fill="#ff8fab"/><path d="M142 236v-14a114 114 0 0 1 228 0v14" fill="none" stroke="#f4f3f0" stroke-width="26"/><rect x="112" y="206" width="56" height="92" rx="24" fill="#f4f3f0"/><rect x="344" y="206" width="56" height="92" rx="24" fill="#f4f3f0"/><path d="M206 240q18 20 36 0M272 240q18 20 36 0" fill="none" stroke="#1a1a1b" stroke-width="13" stroke-linecap="round"/><path d="M226 292q31 28 62 0" fill="none" stroke="#1a1a1b" stroke-width="13" stroke-linecap="round"/></g><path d="M96 172a190 190 0 0 1 56-84" fill="none" stroke="var(--acc)" stroke-width="20" stroke-linecap="round"/></svg><b data-t="emptyT"></b><span data-t="emptyS"></span><button class="hotbtn" id="emptyAdd" data-t="emptyB"></button></div>
   <div class="edithint" id="editHint" hidden data-t="editHint"></div>
   <div class="stagebar" id="editBar" hidden><button class="hotbtn" id="editDone" data-t="done"></button></div>
   <div class="drop" id="drop" hidden data-t="dropHere"></div>
@@ -137,7 +140,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
 
  <div class="desk" id="desk">
   <div class="top">
-   <div><h1 data-t="title"></h1><p class="sub" data-t="sub"></p></div>
+   <div><h1><svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#1a1a1b"/><path d="M212 330h88v110h-88z" fill="#c9607c"/><g transform="rotate(16 256 380)"><rect x="150" y="116" width="212" height="244" rx="100" fill="#ff8fab"/><path d="M142 236v-14a114 114 0 0 1 228 0v14" fill="none" stroke="#f4f3f0" stroke-width="26"/><rect x="112" y="206" width="56" height="92" rx="24" fill="#f4f3f0"/><rect x="344" y="206" width="56" height="92" rx="24" fill="#f4f3f0"/><path d="M206 240q18 20 36 0M272 240q18 20 36 0" fill="none" stroke="#1a1a1b" stroke-width="13" stroke-linecap="round"/><path d="M226 292q31 28 62 0" fill="none" stroke="#1a1a1b" stroke-width="13" stroke-linecap="round"/></g><path d="M96 172a190 190 0 0 1 56-84" fill="none" stroke="#6a6a6e" stroke-width="20" stroke-linecap="round"/></svg><span data-t="title"></span></h1><p class="sub" data-t="sub"></p></div>
    <div class="row" style="margin:0;flex-wrap:wrap;justify-content:flex-end"><button class="hotbtn" id="install" hidden data-t="install"></button><select class="lang" id="lang" aria-label="Language"></select></div>
   </div>
   <div class="transport">
@@ -160,7 +163,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div class="chars" id="chars"></div>
    <input type="file" id="file" accept="image/*" hidden>
    <p class="note" data-t="uploadNote"></p>
-   <nav class="more"><a href="https://wishpop-studio.vercel.app" data-t="moreWish"></a><a href="https://joltcut-app.vercel.app" data-t="moreJolt"></a><a href="https://saycut-app.vercel.app" data-t="moreSay"></a><a href="https://ai-headbop-studio.vercel.app/privacy.html" data-t="morePriv"></a></nav>
+   <div id="lookBox" hidden><h2 data-t="looksT"></h2><div class="looks" id="looks"></div></div>
    <div class="card" id="rigCard" hidden>
     <h2 data-t="rigTitle"></h2>
     <div class="row"><button class="hotbtn" id="editRig" data-t="editRig"></button><button id="autoRig" data-t="autoRig"></button></div>
@@ -173,6 +176,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
     <div class="ctl"><label for="limbScale" data-t="limbScale"></label><output id="limbScaleO"></output><input type="range" id="limbScale" min="50" max="200" value="100"></div>
     <p class="note" data-t="rigNote"></p>
    </div>
+   <nav class="more"><a href="https://wishpop-studio.vercel.app" data-t="moreWish"></a><a href="https://joltcut-app.vercel.app" data-t="moreJolt"></a><a href="https://saycut-app.vercel.app" data-t="moreSay"></a><a href="https://ai-headbop-studio.vercel.app/privacy.html" data-t="morePriv"></a></nav>
   </section>
 
   <section class="pane" data-pane="motion" hidden>
@@ -215,6 +219,9 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
   </section>
 
   <section class="pane" data-pane="look" hidden>
+   <h2 data-t="figT"></h2><div class="bds" id="fig"></div>
+   <h2 data-t="crewT"></h2><div class="row"><div class="seg" id="crew"><button data-v="1" aria-pressed="true">1</button><button data-v="3">3</button><button data-v="5">5</button></div></div>
+   <h2 data-t="hitT"></h2><div class="row"><div class="seg" id="hit"><button data-v="none" aria-pressed="true" data-t="hNone"></button><button data-v="shake" data-t="hShake"></button><button data-v="echo" data-t="hEcho"></button><button data-v="flash" data-t="hFlash"></button><button data-v="spin" data-t="hSpin"></button></div></div>
    <h2 data-t="backdrop"></h2>
    <div class="bds" id="bd"></div>
    <div class="row"><label class="check"><input type="color" id="bgColor" value="#101018"><span data-t="bgColorL"></span></label><label class="check"><input type="color" id="accent" value="#ff8fab"><span data-t="accentL"></span></label></div>
@@ -256,7 +263,7 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 
 // ---------- language ----------
 /*LANG*/const T={
-he:{skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
+he:{looksT:"מראות מוכנים",figT:"סגנון התמונה",crewT:"כמה רקדנים",hitT:"תנועה על המכה",hNone:"בלי",hShake:"רעידה",hEcho:"הד",hFlash:"הבזק",hSpin:"נדנוד",fgNone:"רגיל",fgSticker:"מדבקה",fgNeon:"ניאון",fgManga:"מנגה",fgDuo:"שני צבעים",fgPixel:"פיקסלים",fgGlitch:"גליץ׳",fgHolo:"הולוגרמה",bdComic:"קומיקס",bdFire:"אש",bdRain:"גשם",bdHearts:"לבבות",bdSakura:"סאקורה",bdGold:"זהב",lkSticker:"מדבקה",lkClub:"מועדון",lkManga:"מנגה",lkCrew:"להקה",lkArcade:"ארקייד",lkHolo:"הולוגרמה",lkLove:"אהבה",lkFire:"אש",skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
 tabChar:'תמונה',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'התמונות שלי',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה ולא עולות לשום שרת.',
 rigTitle:'כוונון התמונה',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',autoDone:'הראש, הצוואר והאיברים זוהו מחדש.',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכול מזוהה לבד. אם הראש לא נתפס במקום הנכון, לחצו על "כוונון נקודות" וגררו את העיגול.',
@@ -269,7 +276,7 @@ rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט'
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
 s:{vol:'עוצמת שמע',bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
-en:{skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
+en:{looksT:"Ready-made looks",figT:"Picture style",crewT:"How many dancers",hitT:"On the beat",hNone:"None",hShake:"Shake",hEcho:"Echo",hFlash:"Flash",hSpin:"Rock",fgNone:"Normal",fgSticker:"Sticker",fgNeon:"Neon",fgManga:"Manga",fgDuo:"Two colors",fgPixel:"Pixels",fgGlitch:"Glitch",fgHolo:"Hologram",bdComic:"Comic",bdFire:"Fire",bdRain:"Rain",bdHearts:"Hearts",bdSakura:"Sakura",bdGold:"Gold",lkSticker:"Sticker",lkClub:"Club",lkManga:"Manga",lkCrew:"Crew",lkArcade:"Arcade",lkHolo:"Hologram",lkLove:"Love",lkFire:"Fire",skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
 tabChar:'Picture',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'My pictures',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser and are never uploaded anywhere.',
 rigTitle:'Tune the picture',editRig:'Edit points',autoRig:'Auto-detect',autoDone:'Head, neck and limbs detected again.',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Everything is found for you. If the head is not in the right place, press "Edit points" and drag the circle.',
@@ -319,13 +326,15 @@ $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${k}"></butt
 $('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>{if(!(id==='bpm'&&segs.snd==='song'&&song.buf))setS(id,v)})});
 
 let applyingMode=false;
-const segs={capStyle:'pop',capPos:'bottom',capWords:'all',snd:'funk',mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
+const segs={fig:'none',crew:'1',hit:'none',capStyle:'pop',capPos:'bottom',capWords:'all',snd:'funk',mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
 function setSeg(g,v,silent){segs[g]=v;$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  if(g==='snd'){$('songCard').hidden=v!=='song';if(v==='song'&&!song.buf&&!silent)$('songFile').click()}
  if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('vidRow').hidden=v!=='video';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
  if(g==='facing'&&!silent&&cur?.custom){cur.rig.facing=v;persistChar(cur)}
  if(!silent)saveSettings()}
-const BDS=['stage','club','disco','sunset','space','tunnel','city','sky','color','clear'];
+const BDS=['stage','comic','club','disco','sunset','fire','rain','hearts','sakura','gold','space','tunnel','city','sky','color','clear'];
+const FIGS=['none','sticker','neon','manga','duo','pixel','glitch','holo'];
+$('fig').innerHTML=FIGS.map(k=>`<button data-v="${k}"><span data-t="fg${k[0].toUpperCase()+k.slice(1)}"></span></button>`).join('');
 $('bd').innerHTML=BDS.map(k=>`<button data-v="${k}"><span data-t="bd${k[0].toUpperCase()+k.slice(1)}"></span></button>`).join('');
 $('cap').addEventListener('input',saveSettings);
 $('cap').addEventListener('focus',()=>{if(document.fonts)document.fonts.load('900 40px Rubik','אבגABC').catch(()=>{})});
@@ -894,9 +903,9 @@ const syncAdv=()=>{$('desk').classList.toggle('hideadv',!$('adv').checked);$('ad
 $('adv').addEventListener('change',()=>{syncAdv();saveSettings()});
 async function rebuild(){
  const ch=cur,my=++building;
- try{const l=await build(ch);if(my===building&&ch===cur){glUpload(l);const old=L8;L8=l;glFree(old);sim.cam=null;exportSim=null;renderLimbs()}}catch(e){console.error(e);toast(t('badImg'))}
+ try{const l=await build(ch);if(my===building&&ch===cur){glUpload(l);const old=L8;L8=l;glFree(old);sim.cam=null;exportSim=null;renderLimbs();figSoon()}}catch(e){console.error(e);toast(t('badImg'))}
 }
-function clearStage(){if(editing)endEdit();building++;const old=L8;L8=null;cur=null;glFree(old);$('rigCard').hidden=true;$('empty').hidden=false;$('parts').innerHTML='';try{localStorage.removeItem('hb.cur')}catch(e){}}
+function clearStage(){if(editing)endEdit();building++;const old=L8;L8=null;cur=null;glFree(old);$('rigCard').hidden=$('lookBox').hidden=true;$('empty').hidden=false;$('parts').innerHTML='';try{localStorage.removeItem('hb.cur')}catch(e){}}
 $('emptyAdd').onclick=()=>$('file').click();
 function renderChars(){
  $('chars').innerHTML=chars.map((c,i)=>`<div style="position:relative"><button class="ch" data-i="${i}" aria-pressed="${c===cur}" style="background-image:url('${c.thumb||c.src}');width:100%"><span></span></button>${c.custom?`<button class="del" data-del="${i}" aria-label="${t('del')}">×</button>`:''}</div>`).join('')+`<button class="ch add" id="addBtn">+<span>${t('add')}</span></button>`;
@@ -1002,7 +1011,7 @@ function dbAll(){return new Promise(res=>{if(!idb)return res([]);try{const q=idb
 // ---------- rig editor ----------
 let editing=false,drag=null,view=null;
 function startEdit(){if(!cur?.custom)return;editing=true;sim.hs={y:0,vy:0,a:0,va:0};$('stage').style.touchAction='none';$('editHint').hidden=false;$('editBar').hidden=false}
-function endEdit(){editing=false;$('stage').style.touchAction='';$('editHint').hidden=true;$('editBar').hidden=true;persistChar(cur)}
+function endEdit(){editing=false;$('stage').style.touchAction='';$('editHint').hidden=true;$('editBar').hidden=true;persistChar(cur);figSoon()}
 $('editRig').onclick=startEdit;$('editRig2').onclick=startEdit;$('editDone').onclick=endEdit;
 function handles(){const r=cur.rig,e=r.head.ellipse,hy=r.hairY??(e.cy-e.ry*.35);const hs=[
  {k:'c',x:e.cx,y:e.cy},{k:'rx',x:e.cx+e.rx,y:e.cy},{k:'ry',x:e.cx,y:e.cy+e.ry},{k:'neck',x:r.neck[0],y:r.neck[1]},{k:'hair',x:e.cx-e.rx*.7,y:hy}];
@@ -1124,7 +1133,20 @@ const wins=Array.from({length:18},(_,i)=>({w:.05+rnd()*.06,h:.2+rnd()*.38,s:Arra
 const glow=(x,cx,cy,r,c,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'transparent');x.globalAlpha=a;x.fillStyle=g;x.fillRect(cx-r,cy-r,r*2,r*2);x.globalAlpha=1};
 const vgrad=(x,W,H,st)=>{const g=x.createLinearGradient(0,0,0,H);st.forEach(([o,c])=>g.addColorStop(o,c));x.fillStyle=g;x.fillRect(0,0,W,H)};
 function floorGrid(x,W,H,hz,b,c,a){x.strokeStyle=c;x.lineWidth=Math.max(1,W/700);x.globalAlpha=a;x.beginPath();for(let i=0;i<12;i++){const y=hz+(H-hz)*Math.pow((i+frac(b/2))/12,2.2);x.moveTo(0,y);x.lineTo(W,y)}for(let i=-16;i<=16;i++){x.moveTo(W/2+i*W*.035,hz);x.lineTo(W/2+i*W*.32,H)}x.stroke();x.globalAlpha=1}
+const heart=(x,s)=>{x.beginPath();x.moveTo(0,s*.9);x.bezierCurveTo(-s*1.5,-s*.1,-s*.8,-s*1.2,0,-s*.4);x.bezierCurveTo(s*.8,-s*1.2,s*1.5,-s*.1,0,s*.9);x.fill()};
 const STAGES={
+ comic(x,W,H,v,b,acc,fx){const L=Math.hypot(W,H),cx=W/2,cy=H*.46,m=Math.min(W,H);x.fillStyle=acc;x.fillRect(0,0,W,H);x.fillStyle='#fff';x.globalAlpha=.34;for(let i=0;i<16;i++){const a=PI*2*(i/16+frac(b/loopB)/4);x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*L,cy+Math.sin(a)*L);x.lineTo(cx+Math.cos(a+PI/16)*L,cy+Math.sin(a+PI/16)*L);x.fill()}
+  x.globalAlpha=1;x.fillStyle='#16121a';const s=m/24;for(let r=0;r*s*.86<H+s;r++)for(let c=0;c*s<W+s;c++){const X=(c+(r%2)*.5)*s,Y=r*s*.86,d=Math.hypot(X-cx,Y-cy)/L*2,q=(d-.62+.08*v*fx)*1.25;if(q>.02){x.beginPath();x.arc(X,Y,s*Math.min(.62,q),0,7);x.fill()}}
+  x.fillStyle='#fff';x.beginPath();for(let i=0;i<28;i++){const a=PI*i/14,R=m*(i%2?.36:.47)*(1+.1*v*fx);x[i?'lineTo':'moveTo'](cx+Math.cos(a)*R,cy+Math.sin(a)*R)}x.closePath();x.fill();x.lineWidth=m*.012;x.strokeStyle='#16121a';x.lineJoin='round';x.stroke()},
+ fire(x,W,H,v,b,acc,fx){vgrad(x,W,H,[[0,'#0d0405'],[.55,'#3a0a06'],[1,'#c33a08']]);const m=Math.min(W,H);glow(x,W/2,H,m*(.9+.12*v*fx),'#ff8a1f',.75);
+  for(let k=0;k<3;k++){x.fillStyle=['#b32406','#f0640f','#ffc13a'][k];x.globalAlpha=.9;x.beginPath();x.moveTo(0,H);const n=26;for(let i=0;i<=n;i++){const q=i/n,h=H*(.3-.085*k)*(.45+.55*Math.abs(Math.sin(i*1.9+k*2.1+PI*2*b*(1+i%2)/4)))*(.7+.45*Math.abs(q-.5)*2)*(1+.25*v*fx);x.quadraticCurveTo((q-.5/n)*W,H-h*.35,q*W,H-h)}x.lineTo(W,H);x.fill()}x.globalAlpha=1;
+  dots.forEach((d,i)=>{const y=1-frac(d.y+b*d.k*2/loopB),X=d.x+.03*Math.sin(PI*2*(b/4+d.s));x.globalAlpha=y*(.5+.5*v);x.fillStyle=i%3?'#ffb347':'#fff0b8';const s=m*.0035*(1+2*d.s);x.fillRect(X*W,y*H,s,s*1.6)});x.globalAlpha=1},
+ rain(x,W,H,v,b,acc,fx){vgrad(x,W,H,[[0,'#050816'],[.7,'#141a3c'],[1,'#080a18']]);const m=Math.min(W,H),hz=H*.8;for(let i=0;i<9;i++){const X=W*(i+.5)/9,h=H*(.3+.34*frac(i*.618)),c=[acc,'#2de2e6','#ff3fa8','#ffd23f'][i%4];x.fillStyle='#0b0f28';x.fillRect(X-W*.05,hz-h,W*.1,h);x.fillStyle=c;x.globalAlpha=(i+Math.floor(b))%3?.4:.55+.45*v;x.fillRect(X-W*.012,hz-h*.86,W*.024,h*.4);glow(x,X,hz-h*.66,m*.17,c,.3+.25*v*fx);x.globalAlpha=.22;x.fillStyle=c;x.fillRect(X-W*.02,hz,W*.04,H-hz);x.globalAlpha=1}
+  x.strokeStyle='#bfe9ff';x.lineCap='round';dots.forEach(d=>{const y=frac(d.y+b*(d.k+2)*2/loopB)*1.2-.1;x.globalAlpha=.18+.4*d.s;x.lineWidth=m*.0016*(1+d.s);x.beginPath();x.moveTo(d.x*W,y*H);x.lineTo(d.x*W-m*.012,y*H+m*.06*(1+d.s));x.stroke()});x.globalAlpha=1},
+ hearts(x,W,H,v,b,acc,fx){vgrad(x,W,H,[[0,'#ff9ebb'],[1,'#ffd9d2']]);const m=Math.min(W,H);x.fillStyle='#fff';x.save();x.translate(W/2,H*.47);x.globalAlpha=.5;heart(x,m*.42*(1+.09*v*fx));x.restore();dots.slice(0,46).forEach((d,i)=>{const y=1.1-frac(d.y+b*d.k/loopB)*1.2;x.save();x.translate((d.x+.02*Math.sin(PI*2*(b/4+d.s)))*W,y*H);x.rotate(.35*Math.sin(PI*(b/2+d.s*4)));x.globalAlpha=.9;x.fillStyle=['#ff3d6e','#ff6f91','#fff','#e0245e'][i%4];heart(x,m*.02*(.7+d.s*1.4)*(1+.25*v*fx));x.restore()});x.globalAlpha=1},
+ sakura(x,W,H,v,b,acc,fx){vgrad(x,W,H,[[0,'#2a2350'],[.6,'#8a5a9c'],[1,'#f3a7b8']]);const m=Math.min(W,H),cx=W*.5,cy=H*.36,R=m*.34;glow(x,cx,cy,R*2,'#fff3dc',.45+.2*v*fx);x.fillStyle='#fff6e4';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle='#3b2a55';for(const[k,h]of[[0,.2],[1,.12]]){x.globalAlpha=k?1:.55;x.beginPath();x.moveTo(0,H);for(let i=0;i<=8;i++)x.lineTo(W*i/8,H-H*h*(.6+.6*frac(i*.618+k*.3)));x.lineTo(W,H);x.fill()}
+  dots.slice(0,90).forEach((d,i)=>{const q=frac(d.y+b*d.k/loopB);x.save();x.translate(frac(d.x+q*.3+.02*Math.sin(PI*2*(b/4+d.s)))*W,(q*1.1-.05)*H);x.rotate(PI*2*(d.s+b*d.k/loopB));x.scale(1,.55);x.globalAlpha=.95;x.fillStyle=i%3?'#ffb7cd':'#fff';x.beginPath();x.ellipse(0,0,m*.012*(.7+d.s),m*.009*(.7+d.s),0,0,7);x.fill();x.restore()});x.globalAlpha=1},
+ gold(x,W,H,v,b,acc,fx){vgrad(x,W,H,[[0,'#17120a'],[.7,'#3a2a0c'],[1,'#120d05']]);const m=Math.min(W,H);glow(x,W/2,H*.4,m*.75,'#ffcf5a',.35+.3*v*fx);dots.forEach((d,i)=>{const q=frac(d.y+b*d.k/loopB);x.save();x.translate(d.x*W,(q*1.1-.05)*H);x.rotate(d.s*6);x.scale(1,Math.cos(PI*2*(b*d.k/4+d.s)));x.fillStyle=['#ffd66b','#fff1c4','#c98f1e'][i%3];x.fillRect(-m*.009,-m*.006,m*.018*(.6+d.s),m*.012*(.6+d.s));x.restore()})},
  sunset(x,W,H,v,b,acc,fx){const hz=H*.66,R=Math.min(W,H)*.34;vgrad(x,W,H,[[0,'#120638'],[.38,'#5a1a86'],[.6,'#ff4f8b'],[.665,'#ffb25e'],[.67,'#1a0838'],[1,'#07021a']]);
   dots.slice(0,60).forEach(d=>{x.globalAlpha=.25+.6*d.s*Math.abs(Math.sin(PI*(b*d.k/4+d.x)));x.fillStyle='#fff';x.fillRect(d.x*W,d.y*H*.4,1+d.s*W/500,1+d.s*W/500)});x.globalAlpha=1;
   glow(x,W/2,hz-R*.7,R*2.2,'#ff8a5c',.35+.3*v*fx);
@@ -1169,6 +1191,34 @@ function camTarget(W,H,close,fit){
  else{cx=(b.x0+b.x1)/2;cy=(b.y0+b.y1)/2;bw=(b.x1-b.x0)*(fit||1.12);bh=(b.y1-b.y0)*(fit||1.12)}
  const s=Math.min(W/bw,H/bh);return{s,cx,cy};
 }
+let fgA=null,fgB=null,fgC=null;const fit2=(c,w,h)=>{if(!c||c.width!==w||c.height!==h)c=canvasOf(w,h);const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.imageSmoothingEnabled=true;x.clearRect(0,0,w,h);return[c,x]};
+// restyles the finished figure (sticker, neon, manga...) and adds dancers; every look loops with the beat
+function figure(x,W,H,src,p,b){
+ const st=segs.fig,crew=+segs.crew,hit=segs.hit,v=p.v,acc=$('accent').value,m=Math.min(W,H);let F=src,fx;
+ if(st!=='none'){
+  [fgA,fx]=fit2(fgA,W,H);F=fgA;const op=(o,c,a=1)=>{fx.globalCompositeOperation=o;fx.globalAlpha=a;if(typeof c==='string'){fx.fillStyle=c;fx.fillRect(0,0,W,H)}else fx.drawImage(c,0,0,W,H);fx.globalAlpha=1};
+  if(st==='sticker'||st==='neon'){const k=Math.min(1,900/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k);let sx;[fgB,sx]=fit2(fgB,w,h);sx.drawImage(src,0,0,w,h);sx.globalCompositeOperation='source-in';sx.fillStyle=st==='sticker'?'#fff':acc;sx.fillRect(0,0,w,h);
+   const ring=(R,n)=>{for(let i=0;i<n;i++){const a=PI*2*i/n;fx.drawImage(fgB,Math.cos(a)*R,Math.sin(a)*R,W,H)}};
+   if(st==='sticker'){fx.shadowColor='#0007';fx.shadowBlur=m*.02;fx.shadowOffsetY=m*.008;ring(m*.004,4);fx.shadowColor='transparent';fx.shadowBlur=0;fx.shadowOffsetY=0;ring(m*.016,20)}
+   else{fx.shadowColor=acc;fx.shadowBlur=m*(.03+.05*v);ring(m*.004,4);fx.shadowColor='transparent';fx.shadowBlur=0;ring(m*.007,12);op('source-atop','#ffffff',.35+.4*v)}
+   op('source-over',src)}
+  else if(st==='pixel'){const n=84,w=Math.round(W/m*n),h=Math.round(H/m*n);let sx;[fgB,sx]=fit2(fgB,w,h);sx.imageSmoothingQuality='high';sx.drawImage(src,0,0,w,h);const D=sx.getImageData(0,0,w,h),q=D.data;for(let i=0;i<q.length;i+=4){q[i+3]=q[i+3]>110?255:0;for(let c=0;c<3;c++)q[i+c]=Math.round(q[i+c]/42)*42}sx.putImageData(D,0,0);fx.imageSmoothingEnabled=false;fx.drawImage(fgB,0,0,W,H)}
+  else{op('source-over',src);
+   if(st==='manga'||st==='duo'||st==='holo'){op('color','#808080');op('destination-in',src);op('source-atop',src,0);fx.globalCompositeOperation='overlay';fx.drawImage(fgA,0,0)}
+   if(st==='manga'){const s=Math.max(3,m/110);if(!figure.pt||figure.ps!==s){const c=canvasOf(Math.ceil(s*2),Math.ceil(s*2)),y=c.getContext('2d');y.fillStyle='#fff';y.fillRect(0,0,c.width,c.height);y.fillStyle='#777';[[.5,.5],[1.5,1.5]].forEach(([a,d])=>{y.beginPath();y.arc(a*c.width/2,d*c.height/2,s*.46,0,7);y.fill()});figure.pc=c;figure.ps=s;figure.pt=1}fx.globalCompositeOperation='overlay';fx.globalAlpha=.55;fx.fillStyle=fx.createPattern(figure.pc,'repeat');fx.fillRect(0,0,W,H);fx.globalAlpha=1}
+   if(st==='duo'){op('screen','#2a1a6e');op('multiply',acc);op('screen','#1c0f3a',.6)}
+   if(st==='holo'){op('multiply','#5fe8ff');op('screen','#0a4a78');fx.globalCompositeOperation='multiply';fx.fillStyle='#0a3b5a';fx.globalAlpha=.55;const s=m/90;for(let y=frac(b/2)*s*2;y<H;y+=s*2)fx.fillRect(0,y,W,s*.8);fx.globalAlpha=1}
+   if(st==='glitch'){let sx;[fgB,sx]=fit2(fgB,W,H);const d=m*(.006+.022*v);for(const[c,s]of[['#ff003c',-1],['#00e5ff',1]]){sx.globalCompositeOperation='source-over';sx.clearRect(0,0,W,H);sx.drawImage(src,0,0,W,H);sx.globalCompositeOperation='source-in';sx.fillStyle=c;sx.fillRect(0,0,W,H);fx.globalCompositeOperation='destination-over';fx.globalAlpha=.85;fx.drawImage(fgB,s*d,0)}fx.globalAlpha=1;
+    if(v>.25){fx.globalCompositeOperation='source-over';const n=Math.floor(b)*7;for(let i=0;i<5;i++){const y=Math.floor(frac(Math.sin(n+i*12.9)*437.5)*H*.9),h=Math.ceil(H*(.015+.03*frac(i*.37))),o=(frac(Math.sin(n+i*7.1)*91.7)-.5)*m*.16*v;fx.clearRect(0,y,W,h);fx.drawImage(src,0,y,W,h,o,y,W,h)}}}
+   else op('destination-in',src);
+   if(st==='holo')op('destination-in','rgba(0,0,0,.88)')}
+  fx.globalCompositeOperation='source-over'}
+ const put=(s,dx,a,flip,rot=0,oy=H*.96)=>{x.save();x.globalAlpha=a;x.translate(W/2+dx,oy);x.rotate(rot);x.scale(flip?-s:s,s);x.drawImage(F,-W/2,-oy,W,H);x.restore()};
+ const rot=hit==='spin'?.07*Math.sin(PI*b):0,cw=Math.min(W,H*.9);
+ if(crew>1){if(crew>3){put(.5,-cw*.42,1,false);put(.5,cw*.42,1,true)}put(.62,-cw*.27,1,true);put(.62,cw*.27,1,false);const k=.8;if(hit==='echo')for(let i=3;i>0;i--)put(k*(1+.05*i*v),0,.16*v,false);put(k,0,1,false,rot)}
+ else{if(hit==='echo')for(let i=4;i>0;i--)put(1+.06*i*v,0,.2*v,false,0,H*.55);put(1,0,1,false,rot,H*.75)}
+ if(hit==='flash'){x.globalAlpha=.4*v*v*v;x.fillStyle='#fff';if(segs.bd!=='clear')x.fillRect(0,0,W,H);x.globalAlpha=1}
+}
 let ssCanvas=null;
 function drawHQ(x,W,H,sm,o,ss){ // supersampled render, then a high-quality downscale
  if(ss<=1){draw(x,W,H,sm,o);return}
@@ -1184,18 +1234,18 @@ function draw(x,W,H,sm,o){
  backdrop(x,W,H,p,b,bd);
  const tg=camTarget(W,H,o.cam==='close',o.fit);
  if(!sm.cam||o.snapCam)sm.cam={...tg};else{const e=1-Math.pow(.002,o.dt||.016);for(const k in tg)sm.cam[k]+=(tg[k]-sm.cam[k])*e}
- const punch=1+S.punch/100*.035*p.v,zz=zoom.z*(o.rest&&editing?.86:1),sc=sm.cam.s*punch*zz,ox=W/2+zoom.px*W-sm.cam.cx*sc,oy=H/2+zoom.py*H-sm.cam.cy*sc;
+ const punch=1+S.punch/100*.035*p.v,zz=zoom.z*(o.rest&&editing?.86:1),styled=segs.fig!=='none'||segs.crew!=='1'||segs.hit!=='none',shk=segs.hit==='shake'&&!editing?p.v*p.v*.018*Math.min(W,H):0,sc=sm.cam.s*punch*zz,ox=W/2+zoom.px*W-sm.cam.cx*sc+shk*Math.sin(PI*12*b),oy=H/2+zoom.py*H-sm.cam.cy*sc+shk*Math.cos(PI*10*b);
  if(o.preview)view={s:sc,ox,oy};
  x.setTransform(sc,0,0,sc,ox,oy);
  const bb=L8.bbox,fw=bb.x1-bb.x0;
  // glow behind the figure
  if(bd==='stage'||bd==='club'){const fx=S.fx/100;if(fx>0){const gx=(bb.x0+bb.x1)/2,gy=bb.y0+(bb.y1-bb.y0)*.35,gr=(bb.y1-bb.y0)*.55;const gg=x.createRadialGradient(gx,gy,0,gx,gy,gr);gg.addColorStop(0,$('accent').value);gg.addColorStop(1,'transparent');x.globalAlpha=fx*(.12+.35*p.v);x.fillStyle=gg;x.fillRect(gx-gr,gy-gr,gr*2,gr*2);x.globalAlpha=1}}
  // floor shadow
- if(S.shadow>0&&!L8.keep&&bd!=='sky'){const lift=Math.max(0,-p.allY);x.globalAlpha=S.shadow/100*.5*Math.max(.3,1-lift/(fw*.4));x.fillStyle='#000';x.beginPath();x.ellipse((bb.x0+bb.x1)/2,bb.y1-fw*.01,fw*.38*(1-p.v*.04),fw*.05,0,0,7);x.fill();x.globalAlpha=1}
+ if(S.shadow>0&&!L8.keep&&bd!=='sky'&&segs.crew==='1'){const lift=Math.max(0,-p.allY);x.globalAlpha=S.shadow/100*.5*Math.max(.3,1-lift/(fw*.4));x.fillStyle='#000';x.beginPath();x.ellipse((bb.x0+bb.x1)/2,bb.y1-fw*.01,fw*.38*(1-p.v*.04),fw*.05,0,0,7);x.fill();x.globalAlpha=1}
  const cx=(bb.x0+bb.x1)/2,cy=(bb.y0+bb.y1)/2;
  const V=mul([sc,0,0,sc,ox,oy],mul(Tm(0,p.allY),RS(cx,cy,p.allR)));
- if(glOK){renderGL(W,H,V,boneMatrices(p,sm,o.rest));x.setTransform(1,0,0,1,0,0);x.drawImage(glc,0,0,W,H)}
- else{x.setTransform(V[0],V[1],V[2],V[3],V[4],V[5]);x.imageSmoothingQuality='high';L8.sheets.forEach(s=>x.drawImage(s.canvas,0,0,L8.w,L8.h))}
+ if(glOK){renderGL(W,H,V,boneMatrices(p,sm,o.rest));x.setTransform(1,0,0,1,0,0);if(styled&&!(o.preview&&editing))figure(x,W,H,glc,p,b);else x.drawImage(glc,0,0,W,H)}
+ else{const flat=y=>{y.setTransform(V[0],V[1],V[2],V[3],V[4],V[5]);y.imageSmoothingQuality='high';L8.sheets.forEach(s=>y.drawImage(s.canvas,0,0,L8.w,L8.h))};if(styled&&!(o.preview&&editing)){let y;[fgC,y]=fit2(fgC,W,H);flat(y);x.setTransform(1,0,0,1,0,0);figure(x,W,H,fgC,p,b)}else flat(x)}
  if($('cap').value.trim()&&!(o.preview&&editing))caption(x,W,H,p,b);
  // rig editor overlay
  if(o.preview&&editing&&cur?.custom){
@@ -1366,9 +1416,21 @@ const skinLabels=()=>$('skins').querySelectorAll('button').forEach(b=>{const n=S
 // ---------- stage pictures, surprise button, full screen ----------
 function drawStageThumbs(){const c=canvasOf(168,126),x=c.getContext('2d');$('bd').querySelectorAll('button').forEach(b=>{const k=b.dataset.v;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,168,126);
  if(k==='clear'){for(let i=0;i<14;i++)for(let j=0;j<11;j++){x.fillStyle=(i+j)%2?'#3a3a46':'#24242e';x.fillRect(i*12,j*12,12,12)}}else backdrop(x,168,126,{v:.6},1.3,k);b.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`})}
+const LOOKS={sticker:{mode:'groove',fig:'sticker',bd:'comic',crew:'1',hit:'none',acc:'#ff5a36',fx:60},club:{mode:'dance',fig:'neon',bd:'tunnel',crew:'1',hit:'none',acc:'#00d5e0',fx:70},manga:{mode:'head',fig:'manga',bd:'color',crew:'1',hit:'shake',acc:'#ff2e4d',fx:80,bgc:'#d3132f'},crew:{mode:'dance',fig:'none',bd:'disco',crew:'5',hit:'none',acc:'#ff4fa3',fx:60},arcade:{mode:'groove',fig:'pixel',bd:'sunset',crew:'1',hit:'none',acc:'#ff5fd0',fx:60},holo:{mode:'groove',fig:'holo',bd:'space',crew:'1',hit:'echo',acc:'#35c9ff',fx:55},love:{mode:'groove',fig:'sticker',bd:'hearts',crew:'1',hit:'spin',acc:'#ff3d6e',fx:60},fire:{mode:'head',fig:'none',bd:'fire',crew:'1',hit:'echo',acc:'#ff8a1f',fx:85}};
+$('looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}"><span data-t="lk${k[0].toUpperCase()+k.slice(1)}"></span></button>`).join('');
+const KEEP=['fig','bd','crew','hit'];
+function figThumbs(){const has=!!(cur&&L8);$('lookBox').hidden=!has;if(!has||editing)return;const c=canvasOf(180,240),x=c.getContext('2d'),old={...segs},a=$('accent').value,bg=$('bgColor').value,fx=S.fx,cap=$('cap').value,z={...zoom};$('cap').value='';zoom.z=1;zoom.px=zoom.py=0;
+ const shot=el=>{const sm=newSim();sm.beats=4.02;draw(x,180,240,sm,{bd:segs.bd,cam:'full',snapCam:true});el.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`};
+ try{$('looks').querySelectorAll('button').forEach(e=>{const l=LOOKS[e.dataset.look];KEEP.forEach(k=>segs[k]=l[k]);$('accent').value=l.acc;if(l.bgc)$('bgColor').value=l.bgc;S.fx=l.fx;shot(e)});
+  $('accent').value=a;$('bgColor').value='#4b4b52';S.fx=40;segs.crew='1';segs.hit='none';segs.bd='color';$('fig').querySelectorAll('button').forEach(e=>{segs.fig=e.dataset.v;shot(e)})}
+ finally{Object.assign(segs,old);$('accent').value=a;$('bgColor').value=bg;S.fx=fx;$('cap').value=cap;Object.assign(zoom,z)}}
+let ftT=0;const figSoon=()=>{clearTimeout(ftT);ftT=setTimeout(figThumbs,250)};
+const markLook=k=>$('looks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===k));
+$('looks').addEventListener('click',e=>{const k=e.target.closest('[data-look]')?.dataset.look;if(!k||!cur)return;const l=LOOKS[k];applyMode(l.mode);KEEP.forEach(g=>setSeg(g,l[g],true));$('accent').value=l.acc;if(l.bgc)$('bgColor').value=l.bgc;setS('fx',l.fx);markLook(k);saveSettings();if(!playing)togglePlay()});
+KEEP.forEach(g=>$(g).addEventListener('click',()=>markLook('')));
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 $('surprise').onclick=()=>{if(cur)applyMode(pickOne(['groove','dance','jump','head']));
- setSeg('bd',pickOne(BDS.slice(0,7)));$('accent').value=pickOne(['#ff8fab','#ff4fa3','#14b8cc','#ff6b4a','#6fcf3f','#ffb01f']);setS('fx',50+Math.round(Math.random()*45));setS('nod',45+Math.round(Math.random()*40));
+ setSeg('bd',pickOne(BDS.slice(0,13)));setSeg('fig',pickOne(FIGS));setSeg('crew',pickOne(['1','1','3','5']));setSeg('hit',pickOne(['none','shake','echo','flash','spin']));markLook('');$('accent').value=pickOne(['#ff8fab','#ff4fa3','#14b8cc','#ff6b4a','#6fcf3f','#ffb01f']);setS('fx',50+Math.round(Math.random()*45));setS('nod',45+Math.round(Math.random()*40));
  if(!songActive())setS('bpm',pickOne([92,98,104,110,118,126]));renderChars();saveSettings();if(!playing)togglePlay()};
 if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});
@@ -1383,7 +1445,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.q
 // ---------- bridge: an editor that embeds this page can send a picture and get back a head-bopping loop ----------
 if(window.parent!==window)addEventListener('message',async e=>{const q=e.data;if(e.source!==window.parent||q?.bop!=='render')return;try{
  const ch=await makeChar(new File([q.image],'picture'),q.whole);playing=false;segs.mode=q.whole?'head':MODES[q.mode]?q.mode:'dance';await select(ch);applyMode(segs.mode);
- S.nod=65;S.shadow=0;zoom.z=1;zoom.px=zoom.py=0;$('cap').value='';loopB=q.beats;const n=q.beats*q.per,cols=q.w>q.h?4:8,A=canvasOf(q.w*cols,q.h*Math.ceil(n/cols)),x=A.getContext('2d'),c=canvasOf(q.w,q.h),y=c.getContext('2d'),sm=newSim();for(let i=0;i<n;i++)step(sm,.03,1/q.per/.03);
+ segs.fig=segs.hit='none';segs.crew='1';S.nod=65;S.shadow=0;zoom.z=1;zoom.px=zoom.py=0;$('cap').value='';loopB=q.beats;const n=q.beats*q.per,cols=q.w>q.h?4:8,A=canvasOf(q.w*cols,q.h*Math.ceil(n/cols)),x=A.getContext('2d'),c=canvasOf(q.w,q.h),y=c.getContext('2d'),sm=newSim();for(let i=0;i<n;i++)step(sm,.03,1/q.per/.03);
  for(let i=0;i<n;i++){sm.beats=i/q.per;draw(y,q.w,q.h,sm,{bd:'clear',cam:'full',snapCam:true,fit:q.whole?.985:0});x.drawImage(c,(i%cols)*q.w,Math.floor(i/cols)*q.h);step(sm,.03,1/q.per/.03)}
  const blob=await new Promise(r=>A.toBlob(r,'image/webp',.86));window.parent.postMessage({id:q.id,blob,n,cols,fw:q.w,fh:q.h,beats:q.beats},'*')}catch(err){window.parent.postMessage({id:q.id,err:String(err.message||err)},'*')}});
 
