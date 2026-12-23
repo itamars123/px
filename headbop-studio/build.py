@@ -33,7 +33,8 @@ webmeta.write("headbop", site)
 (site / "index.html").write_text(head + pwa + webmeta.head("headbop", False) + webmeta.splash("headbop", "app.html", "#07060c", "#c9c3e6"))
 # the on-device AI models (face finder and person cut-out) are shared with Joltcut
 for k in ("selfie", "face"):
-    shutil.copytree(here.parent / "joltcut" / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
+    if (here.parent / "joltcut" / "vendor" / k).exists():
+        shutil.copytree(here.parent / "joltcut" / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
 # hosts may cache app.html for a long time, so the start page asks for it by content version
 import hashlib
 v = hashlib.md5((site / "app.html").read_bytes()).hexdigest()[:8]

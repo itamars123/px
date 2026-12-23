@@ -54,7 +54,8 @@ bop = (hb / "app.html").read_text().replace('<link rel="manifest" href="manifest
 (site / "bop-full.html").write_text(bop)
 (site / "bop.html").write_text('<!doctype html><meta charset="utf-8"><script>fetch("bop-full.html?v=%s").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()})</script>\n' % hashlib.md5(bop.encode()).hexdigest()[:8])
 for k in ("selfie", "face"):
-    shutil.copytree(here / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
+    if (here / "vendor" / k).exists():
+        shutil.copytree(here / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
 # Saycut: the talk-first editor, same engine
 say = here.parent / "saycut" / "site"
 say.mkdir(parents=True, exist_ok=True)
@@ -70,5 +71,6 @@ webmeta.write("saycut", say)
 (say / "sw.js").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (site / "sw.js").read_text()).replace("joltcut", "saycut").replace("./app.html", "./"))
 for f in ("bop.html", "bop-full.html"):
     shutil.copy(site / f, say / f)
-shutil.copytree(site / "ml", say / "ml", dirs_exist_ok=True)
+if (site / "ml").exists():
+    shutil.copytree(site / "ml", say / "ml", dirs_exist_ok=True)
 print({p.name: p.stat().st_size // 1024 for p in site.iterdir()})

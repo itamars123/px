@@ -1,1 +1,5 @@
 __pycache__/
+# on-device AI models: the sites serve them from npm (@mediapipe), see webmeta.ML. Local copies are only for testing.
+joltcut/vendor/selfie/
+joltcut/vendor/face/
+*/site/ml/
