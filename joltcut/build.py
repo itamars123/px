@@ -19,7 +19,10 @@ page = r("src/app.html").replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(
   '<script>fetch("studio.html").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()}).catch(()=>{document.body.textContent="Joltcut needs a connection the first time it opens."})</script>\n')
 (site / "joltcut-offline.html").write_text(head % ",maximum-scale=1" + page)
 if (src / "index.html").exists():
-    (site / "landing.html").write_text(head % "" + pwa + r("src/index.html"))
+    land = r("src/index.html")
+    for f in ("demo.mp4", "wall.mp4"):  # new clips get new addresses, because hosts cache them for a long time
+        land = land.replace(f'"{f}"', f'"{f}?v={hashlib.md5((site / f).read_bytes()).hexdigest()[:8]}"')
+    (site / "landing.html").write_text(head % "" + pwa + land)
     # index.html only loads landing.html, so the host needs just a few tiny files
     (site / "index.html").write_text((site / "app.html").read_text().replace('"studio.html"', '"landing.html"').replace("Joltcut needs a connection the first time it opens.", "Joltcut could not load. Check your connection and refresh."))
 (site / "manifest.webmanifest").write_text(json.dumps({"name": "Joltcut", "short_name": "Joltcut", "id": "joltcut", "lang": "he", "dir": "rtl", "start_url": "app.html", "scope": "./", "display": "standalone",
@@ -38,7 +41,9 @@ for start, big in (("app.html", "studio.html"), ("index.html", "landing.html")):
     (site / "sw.js").write_text((site / "sw.js").read_text().replace(f"'./{big}'", f"'./{big}?v={v}'"))
 # add-ons served next to the editor: AI Headbop, and the on-device AI models
 hb = here.parent / "headbop-studio" / "site"
-(site / "bop.html").write_text((hb / "app.html").read_text().replace('<link rel="manifest" href="manifest.webmanifest">', ""))
+bop = (hb / "app.html").read_text().replace('<link rel="manifest" href="manifest.webmanifest">', "")
+(site / "bop-full.html").write_text(bop)
+(site / "bop.html").write_text('<!doctype html><meta charset="utf-8"><script>fetch("bop-full.html?v=%s").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.open();document.write(t);document.close()})</script>\n' % hashlib.md5(bop.encode()).hexdigest()[:8])
 shutil.copy(hb / "three.min.js", site / "three.min.js")
 for k in ("selfie", "face"):
     shutil.copytree(here / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)
@@ -55,7 +60,7 @@ sv = hashlib.md5((say / "studio.html").read_bytes()).hexdigest()[:8]
 (say / "index.html").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (say / "index.html").read_text()))
 (say / "manifest.webmanifest").write_text((site / "manifest.webmanifest").read_text().replace("Joltcut", "Saycut").replace("joltcut", "saycut").replace("#141415", "#ffe000").replace("app.html", "./").replace("Video editor with transitions, effects and beat sync", "Edit videos by saying what you want"))
 (say / "sw.js").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (site / "sw.js").read_text()).replace("joltcut", "saycut").replace("./app.html", "./"))
-for f in ("bop.html", "three.min.js"):
+for f in ("bop.html", "bop-full.html", "three.min.js"):
     shutil.copy(site / f, say / f)
 shutil.copytree(site / "ml", say / "ml", dirs_exist_ok=True)
 # short clips shown while a video exports: each app shows the others
