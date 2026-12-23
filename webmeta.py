@@ -31,14 +31,54 @@ PRIV = {
  "es": ["Política de privacidad de {n}", "Tus archivos", "Las fotos, vídeos y canciones que abres se quedan en tu dispositivo. Todo se procesa en el navegador y los proyectos se guardan en su almacenamiento. Si borras los datos del sitio, también se borran.", "IA", "La detección de caras y quitar el fondo funcionan en tu dispositivo. Si introduces una clave de Gemini u OpenAI, tus peticiones, y en los subtítulos automáticos el sonido, van directas a ese proveedor. La clave se guarda solo en tu navegador.", "Lo que no hacemos", "Sin cuentas ni cookies de seguimiento, y no recopilamos ni vendemos datos personales.", "Servicios que sirven la web", "Las páginas llegan por Vercel y jsDelivr, y las fuentes por Google Fonts. Como en cualquier web, esos servidores ven tu dirección IP.", "Volver a {n}"],
  "fr": ["Politique de confidentialité de {n}", "Vos fichiers", "Les photos, vidéos et chansons que vous ouvrez restent sur votre appareil. Tout est traité dans le navigateur et les projets sont gardés dans son stockage. Effacer les données du site les supprime aussi.", "IA", "La détection du visage et le retrait du fond tournent sur votre appareil. Si vous entrez une clé Gemini ou OpenAI, vos demandes, et le son pour les sous-titres automatiques, vont directement à ce fournisseur. La clé reste dans votre navigateur.", "Ce que nous ne faisons pas", "Pas de comptes, pas de cookies de suivi, et nous ne collectons ni ne vendons de données personnelles.", "Services qui livrent le site", "Les pages passent par Vercel et jsDelivr, les polices par Google Fonts. Comme sur tout site, ces serveurs voient votre adresse IP.", "Retour à {n}"],
 }
+RIGHTS = {
+ "he": [
+  "שימוש וזכויות",
+  "מה שאתם יוצרים שייך לכם, ואתם אחראים להשתמש רק בתמונות, בסרטונים ובשירים שיש לכם זכות להשתמש בהם. השירות ניתן כמו שהוא, בלי אחריות. {n} הוא פרויקט עצמאי ואינו קשור לחברות או לאפליקציות אחרות.",
+  "מה יש בפנים",
+  "המוזיקה, הצלילים, האפקטים והאיורים נוצרו עבור האפליקציות האלה, והאיורים נוצרו בעזרת AI. רכיבים פתוחים: MediaPipe של Google (Apache 2.0), mp4-muxer של Vanilagy (MIT), והגופנים מ-Google Fonts, כולל Noto Color Emoji (SIL Open Font License)."
+ ],
+ "en": [
+  "Use and rights",
+  "What you make is yours, and you are responsible for using only pictures, videos and songs you have the right to use. The service is provided as is, with no warranty. {n} is an independent project and is not connected to any other company or app.",
+  "What is inside",
+  "The music, sounds, effects and artwork were made for these apps, and the artwork was made with AI. Open components: MediaPipe by Google (Apache 2.0), mp4-muxer by Vanilagy (MIT), and fonts from Google Fonts, including Noto Color Emoji (SIL Open Font License)."
+ ],
+ "ar": [
+  "الاستخدام والحقوق",
+  "ما تصنعه ملك لك، وأنت مسؤول عن استخدام صور ومقاطع وأغانٍ لديك حق استخدامها فقط. تُقدَّم الخدمة كما هي وبلا ضمان. {n} مشروع مستقل ولا يرتبط بأي شركة أو تطبيق آخر.",
+  "ما بداخله",
+  "الموسيقى والأصوات والمؤثرات والرسوم صُنعت لهذه التطبيقات، والرسوم صُنعت بمساعدة الذكاء الاصطناعي. مكونات مفتوحة: MediaPipe من Google (Apache 2.0)، وmp4-muxer من Vanilagy (MIT)، وخطوط Google Fonts ومنها Noto Color Emoji (SIL Open Font License)."
+ ],
+ "ru": [
+  "Использование и права",
+  "То, что вы создаёте, принадлежит вам, и вы отвечаете за то, чтобы использовать только те картинки, видео и песни, на которые у вас есть права. Сервис предоставляется как есть, без гарантий. {n} — независимый проект, не связанный с другими компаниями и приложениями.",
+  "Что внутри",
+  "Музыка, звуки, эффекты и иллюстрации созданы для этих приложений, иллюстрации сделаны с помощью ИИ. Открытые компоненты: MediaPipe от Google (Apache 2.0), mp4-muxer от Vanilagy (MIT) и шрифты Google Fonts, включая Noto Color Emoji (SIL Open Font License)."
+ ],
+ "es": [
+  "Uso y derechos",
+  "Lo que creas es tuyo, y eres responsable de usar solo imágenes, vídeos y canciones que tengas derecho a usar. El servicio se ofrece tal cual, sin garantía. {n} es un proyecto independiente, sin relación con otras empresas o apps.",
+  "Qué hay dentro",
+  "La música, los sonidos, los efectos y las ilustraciones se hicieron para estas apps, y las ilustraciones se crearon con IA. Componentes abiertos: MediaPipe de Google (Apache 2.0), mp4-muxer de Vanilagy (MIT) y fuentes de Google Fonts, incluida Noto Color Emoji (SIL Open Font License)."
+ ],
+ "fr": [
+  "Utilisation et droits",
+  "Ce que vous créez vous appartient, et vous devez n’utiliser que des images, vidéos et chansons que vous avez le droit d’utiliser. Le service est fourni tel quel, sans garantie. {n} est un projet indépendant, sans lien avec d’autres entreprises ou applications.",
+  "Ce qu’il y a dedans",
+  "La musique, les sons, les effets et les illustrations ont été faits pour ces applications, les illustrations avec l’aide de l’IA. Composants ouverts : MediaPipe de Google (Apache 2.0), mp4-muxer de Vanilagy (MIT) et des polices Google Fonts, dont Noto Color Emoji (SIL Open Font License)."
+ ]
+}
+for _l, _r in RIGHTS.items():  # goes before the last line, which is the link back
+    PRIV[_l][-1:-1] = _r
 def privacy(k):
     from lang import build as lang
     n = APPS[k]["name"]
     h = PRIV["he"]
-    body = "".join(f"<{t} data-i={i}>{h[i].replace('{n}', n)}</{t}>" for i, t in enumerate(["h1", "h2", "p", "h2", "p", "h2", "p", "h2", "p"]))
+    body = "".join(f"<{t} data-i={i}>{h[i].replace('{n}', n)}</{t}>" for i, t in enumerate(["h1"] + ["h2", "p"] * 6))
     key = {"headbop": "hb.lang", "wishpop": "wp.lang"}.get(k, "jc.lang")
     return f'''<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>body{{font:17px/1.65 system-ui;max-width:640px;margin:auto;padding:28px 20px;color:#1b1b1d;background:#fff}}h1{{font-size:30px;line-height:1.2}}h2{{font-size:20px;margin:26px 0 4px}}p{{margin:0}}select{{font:16px system-ui;min-height:44px;padding:0 10px}}a{{display:inline-block;margin-top:26px}}</style>
-<select id="lang" aria-label="Language"></select>{body}<a href="./" data-i=9>{h[9].replace("{n}", n)}</a>
+<select id="lang" aria-label="Language"></select>{body}<a href="./" data-i=13>{h[13].replace("{n}", n)}</a>
 <script>{lang.JS}const X={json.dumps(PRIV, ensure_ascii=False)},K="{key}",go=l=>{{document.documentElement.lang=l;document.documentElement.dir=l==="he"||l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>e.textContent=X[l][e.dataset.i].replace("{{n}}","{n}"))}};let L=pickLang(K);go(L);langMenu(document.getElementById("lang"),L,l=>{{try{{localStorage.setItem(K,l)}}catch(e){{}}go(l)}})</script>
 '''
 def write(k, site):

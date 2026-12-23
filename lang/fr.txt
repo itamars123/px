@@ -302,10 +302,10 @@ Moitié
 Double
 Reculer
 Avancer
-TikTok
-Instagram
+Vertical
+Portrait
 Carré
-YouTube
+Large
 #280
 Fond
 Remplir le cadre dans tous les clips
@@ -803,3 +803,4 @@ Entrée
 Sortie
 #730
 Boucle
+Wishpop : des images avec des mots

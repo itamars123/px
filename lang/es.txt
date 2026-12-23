@@ -302,10 +302,10 @@ Mitad
 Doble
 Mover atrás
 Mover adelante
-TikTok
-Instagram
+Vertical
+Retrato
 Cuadrado
-YouTube
+Panorámico
 #280
 Fondo
 Llenar el cuadro en todos los clips
@@ -803,3 +803,4 @@ Entrada
 Salida
 #730
 Bucle
+Wishpop: imágenes con palabras
