@@ -3,7 +3,7 @@ import json
 # Where the live sites get the on-device AI models (rewritten from /ml/...). The repository must stay under 50 MB, the CDN's limit.
 ML = {"selfie": "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/", "face": "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/"}
 APPS = {
-    "wishpop": dict(name="Wishpop", url="https://wishpop-app.vercel.app/", title="Wishpop: כותבים, ומקבלים תמונה",
+    "wishpop": dict(name="Wishpop", url="https://wishpop-studio.vercel.app/", title="Wishpop: כותבים, ומקבלים תמונה",
         desc="כותבים כמה מילים ומקבלים ארבע תמונות: סצנות, לוגואים ודוגמאות. מחולל תמונות חינמי בעברית, בלי הרשמה."),
     "joltcut": dict(name="Joltcut", url="https://joltcut-app.vercel.app/", title="Joltcut: עורך וידאו חינמי בדפדפן",
         desc="עורך וידאו חינמי שרץ בדפדפן, בטלפון ובמחשב: מעברים, אפקטים, חיתוך לפי הקצב, שכבות ועוזר AI. בלי סימן מים ובלי הרשמה."),
