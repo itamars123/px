@@ -3,6 +3,8 @@ import json
 # Where the live sites get the on-device AI models (rewritten from /ml/...). The repository must stay under 50 MB, the CDN's limit.
 ML = {"selfie": "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/", "face": "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/"}
 APPS = {
+    "wishpop": dict(name="Wishpop", url="https://wishpop-app.vercel.app/", title="Wishpop: כותבים, ומקבלים תמונה",
+        desc="כותבים כמה מילים ומקבלים ארבע תמונות: סצנות, לוגואים ודוגמאות. מחולל תמונות חינמי בעברית, בלי הרשמה."),
     "joltcut": dict(name="Joltcut", url="https://joltcut-app.vercel.app/", title="Joltcut: עורך וידאו חינמי בדפדפן",
         desc="עורך וידאו חינמי שרץ בדפדפן, בטלפון ובמחשב: מעברים, אפקטים, חיתוך לפי הקצב, שכבות ועוזר AI. בלי סימן מים ובלי הרשמה."),
     "saycut": dict(name="Saycut", url="https://saycut-app.vercel.app/", title="Saycut: עריכת וידאו בצ׳אט",
@@ -34,7 +36,7 @@ def privacy(k):
     n = APPS[k]["name"]
     h = PRIV["he"]
     body = "".join(f"<{t} data-i={i}>{h[i].replace('{n}', n)}</{t}>" for i, t in enumerate(["h1", "h2", "p", "h2", "p", "h2", "p", "h2", "p"]))
-    key = "hb.lang" if k == "headbop" else "jc.lang"
+    key = {"headbop": "hb.lang", "wishpop": "wp.lang"}.get(k, "jc.lang")
     return f'''<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{n}</title><style>body{{font:17px/1.65 system-ui;max-width:640px;margin:auto;padding:28px 20px;color:#1b1b1d;background:#fff}}h1{{font-size:30px;line-height:1.2}}h2{{font-size:20px;margin:26px 0 4px}}p{{margin:0}}select{{font:16px system-ui;min-height:44px;padding:0 10px}}a{{display:inline-block;margin-top:26px}}</style>
 <select id="lang" aria-label="Language"></select>{body}<a href="./" data-i=9>{h[9].replace("{n}", n)}</a>
 <script>{lang.JS}const X={json.dumps(PRIV, ensure_ascii=False)},K="{key}",go=l=>{{document.documentElement.lang=l;document.documentElement.dir=l==="he"||l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>e.textContent=X[l][e.dataset.i].replace("{{n}}","{n}"))}};let L=pickLang(K);go(L);langMenu(document.getElementById("lang"),L,l=>{{try{{localStorage.setItem(K,l)}}catch(e){{}}go(l)}})</script>
