@@ -6,7 +6,9 @@
 There are no built-in characters: people add their own pictures. Run from this folder:
   python3 build.py
 """
-import base64, json, pathlib, shutil
+import base64, json, pathlib, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import webmeta
 
 here = pathlib.Path(__file__).parent
 chars = here / "characters"
@@ -24,11 +26,10 @@ pwa = ('<link rel="manifest" href="manifest.webmanifest">'
        '<meta name="apple-mobile-web-app-capable" content="yes">'
        '<meta name="apple-mobile-web-app-title" content="AI Headbop">'
        '<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n')
-(site / "app.html").write_text(head + pwa + tpl)
+(site / "app.html").write_text(head + pwa + webmeta.head("headbop") + tpl.replace("<title>AI Headbop</title>", "<title>" + webmeta.APPS["headbop"]["title"] + "</title>", 1))
+webmeta.write("headbop", site)
 # small start page: loads the full studio (app.html) and shows it in place
-(site / "index.html").write_text(head + pwa + '<title>AI Headbop</title><style>body{margin:0;background:#07060c;color:#c9c3e6;font:16px system-ui;display:grid;place-items:center;height:100vh}</style>'
-  '<body>AI Headbop…<script>fetch("app.html").then(r=>r.text()).then(t=>{document.open();document.write(t);document.close()})'
-  '.catch(()=>{document.body.textContent="AI Headbop needs a connection the first time it opens."})</script>\n')
+(site / "index.html").write_text(head + pwa + webmeta.head("headbop", False) + webmeta.splash("headbop", "app.html", "#07060c", "#c9c3e6"))
 # the on-device AI models (face finder and person cut-out) are shared with Joltcut
 for k in ("selfie", "face"):
     shutil.copytree(here.parent / "joltcut" / "vendor" / k, site / "ml" / k, dirs_exist_ok=True)

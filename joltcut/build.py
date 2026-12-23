@@ -1,5 +1,7 @@
 """Builds Joltcut into site/: app.html (the whole editor in one file), index.html (the landing page) and the install files."""
-import base64, hashlib, json, pathlib, shutil
+import base64, hashlib, json, pathlib, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import webmeta
 here = pathlib.Path(__file__).parent
 src, site = here / "src", here / "site"
 site.mkdir(exist_ok=True)
@@ -26,9 +28,10 @@ if (src / "index.html").exists():
     land = r("src/index.html")
     for f in ("demo.mp4", "wall.mp4", "promo-bop.mp4"):  # new clips get new addresses, because hosts cache them for a long time
         land = land.replace(f'"{f}"', f'"{f}?v={hashlib.md5((site / f).read_bytes()).hexdigest()[:8]}"')
-    (site / "landing.html").write_text(head % "" + pwa + land)
-    # index.html only loads landing.html, so the host needs just a few tiny files
-    (site / "index.html").write_text((site / "app.html").read_text().replace('"studio.html"', '"landing.html"').replace("Joltcut needs a connection the first time it opens.", "Joltcut could not load. Check your connection and refresh."))
+    (site / "landing.html").write_text(head % "" + pwa + webmeta.head("joltcut") + land)
+    # index.html says what the app is and loads landing.html, so the host needs just a few tiny files
+    (site / "index.html").write_text(head % "" + pwa + webmeta.head("joltcut", False) + webmeta.splash("joltcut", "landing.html", "#141415", "#d5d4cf"))
+webmeta.write("joltcut", site)
 (site / "manifest.webmanifest").write_text(json.dumps({"name": "Joltcut", "short_name": "Joltcut", "id": "joltcut", "lang": "he", "dir": "rtl", "start_url": "app.html", "scope": "./", "display": "standalone",
   "background_color": "#141415", "theme_color": "#141415", "categories": ["photo", "video"], "description": "Video editor with transitions, effects and beat sync",
   "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False))
@@ -56,11 +59,11 @@ say.mkdir(parents=True, exist_ok=True)
 robot = "data:image/jpeg;base64," + base64.b64encode((here / "art" / "robot.jpg").read_bytes()).decode()
 spage = r("src/say.html").replace("/*ROBOT*/", robot).replace("/*MUX*/", mux).replace("/*DEMO*/", json.dumps(demo)).replace("/*JS*/", js)
 spwa = pwa.replace("Joltcut", "Saycut").replace("#141415", "#ffe000").replace("black-translucent", "default")
-(say / "studio.html").write_text(head % ",maximum-scale=1" + spwa + spage)
+(say / "studio.html").write_text(head % ",maximum-scale=1" + spwa + webmeta.head("saycut") + spage)
 (say / "artifact.html").write_text(spage)
 sv = hashlib.md5((say / "studio.html").read_bytes()).hexdigest()[:8]
-(say / "index.html").write_text((site / "app.html").read_text().replace(pwa, spwa).replace("Joltcut", "Saycut").replace("#141415", "#ffe000").replace("#a3a29d", "#1a1700"))
-(say / "index.html").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (say / "index.html").read_text()))
+(say / "index.html").write_text(head % ",maximum-scale=1" + spwa + webmeta.head("saycut", False) + webmeta.splash("saycut", f"studio.html?v={sv}", "#ffe000", "#1a1700"))
+webmeta.write("saycut", say)
 (say / "manifest.webmanifest").write_text((site / "manifest.webmanifest").read_text().replace("Joltcut", "Saycut").replace("joltcut", "saycut").replace("#141415", "#ffe000").replace("app.html", "./").replace("Video editor with transitions, effects and beat sync", "Edit videos by saying what you want"))
 (say / "sw.js").write_text(__import__("re").sub(r"studio\.html\?v=\w+", f"studio.html?v={sv}", (site / "sw.js").read_text()).replace("joltcut", "saycut").replace("./app.html", "./"))
 for f in ("bop.html", "bop-full.html"):

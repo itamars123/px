@@ -1,4 +1,4 @@
-<title>Saycut</title>
+<title>Saycut: עריכת וידאו בצ׳אט</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&family=Rubik:wght@700;900&family=Secular+One&family=Suez+One&family=Varela+Round&family=Amatic+SC:wght@700&family=Frank+Ruhl+Libre:wght@900&family=Rubik+Glitch&family=Rubik+Bubbles&family=Rubik+Wet+Paint&family=Bungee&display=swap" rel="stylesheet">
 <style>
@@ -65,12 +65,12 @@ textarea{width:100%;background:var(--p2);border:0;border-radius:12px;padding:12p
 .msg.me{background:#1a1700;color:#ffe000}.msg li{background:#1a17001c;color:var(--ink)}.say{box-shadow:0 0 0 2px #1a1700}.msg.wait i{background:#ff3d2e}.hello b{font-size:52px}.box{background:#fff}.ideas{flex-wrap:wrap}
 input[type=range]::-webkit-slider-thumb{background:#ff3d2e}.chips .on{color:#ffe000}#toast{color:#ffe000}.tpl{color:#fff}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero img{max-height:250px;order:-1}#ed{grid-template:auto minmax(0,38%) auto auto auto minmax(0,1fr)/minmax(0,1fr)}#ed>*,#talk{grid-column:1!important}#talk{grid-row:6;padding:10px 14px max(10px,env(safe-area-inset-bottom));border-radius:18px 18px 0 0}#ed .tlw{height:130px}.ideas{flex-wrap:nowrap}#sheet,#sheet.tall,[dir=ltr] #sheet{inset:auto 0 0 0;width:auto;height:58%;border-radius:20px 20px 0 0}.hello b{font-size:38px}}
-</style>
+.more{display:flex;flex-wrap:wrap;gap:6px 20px;margin:30px 0 0}.more a{color:inherit;padding:10px 0;font-size:15px}</style>
 <main id="home"><div class="hh"><div class="logo">Saycut<i></i></div><div style="display:flex;gap:8px"><button id="ins" class="hot" data-he="התקנה" data-en="Install"></button><button id="lang"></button></div></div>
 <div class="hero"><div><h1 data-he="תגידו. זה נערך." data-en="Say it. It's cut."></h1><p data-he="כותבים במילים רגילות מה עושים עם הסרטון, והעורך מבצע: חותך, מוסיף מוזיקה, אפקטים וטקסט." data-en="Type what you want in plain words and the editor does it: cuts, music, effects and text."></p>
 <form id="hf"><textarea id="hq" rows="2" dir="auto"></textarea><div><button type="button" id="hadd" data-he="הוסיפו סרטונים" data-en="Add videos"></button><span id="hfn"></span><button class="hot" data-he="ערוך" data-en="Edit"></button></div></form><div class="trys" id="trys"></div></div><img src="/*ROBOT*/" alt=""></div>
 <div class="starts"><button id="demo" data-he="נסו עם תמונות לדוגמה" data-en="Try with sample pictures"></button><button id="empty" data-he="פרויקט ריק" data-en="Empty project"></button><button id="new" data-he="פתיחת קבצים" data-en="Open files"></button></div>
-<h2 data-he="הסרטונים שלי" data-en="My videos"></h2><div id="plist"></div><p id="pempty" data-he="עוד אין סרטונים. הכול נשמר רק במכשיר הזה." data-en="No videos yet. Everything is saved only on this device."></p></main>
+<h2 data-he="הסרטונים שלי" data-en="My videos"></h2><div id="plist"></div><p id="pempty" data-he="עוד אין סרטונים. הכול נשמר רק במכשיר הזה." data-en="No videos yet. Everything is saved only on this device."></p><p class="more"><a href="https://joltcut-app.vercel.app" data-he="Joltcut: עורך וידאו מלא" data-en="Joltcut: full video editor"></a> <a href="https://ai-headbop-studio.vercel.app" data-he="AI Headbop: תמונה שמנענעת את הראש" data-en="AI Headbop: your picture nods"></a> <a href="https://saycut-app.vercel.app/privacy.html" data-he="פרטיות" data-en="Privacy"></a></p></main>
 <main id="ed" hidden>
 <section id="talk"><div id="chatbox" class="chat"></div></section>
 <div class="bar"><button class="g" id="back"></button><button class="g" id="undo"></button><button class="g" id="redo"></button><input id="pname" aria-label="Project name" maxlength="40"><button id="exp" class="hot" data-he="ייצוא" data-en="Export"></button></div>
