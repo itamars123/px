@@ -127,6 +127,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
  .stage{position:sticky;top:0;height:min(56svh,560px);z-index:5}
  .desk{border-inline-start:0;border-top:1px solid var(--line);overflow:visible}
  .tabs{top:min(56svh,560px)}
+ .app:has(.empty[hidden]) .stage{height:min(48svh,520px)}.app:has(.empty[hidden]) .tabs{top:min(48svh,520px);order:2}.app:has(.empty[hidden]) .transport{order:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-block:8px}.app:has(.empty[hidden]) .transport button{flex:none;padding:0 14px}.app:has(.empty[hidden]) .pane{order:3;min-height:52svh}.app:has(.empty[hidden]) .top{order:4;border-top:1px solid var(--line)}
 }
 @media(max-width:1000px){.tabs button{padding:0 8px;font-size:13px}}
 @media(max-width:420px){.cols{grid-template-columns:1fr}}
@@ -150,9 +151,9 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
   </div>
   <div class="transport">
    <button class="primary" id="play" data-t="pause"></button>
-   <button id="tap" data-t="tap"></button>
    <button id="sound" aria-pressed="false" data-t="soundOff"></button>
    <button class="hotbtn" id="surprise" data-t="surprise"></button>
+   <button id="tap" data-t="tap"></button>
    <button id="reset" data-t="reset"></button>
   </div>
   <div class="tabs" role="tablist">
@@ -365,7 +366,8 @@ langMenu($('lang'),L,l=>{L=l;try{localStorage.setItem('hb.lang',L)}catch(e){}app
 // tabs
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;
  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
- document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab)});
+ document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==b.dataset.tab);
+ if(innerWidth<=860&&cur){const g=$('stage').offsetHeight,y=document.querySelector('.tabs');const at=[...document.querySelectorAll('[data-pane]')].find(p=>!p.hidden).getBoundingClientRect().top+scrollY-g-y.offsetHeight;scrollTo({top:Math.max(0,at),behavior:'smooth'})}});
 
 // settings persistence (per viewer convenience)
 function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked}))}catch(e){}}

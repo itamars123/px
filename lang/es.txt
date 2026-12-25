@@ -825,3 +825,4 @@ Hasta 4K y 60 fotogramas por segundo si tu dispositivo aguanta. Sin marca de agu
 Corta aquí, o deja que corte él
 Elige un efecto aquí
 Escríbelo como lo dirías
+He puesto un título. ¿Qué escribo? Por ejemplo: write "Verano 2026"

@@ -825,3 +825,4 @@ Jusqu’à 4K et 60 images par seconde si votre appareil suit. Sans filigrane.
 Coupez ici, ou laissez-le couper
 Choisissez un effet ici
 Écrivez comme vous parlez
+J’ai mis un titre. Qu’est-ce qu’on écrit ? Par exemple : write "Été 2026"

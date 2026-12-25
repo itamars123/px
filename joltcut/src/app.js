@@ -116,7 +116,7 @@ function syncVideos(t){const a=activeAt(t),need=new Set(a.list.map(c=>c.id));
 function setTime(t,scroll=true){time=cl(t,0,P.total||0);dirty=true;if(playing)startClock();if(scroll)syncScroll();clock()}
 let lastGc=0;
 function tick(){requestAnimationFrame(tick);if(!P||exporting)return;
- if(playing){time=t0+Math.max(0,ac.currentTime-a0);if(time>=P.total){time=P.total;play(false)}syncScroll();clock();dirty=true}
+ if(playing){time=t0+Math.max(0,ac.currentTime-a0);if(time>=P.total){play(false);time=0}syncScroll();clock();dirty=true}
  if(dirty){dirty=false;syncVideos(Math.min(time,Math.max(0,P.total-.001)));mlTick();compose(E,Math.min(time,Math.max(0,P.total-.001)),...view);selBox();if(performance.now()-lastGc>5000){lastGc=performance.now();E.gc()}}}
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10%10)}`,clock=()=>{$('clock').textContent=fmt(time)+' / '+fmt(P.total||0)};
 
@@ -163,6 +163,8 @@ const TPL={velocity:{n:['ולוסיטי','Velocity'],d:['האצות, זום ור
 /*TPLS*/
 async function applyTpl(k,quiet){const T=TPL[k];if(!P.clips.length)return toast(_('קודם הוסיפו כמה תמונות או סרטונים','Add a few photos or videos first'));let own=beatInfo();if(!own||media.get(own.a.m).tune){busy(_('מרכיב עריכה','Building the edit'));const r={id:uid(),kind:'audio',name:nm(TUNES[T.tune].n),tune:T.tune};await loadMedia(r);await put('m',r);busy(null);own={r}}
  edit(()=>{if(own.r){P.au=P.au.filter(a=>!media.get(a.m)?.tune);P.au.unshift({id:uid(),m:own.r.id,start:0,in:0,len:media.get(own.r.id).dur,vol:.85,fi:0,fo:.6})}const b=beatInfo(),step=T.ev*60/b.bpm;let grid=((b.off%step)+step)%step;if(grid<step*.4)grid+=step;
+  // a few pictures would be over in a blink: show them again, moving videos on to their next part
+  const own0=[...P.clips];for(let k=1;P.clips.length*step<8&&P.clips.length<16;k++)own0.forEach(c=>{const d=JSON.parse(JSON.stringify(c));d.id=uid();if(isV(c)){const m=media.get(c.m);if(m.dur>step*2)d.in=(c.in+k*step*1.5)%(m.dur-step)}P.clips.push(d)});
   let t=0;P.clips.forEach((c,i)=>{const len=(i?t+step:grid)-t;t+=len;c.curve=isV(c)?T.curve:null;c.look=T.look;c.lk=1;c.al=T.al;c.ai=c.ao=null;c.kf=[];if(isV(c)){c.speed=1;const m=media.get(c.m),want=len*mean(c),av=m.dur-c.in;if(av<want){c.in=Math.max(0,m.dur-want)}c.src=Math.min(want,m.dur-c.in);c.speed*=c.src/want}else c.len=len;c.tn=i<P.clips.length-1?{k:T.tn[i%T.tn.length],d:Math.min(.5,len*.5)}:{k:'cut',d:.5}});
   layout();P.fx=T.fx.map(([f,i])=>({id:uid(),k:f,start:0,len:P.dur,i}));P.au.forEach(trimAu);sel=null;time=0});fitTL();if(quiet)return;toast(_('העריכה מוכנה. אפשר לשנות כל דבר.','Your edit is ready. Change anything you like.'));play(true)}
 function cutToBeat(ev,quiet){const b=beatInfo();if(!b)return toast(_('הוסיפו מוזיקה קודם','Add music first'));edit(()=>{const st=ev*60/b.bpm;let t=0,g=((b.off%st)+st)%st;if(g<st*.4)g+=st;P.clips.forEach((c,i)=>{const len=(i?t+st:g)-t;t+=len;if(isV(c)){const m=media.get(c.m),w=len*mean(c);if(m.dur-c.in<w)c.in=Math.max(0,m.dur-w);c.src=Math.min(w,m.dur-c.in);c.speed*=c.src/w}else c.len=len;c.tn.d=Math.min(c.tn.d,len*.6)});layout();P.au.forEach(trimAu)});fitTL()}
