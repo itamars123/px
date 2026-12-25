@@ -5,7 +5,7 @@ const MOOD={paper:'chill',ink:'phonk',comic:'trap',half:'trap',oil:'epic',neon:'
 const beatLen=k=>{const b=TUNES[k]?.bpm||110;return Math.max(1,Math.round(3.3*b/240))*240/b};
 const PLACES=['mount','field','forest','sea','city','desert','magic','retro'];
 async function makeMovie(q){const parts=q.split(/(?:[.;\n,،]|\s(?:ואז|ואחר כך|אחר כך|ולבסוף|then|and then|finally|ثم|потом|затем|luego|después|entonces|puis|ensuite)\s)+/u).map(s=>s.trim()).filter(s=>s.length>1).slice(0,5);
- const list=[];let found=null,last=null;for(const p of parts.length?parts:[q]){const u=await understand(p);if(u.found&&!found)found=u.found;const sp=u.sp;if(!sp.subj.length&&last&&!u.found)sp.subj=[...last.subj];if(!sp.place&&last)sp.place=last.place;last=sp;let ph=[];if(u.found&&!u.found.guard)ph=await freePhotos(u.found,2).catch(()=>[]);list.push({sp,ph})}
+ const list=[];let found=null,last=null;for(const p of parts.length?parts:[q]){const u=await understand(p);if(u.found&&!found)found=u.found;const sp=u.sp;if(!sp.subj.length&&last&&!u.found)sp.subj=[...last.subj];if(!sp.place)sp.place=sp.subj.some(e=>'🚀🛸👽'.includes(e))?'space':sp.subj.some(e=>'🐬🐳🦈🐠🐙'.includes(e))?'under':last?.place||null;last=sp;let ph=[];if(u.found&&!u.found.guard)ph=await freePhotos(u.found,2).catch(()=>[]);list.push({sp,ph})}
  return{list,found}}
 function storyboard(list,seed){const R=rng(seed),pick=a=>a[Math.floor(R()*a.length)],sh=[];const add=(sp,o)=>sh.push({sp,seed:Math.floor(R()*1e9),cam:CAMS[sh.length%CAMS.length],z:1,...o});
  if(list.length===1){const{sp,ph}=list[0],e=sp.subj.join('');if(!sp.place&&!/[🚀🛸👽🐬🐳🦈🐠🐙]/u.test(e))sp.place=pick(PLACES);const other={sunset:'night',night:'sunset',day:'sunset'}[sp.time]||'night';
