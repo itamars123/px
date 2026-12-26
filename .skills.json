@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "blender-skills-anime-style": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-26T16:01:10.869Z",
+      "platform": "claude-code",
+      "contentHash": "bd5fe3a9fb63a62349ac7e2fdd5bee64e5f2ec8397e1dcd893134312abb04eab"
+    }
+  }
+}
