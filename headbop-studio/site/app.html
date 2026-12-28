@@ -268,6 +268,8 @@ const $=id=>document.getElementById(id);
 let settingsReady=false,cur=null,playing=true,soundOn=false;
 
 // ---------- language ----------
+// the start pages write the app into place, and browsers then ignore pointer capture: keep a drag going when the pointer leaves its element
+(()=>{const P0=Element.prototype,set=P0.setPointerCapture;if(!set)return;P0.setPointerCapture=function(id){set.call(this,id);if(this.hasPointerCapture(id))return;const T=['pointermove','pointerup','pointercancel'],go=e=>{if(!e.isTrusted||e.pointerId!==id)return;if(e.type!=='pointermove')T.forEach(n=>removeEventListener(n,go,true));if(this.contains(e.target))return;e.stopImmediatePropagation();this.dispatchEvent(new PointerEvent(e.type,e))};T.forEach(n=>addEventListener(n,go,true))}})();
 const LANGS=[["he", "עברית"], ["en", "English"], ["ar", "العربية"], ["ru", "Русский"], ["es", "Español"], ["fr", "Français"]],LXI={ar:0,ru:1,es:2,fr:3};
 const pickLang=k=>{const ok=x=>LANGS.some(l=>l[0]===x);try{const s=localStorage.getItem(k);if(ok(s))return s}catch(e){}for(const n of navigator.languages||[navigator.language||'']){const c=n.toLowerCase().split('-')[0].replace('iw','he');if(ok(c))return c}return'en'};
 const langMenu=(sel,cur,fn)=>{sel.innerHTML=LANGS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');sel.value=cur;sel.onchange=()=>fn(sel.value)};
