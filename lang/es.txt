@@ -826,3 +826,20 @@ Corta aquí, o deja que corte él
 Elige un efecto aquí
 Escríbelo como lo dirías
 He puesto un título. ¿Qué escribo? Por ejemplo: write "Verano 2026"
+Copiar
+Pegar
+Ratón y teclado
+Arrastrar
+Mueve un clip. Desde el borde: lo recorta
+Clic derecho
+Todas las opciones
+Doble clic
+Abre sus ajustes
+Arrastrar desde el panel
+Pone un efecto, una transición o una canción en la línea de tiempo
+Archivos del ordenador
+Suéltalos en la línea de tiempo
+Regla de tiempo
+Haz clic o arrastra para moverte
+Rueda
+Zoom de la línea de tiempo

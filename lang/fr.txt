@@ -826,3 +826,20 @@ Coupez ici, ou laissez-le couper
 Choisissez un effet ici
 Écrivez comme vous parlez
 J’ai mis un titre. Qu’est-ce qu’on écrit ? Par exemple : write "Été 2026"
+Copier
+Coller
+Souris et clavier
+Glisser
+Déplace un clip. Par le bord : le raccourcit
+Clic droit
+Toutes les options
+Double-clic
+Ouvre ses réglages
+Glisser depuis le panneau
+Pose un effet, une transition ou un morceau sur la timeline
+Fichiers de l'ordinateur
+Déposez-les sur la timeline
+Règle du temps
+Cliquez ou glissez pour vous déplacer
+Molette
+Zoom de la timeline
