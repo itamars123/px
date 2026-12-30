@@ -1120,8 +1120,9 @@ function pose(sm,rest){ // everything the renderer needs for this instant
   hand:S.hand/100*LVM[lvl('hand')]*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
 }
 // arms on the beat: the hand snaps up (or out, when the arm hangs) and sinks back, one side a touch later and softer
-function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),g=(ed?($('hands').checked?Math.max(1,LVM[lv]):0):LVM[lv])*amt*(.45+S.armSwing/70)*(((j%2)+2)%2===s?1:.72);
- const dir=Math.abs(vx)>.45*Math.hypot(vx,vy)?-Math.sign(vx):-out*Math.sign(vy||1),cl=(v,m)=>Math.max(-m,Math.min(m,v));return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
+function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),flat=Math.abs(vx)>.45*Math.hypot(vx,vy),dir=flat?-Math.sign(vx):-out*Math.sign(vy||1),pw=.45+S.armSwing/70,cl=(v,m)=>Math.max(-m,Math.min(m,v));
+ if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,q=sweep(b,.04+(s?0:.12),1.25),n=beatNod(b,.05),open=flat?(s?10:-10):-15,shut=flat?(s?-3:4):9;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
+ const j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,g=LVM[lv]*amt*pw*(((j%2)+2)%2===s?1:.72);return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
 function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
  const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;

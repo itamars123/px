@@ -1130,8 +1130,9 @@ function pose(sm,rest){ // everything the renderer needs for this instant
   hand:S.hand/100*LVM[lvl('hand')]*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
 }
 // arms on the beat: the hand snaps up (or out, when the arm hangs) and sinks back, one side a touch later and softer
-function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),g=(ed?($('hands').checked?Math.max(1,LVM[lv]):0):LVM[lv])*amt*(.45+S.armSwing/70)*(((j%2)+2)%2===s?1:.72);
- const dir=Math.abs(vx)>.45*Math.hypot(vx,vy)?-Math.sign(vx):-out*Math.sign(vy||1),cl=(v,m)=>Math.max(-m,Math.min(m,v));return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
+function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),flat=Math.abs(vx)>.45*Math.hypot(vx,vy),dir=flat?-Math.sign(vx):-out*Math.sign(vy||1),pw=.45+S.armSwing/70,cl=(v,m)=>Math.max(-m,Math.min(m,v));
+ if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,q=sweep(b,.04+(s?0:.12),1.25),n=beatNod(b,.05),open=flat?(s?10:-10):-15,shut=flat?(s?-3:4):9;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
+ const j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,g=LVM[lv]*amt*pw*(((j%2)+2)%2===s?1:.72);return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
 function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
  const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;
@@ -1328,8 +1329,12 @@ function renderBack(){const L0=chars.filter(c=>c!==cur);$('back').innerHTML=`<bu
 const replay=()=>{if(!playing)togglePlay();ED.b0=Math.ceil(sim.beats);ED.run=hasTitle()};
 // snap up on the beat, sink softly: the classic edit bop
 const edEnv=(f,a=.13,d=.52)=>{f=frac(f);const q=f<a?sstep(0,a,f):Math.exp(-(f-a)/d);return q};
-function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=(S.nod/55)*(reduce?.4:1),e=edEnv(b),lo=1-e,sd=dir*(((Math.floor(b)%2)+2)%2?-1:1),ti=.4+S.tilt/50,sink=Math.exp(-(((frac(b)-.62)/.2)**2))*.35;
- return{...p,v:e,hx:sd*R*.05*e*k,hy:R*(-.27*e+.13*lo+.05*sink)*k,hr:sd*(6.5*e-1.5*lo)*ti*k,hs:1,allY:0,allR:sd*1.1*e*k,upR:L8.r.hip?sd*1.2*e*k:0,upS:1+(.028*e-.022*lo)*k*(.4+S.bounce/60),upSx:1,shrug:0}}
+// the edit move: every bar opens wide, glides into a closed pose, passes it a little and settles; each beat adds a small sharp nod
+const SWK=[[0,0,0],[.22,.06,.45],[.5,.26,.85],[.8,.56,.95],[1.15,.86,.6],[1.55,1,0],[2.1,.93,-.1],[3,.86,0],[4,.86,0]];
+function sweep(b,lag=0,sp=1){const u=Math.max(0,(((b%4)+4)%4-lag)*sp);if(u>=4)return .86;let i=0;while(u>=SWK[i+1][0])i++;const[x0,y0,m0]=SWK[i],[x1,y1,m1]=SWK[i+1],h=x1-x0,q=(u-x0)/h;return(2*q**3-3*q*q+1)*y0+(q**3-2*q*q+q)*h*m0+(-2*q**3+3*q*q)*y1+(q**3-q*q)*h*m1}
+const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return(((b%4)+4)%4)<.5?0:Math.exp(-((q/(q<0?.13:.17))**2))},mixv=(a,b,s)=>a+(b-a)*s;
+function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,lag=dir>0?0:.06,s=sweep(b,lag+.06),sb=sweep(b,lag),n=beatNod(b,lag)*S.nod/55,ti=(.4+S.tilt/50)*k;
+ return{...p,v:beatNod(b,lag),hx:dir*mixv(.17,-.3,s)*R*k,hy:(mixv(-.02,.04,s)+.155*n)*R*k,hr:dir*(mixv(5,-10,s)+1.2*n)*ti,hs:1,allY:0,allR:dir*mixv(1.6,-1.8,sb)*k,upR:0,upS:1-.006*n*k,upSx:1,shrug:0}}
 function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
   const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.05-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
@@ -1349,8 +1354,9 @@ function edRain(x,W,H,b,near){const m=Math.min(W,H),z=loopB>=4?loopB:16;x.save()
 function edSolo(x,W,H,sm,k){const two=!!ED.bl,i=two?Math.floor(k/8):0,back=i>0,l=back?ED.bl:L8,ch=back?ED.back:cur,q=k-i*8,bb=l.bbox,s=Math.min(W*.96/(bb.x1-bb.x0),H*.88/(bb.y1-bb.y0));x.setTransform(1,0,0,1,0,0);x.fillStyle='#00ff00';x.fillRect(0,0,W,H);const k8=L8,kc=cur;L8=l;cur=ch;try{const p=edPose(sm,q,1),o=edPose(sm,q-.09,1),V=mul([s,0,0,s,W/2-(bb.x0+bb.x1)/2*s,H-bb.y1*s],RS((bb.x0+bb.x1)/2,bb.y1,p.allR));if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:q,hs:{y:o.hy,a:o.hr},ed:1},false));x.drawImage(glc,0,0,W,H)}}finally{L8=k8;cur=kc}}
 function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!o.loop&&ED.run?INTRO:0;
  if(!o.loop){if(intro&&k<INTRO)return edTitle(x,W,H,k);k-=intro;if(!ED.run&&k<0)k=sm.beats;if(ED.solo){const n=ED.len,s=8*(ED.bl?2:1);if(k>=n+s){x.setTransform(1,0,0,1,0,0);const q=(k-n-s)/.7;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=Math.max(0,1-q);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1;return}if(k>=n)return edSolo(x,W,H,sm,k-n)}}
- const st=segs.edit,Q=EDT[st],m=Math.min(W,H),fxk=S.fx/45,pk=.35+S.punch/30,b=Math.max(0,k),n=Math.floor(b),f=b-n,bar=Math.floor(n/4),down=n%4===0,live=!o.loop&&!reduce,first=live?Math.exp(-b/.5):0,e=edEnv(b,.08,.42),amt=reduce?.3:1;
- const z=1.05+(.26*first+(down&&(n>0||o.loop)?.085*Math.exp(-f/.4):.03*Math.exp(-f/.32))*pk)*amt+.012*Math.sin(PI*b/8),ro=((bar%2?1.5:-1.5)*Math.exp(-f/.45)*(down?1:0))*pk*amt,sh=down?m*.011*Math.exp(-f/.16)*pk*amt:0,ox=sh*Math.sin(f*55)+m*.008*Math.sin(PI*b/8),oy=sh*Math.cos(f*48)+m*.02*first;
+ const st=segs.edit,Q=EDT[st],m=Math.min(W,H),fxk=S.fx/45,pk=.35+S.punch/30,b=Math.max(0,k),n=Math.floor(b),f=b-n,bar=Math.floor(n/4),down=n%4===0,live=!o.loop&&!reduce,first=reduce?0:Math.exp(-(b%(o.loop?Math.min(8,loopB):8))/.15),e=edEnv(b,.08,.42),amt=reduce?.3:1;
+ // the street stands still; only a quick zoom opens each section
+ const z=1+.5*first*pk*amt,ro=0,ox=0,oy=m*.12*first*pk*amt;
  const cam=d=>[1+(z-1)*d,ro*(.5+.5*d),ox*d,(oy+(z-1)*m*.06)*d];
  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#15121c';x.fillRect(0,0,W,H);
  const im=sceneImg(),c6=cam(.62);let to=(u,v)=>[u*W,v*H];
@@ -1359,8 +1365,9 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
  if(st==='rain'){const bolt=n%8===0?Math.exp(-f/.34):0;if(bolt>.02&&amt===1){x.globalAlpha=.32*bolt*Math.min(1.4,fxk);x.fillStyle='#dcd6ff';x.fillRect(0,0,W,H);x.globalAlpha=1}edRain(x,W,H,b,false)}
  const tall=H>W*1.2,y0=tall?.44:.45,two=!!ED.bl;let bx,two2=1;
  if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155]);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);tint(bx,W,H,src,Q.far);
-  const au=$('aura').checked,u=live?b%8:8,vis=au?sstep(.1,.95,u):1,gl=au?sstep(1.1,2.1,u):0,c=$('auraC').value;
-  x.globalAlpha=.4;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
+  const au=$('aura').checked,u=reduce?4:b%4,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
+  if(au&&gl<1){bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6*(1-gl);bx.fillStyle='#07050c';bx.fillRect(0,0,W,H);bx.globalAlpha=1;bx.globalCompositeOperation='source-over'}
+  x.globalAlpha=.4*vis;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
   if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;big(x,soft(eA,W,H,'#ffffff',9),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}
   two2=vis}
  const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165]);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);tint(fxx,W,H,src,Q.fig);
@@ -1372,7 +1379,6 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
  x.globalCompositeOperation='source-over';if(st==='rain')edRain(x,W,H,b,true);
  const v=x.createRadialGradient(W/2,H*.45,m*.35,W/2,H*.47,Math.hypot(W,H)*.6);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000a6');x.fillStyle=v;x.fillRect(0,0,W,H);
  {let y;[eT,y]=fit2(eT,W,H);y.drawImage(x.canvas,0,0,W,H);x.globalCompositeOperation='screen';x.globalAlpha=.14+.08*e;big(x,soft(eT,W,H,null,24),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}
- if(live&&b<.4){x.globalAlpha=.9*Math.max(0,1-b/.3);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
  if($('cap').value.trim())caption(x,W,H,{v:e},b)}
 // controls
 $('edit').addEventListener('click',e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;if(v==='own'&&!ED.own)$('bgFile').click();editSync();if(v!=='off'){if(!ED.asp){ED.asp=1;setSeg('aspect','square');setSeg('fmt','video');setSeg('len','16')}replay()}});
