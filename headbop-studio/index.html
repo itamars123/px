@@ -655,11 +655,11 @@ function seg(p,q,x,y){const dx=q[0]-p[0],dy=q[1]-p[1],L2=dx*dx+dy*dy||1,s=((x-p[
 const B_ROOT=0,B_UP=1,B_HEAD=2,B_HAIR=3,B_HAND=4,limbBone=i=>5+i*3;
 function limbWeights(lb,x,y,inside){ // -> {li, wP, wA, wB}
  const P=lb.P;
- if(P.length>2){const s1=seg(P[0],P[1],x,y),s2=seg(P[1],beyond(P[1],P[2],lb.wB*.9),x,y);
+ if(P.length>2){const s1=seg(P[0],P[1],x,y),s2=seg(P[1],beyond(P[1],P[2],lb.wB*(lb.l.found?.4:.9)),x,y);
   const n=Math.min(s1.d/(lb.wA*.5),s2.d/(lb.wB*.5*(1+.5*sstep(.4,1,s2.t))));
-  const li=inside?1:(1-sstep(lb.inline?.9:1.05,lb.inline?1.9:1.55,n))*sstep(-.15,.02,s1.t);
+  const li=inside?1:(1-sstep(lb.inline?.9:1.05,lb.l.found?1.6:lb.inline?1.9:1.55,n))*sstep(-.15,.02,s1.t);
   const a=sstep(0,.35,s1.t),kn=Math.min(sstep(lb.inline?-.12:-.07,lb.inline?.14:.09,s2.t),lb.inline?sstep(-.2,.35,(s1.d-s2.d)/lb.wB):1); // on a sharply bent arm the shoulder must not follow the hand
-  return{li,wB:li*kn,wA:li*(1-kn)*a,wP:li*(1-kn)*(1-a)}}
+  return{li,kn,wB:li*kn,wA:li*(1-kn)*a,wP:li*(1-kn)*(1-a)}}
  const s1=seg(P[0],beyond(P[0],P[1],lb.wB*.9),x,y),n=s1.d/(lb.wB*.5*(1+.5*sstep(.5,1,s1.t)));
  const li=inside?1:(1-sstep(1.05,1.55,n))*sstep(-.15,.02,s1.t),a=sstep(0,.3,s1.t);
  return{li,wB:li*a,wA:0,wP:li*(1-a)};
@@ -744,7 +744,10 @@ async function build(ch){
   let hw=Math.max(at(headW,x,y),cap)*(1-sstep(-.12*R,.6*R,s));
   const hm=at(hairW,x,y);
   let hn=0;if(handW)hn=at(handW,x,y)*sstep(.06,.42,Math.hypot(x-r.hand.pivot[0],y-r.hand.pivot[1])/handSz);
-  const parts=[];let lt=0;for(const lb of inl){const q=limbWeights(lb,x,y,false);if(q.li>.001){parts.push([lb,q]);lt+=q.li}}
+  const parts=[];let lt=0;for(const lb of inl){const q=limbWeights(lb,x,y,false);if(q.li>.001)parts.push([lb,q])}
+  // crossed arms: a hand must not drag the other arm's shoulder along
+  if(parts.length>1){const up=parts.map(([l,q])=>l.kind==='arm'&&q.kn!=null?q.li*(1-q.kn):0);parts.forEach(([l,q],i)=>{if(l.kind!=='arm')return;let o=0;up.forEach((v,j)=>{if(j!==i&&v>o)o=v});const f=1-sstep(0,.45,o)*(q.kn??0);q.li*=f;q.wA*=f;q.wB*=f;q.wP*=f})}
+  for(const[,q]of parts)lt+=q.li;
   let ls2=lt>1?1/lt:1,bl=lt*ls2,tot=hw+hn+bl;if(tot>1){hw/=tot;hn/=tot;bl/=tot;ls2/=tot}
   const list=[[B_HEAD,hw*(1-hm)],[B_HAIR,hw*hm],[B_HAND,hn]];
   for(const[lb,q]of parts)list.push([lb.bone,q.wP*ls2],[lb.bone+1,q.wA*ls2],[lb.bone+2,q.wB*ls2]);
