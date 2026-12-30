@@ -14,6 +14,8 @@ from lang import build as lang
 here = pathlib.Path(__file__).parent
 chars = here / "characters"
 tpl = (here / "template.html").read_text().replace("/*LANG*/", lang.headbop())
+scenes = {k: "data:image/webp;base64," + base64.b64encode((here / "scenes" / f"{k}.webp").read_bytes()).decode() for k in ("sunset", "rain")}
+tpl = tpl.replace("/*EDIT*/", (here / "edit.js").read_text().replace("/*SCENES*/", json.dumps(scenes)))
 page = tpl
 head = ('<!doctype html>\n<html lang="he"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n')

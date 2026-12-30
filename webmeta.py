@@ -1,7 +1,7 @@
 """Search-engine and privacy files shared by the three sites. Used by joltcut/build.py and headbop-studio/build.py."""
 import json
 # Where the live sites get the on-device AI models (rewritten from /ml/...). The repository must stay under 50 MB, the CDN's limit.
-ML = {"selfie": "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/", "face": "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/"}
+ML = {"selfie": "https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/", "face": "https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/", "pose": "https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/"}
 APPS = {
     "wishpop": dict(name="Wishpop", url="https://wishpop-studio.vercel.app/", title="Wishpop: כותבים, ומקבלים תמונה",
         desc="כותבים כמה מילים ומקבלים ארבע תמונות: סצנות, לוגואים ודוגמאות. מחולל תמונות חינמי בעברית, בלי הרשמה."),

@@ -2,7 +2,7 @@
 <meta name="claude:search" content="A head-bop animation studio: add your own picture, and it is cut from its background and rigged so its head nods, hair bounces and body sways to an adjustable beat. Sliders set tempo, snap, swing, intensity, tilt, bounce, sway, hover and effects; backdrops include a stage, a sky and a club. Export the animation as a looping GIF, a video or a PNG. Hebrew and English interface.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;900&family=Gveret+Levin&family=Caveat:wght@600&family=Playpen+Sans+Arabic:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;900&family=New+Rocker&family=Bangers&family=Karantina:wght@700&family=Gveret+Levin&family=Caveat:wght@600&family=Playpen+Sans+Arabic:wght@400&display=swap" rel="stylesheet">
 <style>
 /* A bop is a beat you can see: neutral graphite so the picture is the only colorful thing, one accent, and four beat marks as the signature */
 :root{color-scheme:dark;--bg:#121213;--panel:#1a1a1b;--card:#242426;--line:#ffffff1a;--ink:#f2f1ee;--mute:#a8a7a2;--acc:#ff8fab;--hot:#f2f1ee;--bad:#ff8a80;--press:#3a3a3d;--glass:#121213e6;--onacc:#2a0610;--onhot:#161616;--val:var(--ink);--e:cubic-bezier(.2,.7,.2,1)}
@@ -157,6 +157,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <button role="tab" data-tab="motion" aria-selected="false" data-t="tabMotion"></button>
    <button role="tab" data-tab="body" aria-selected="false" data-t="tabBody"></button>
    <button role="tab" data-tab="look" aria-selected="false" data-t="tabLook"></button>
+   <button role="tab" data-tab="edit" aria-selected="false" data-t="tabEdit"></button>
    <button role="tab" data-tab="export" aria-selected="false" data-t="tabExport"></button>
   </div>
 
@@ -236,6 +237,25 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div class="row" style="margin-top:10px"><div class="seg" id="capStyle"><button data-v="pop" aria-pressed="true" data-t="cPop"></button><button data-v="neon" data-t="cNeon"></button><button data-v="block" data-t="cBlock"></button></div><div class="seg" id="capPos"><button data-v="top" data-t="cTop"></button><button data-v="bottom" aria-pressed="true" data-t="cBottom"></button></div><div class="seg" id="capWords"><button data-v="all" aria-pressed="true" data-t="cAll"></button><button data-v="word" data-t="cWord"></button></div></div>
   </section>
 
+  <section class="pane" data-pane="edit" hidden>
+   <h2 data-t="edScene"></h2>
+   <div class="bds" id="edit"><button data-v="off" aria-pressed="true"><span data-t="hNone"></span></button><button data-v="sunset"><span data-t="edSunset"></span></button><button data-v="rain"><span data-t="edRain"></span></button><button data-v="own"><span data-t="edOwn"></span></button></div>
+   <p class="note" data-t="edNote"></p>
+   <div id="editMore" hidden>
+    <div class="row" id="ownRow" hidden><button class="hotbtn" id="ownPick" data-t="edPick"></button><input type="file" id="bgFile" accept="image/*" hidden></div>
+    <h2 data-t="edBack"></h2><div class="bds" id="back"></div>
+    <div class="row"><label class="check"><input type="checkbox" id="aura" checked><span data-t="edAura"></span></label><label class="check"><input type="color" id="auraC" value="#b842ff"><span data-t="edAuraC"></span></label></div>
+    <h2 data-t="edHands"></h2>
+    <div class="row"><label class="check"><input type="checkbox" id="hands" checked><span data-t="edHandsOn"></span></label><button id="handsPick" data-t="edHandsPick"></button></div>
+    <p class="note" id="handsNote" hidden data-t="edHandsNo"></p>
+    <h2 data-t="edTitle"></h2>
+    <input type="text" id="et1" maxlength="28" autocomplete="off"><input type="text" id="et2" maxlength="34" autocomplete="off" style="margin-top:8px">
+    <div class="row" style="margin-top:12px"><button class="hotbtn" id="replay" data-t="edReplay"></button></div>
+    <label class="check"><input type="checkbox" id="green"><span data-t="edGreen"></span></label>
+    <p class="note" data-t="edGreenN"></p>
+   </div>
+  </section>
+
   <section class="pane" data-pane="export" hidden>
    <h2 data-t="format"></h2>
    <div class="row"><div class="seg" id="fmt"><button data-v="gif" aria-pressed="true">GIF</button><button data-v="video" data-t="video"></button><button data-v="png">PNG</button></div></div>
@@ -265,7 +285,7 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 
 // ---------- language ----------
 /*LANG*/const T={
-he:{emptyN:'פנים ברורות עובדות הכי טוב',looksT:"מראות מוכנים",figT:"סגנון התמונה",crewT:"כמה רקדנים",hitT:"תנועה על המכה",hNone:"בלי",hShake:"רעידה",hEcho:"הד",hFlash:"הבזק",hSpin:"נדנוד",fgNone:"רגיל",fgSticker:"מדבקה",fgNeon:"ניאון",fgManga:"מנגה",fgDuo:"שני צבעים",fgPixel:"פיקסלים",fgGlitch:"גליץ׳",fgHolo:"הולוגרמה",bdComic:"קומיקס",bdFire:"אש",bdRain:"גשם",bdHearts:"לבבות",bdSakura:"סאקורה",bdGold:"זהב",lkSticker:"מדבקה",lkClub:"מועדון",lkManga:"מנגה",lkCrew:"להקה",lkArcade:"ארקייד",lkHolo:"הולוגרמה",lkLove:"אהבה",lkFire:"אש",skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
+he:{edHands:'ידיים',edHandsOn:'זזות בקצב',edHandsPick:'סימון הנקודות',edHandsNo:'לא נמצאו ידיים בתמונה הזאת. לחצו על "סימון הנקודות" וגררו את הנקודות אל הכתף, המרפק וכף היד.',tabEdit:"אדיט",edScene:"סצנת אדיט",edSunset:"שקיעה",edRain:"גשם",edOwn:"רקע משלי",edPick:"בחירת תמונת רקע",edNote:"כמו האדיטים ברשת: סצנה מצוירת, זום על הביט, אור וגשם. הכי יפה עם דמות חתוכה מהמותניים.",edBack:"מי עומד מאחור",edAura:"הילה זוהרת",edAuraC:"צבע ההילה",edTitle:"כותרת פתיחה",edT1:"שם הדמות",edReplay:"הצג מההתחלה",edGreen:"בסוף הווידאו: כל דמות לבד על מסך ירוק",edGreenN:"שימושי לעורכים. הכותרת והמסך הירוק נכנסים רק להורדה כווידאו.",lkEdsun:"אדיט שקיעה",lkEdrain:"אדיט גשם",emptyN:'פנים ברורות עובדות הכי טוב',looksT:"מראות מוכנים",figT:"סגנון התמונה",crewT:"כמה רקדנים",hitT:"תנועה על המכה",hNone:"בלי",hShake:"רעידה",hEcho:"הד",hFlash:"הבזק",hSpin:"נדנוד",fgNone:"רגיל",fgSticker:"מדבקה",fgNeon:"ניאון",fgManga:"מנגה",fgDuo:"שני צבעים",fgPixel:"פיקסלים",fgGlitch:"גליץ׳",fgHolo:"הולוגרמה",bdComic:"קומיקס",bdFire:"אש",bdRain:"גשם",bdHearts:"לבבות",bdSakura:"סאקורה",bdGold:"זהב",lkSticker:"מדבקה",lkClub:"מועדון",lkManga:"מנגה",lkCrew:"להקה",lkArcade:"ארקייד",lkHolo:"הולוגרמה",lkLove:"אהבה",lkFire:"אש",skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
 tabChar:'תמונה',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'התמונות שלי',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה ולא עולות לשום שרת.',
 rigTitle:'כוונון התמונה',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',autoDone:'הראש, הצוואר והאיברים זוהו מחדש.',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכול מזוהה לבד. אם הראש לא נתפס במקום הנכון, לחצו על "כוונון נקודות" וגררו את העיגול.',
@@ -278,7 +298,7 @@ rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט'
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
 s:{vol:'עוצמת שמע',bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
-en:{emptyN:'A clear face works best',looksT:"Ready-made looks",figT:"Picture style",crewT:"How many dancers",hitT:"On the beat",hNone:"None",hShake:"Shake",hEcho:"Echo",hFlash:"Flash",hSpin:"Rock",fgNone:"Normal",fgSticker:"Sticker",fgNeon:"Neon",fgManga:"Manga",fgDuo:"Two colors",fgPixel:"Pixels",fgGlitch:"Glitch",fgHolo:"Hologram",bdComic:"Comic",bdFire:"Fire",bdRain:"Rain",bdHearts:"Hearts",bdSakura:"Sakura",bdGold:"Gold",lkSticker:"Sticker",lkClub:"Club",lkManga:"Manga",lkCrew:"Crew",lkArcade:"Arcade",lkHolo:"Hologram",lkLove:"Love",lkFire:"Fire",skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
+en:{edHands:'Arms and hands',edHandsOn:'Move on the beat',edHandsPick:'Place the points',edHandsNo:'No arms were found in this picture. Press "Place the points" and drag the dots onto the shoulder, elbow and hand.',tabEdit:"Edit",edScene:"Edit scene",edSunset:"Sunset",edRain:"Rain",edOwn:"My background",edPick:"Choose a background picture",edNote:"Like the edits online: a drawn scene, zooms on the beat, light and rain. Looks best with a character cut off at the waist.",edBack:"Who stands behind",edAura:"Glowing aura",edAuraC:"Aura colour",edTitle:"Opening title",edT1:"Character name",edReplay:"Play from the start",edGreen:"At the end of the video: each character alone on a green screen",edGreenN:"Handy for editors. The title and green screen are only in the video download.",lkEdsun:"Sunset edit",lkEdrain:"Rain edit",emptyN:'A clear face works best',looksT:"Ready-made looks",figT:"Picture style",crewT:"How many dancers",hitT:"On the beat",hNone:"None",hShake:"Shake",hEcho:"Echo",hFlash:"Flash",hSpin:"Rock",fgNone:"Normal",fgSticker:"Sticker",fgNeon:"Neon",fgManga:"Manga",fgDuo:"Two colors",fgPixel:"Pixels",fgGlitch:"Glitch",fgHolo:"Hologram",bdComic:"Comic",bdFire:"Fire",bdRain:"Rain",bdHearts:"Hearts",bdSakura:"Sakura",bdGold:"Gold",lkSticker:"Sticker",lkClub:"Club",lkManga:"Manga",lkCrew:"Crew",lkArcade:"Arcade",lkHolo:"Hologram",lkLove:"Love",lkFire:"Fire",skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
 tabChar:'Picture',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'My pictures',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser and are never uploaded anywhere.',
 rigTitle:'Tune the picture',editRig:'Edit points',autoRig:'Auto-detect',autoDone:'Head, neck and limbs detected again.',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Everything is found for you. If the head is not in the right place, press "Edit points" and drag the circle.',
@@ -328,7 +348,7 @@ $('presets').innerHTML=Object.keys(PRESETS).map(k=>`<button data-p="${k}"></butt
 $('presets').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.p;if(k)Object.entries(PRESETS[k]).forEach(([id,v])=>{if(!(id==='bpm'&&segs.snd==='song'&&song.buf))setS(id,v)})});
 
 let applyingMode=false;
-const segs={fig:'none',crew:'1',hit:'none',capStyle:'pop',capPos:'bottom',capWords:'all',snd:'funk',mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
+const segs={edit:'off',fig:'none',crew:'1',hit:'none',capStyle:'pop',capPos:'bottom',capWords:'all',snd:'funk',mode:'dance',feel:'1',cam:'full',bd:'stage',fmt:'gif',aspect:'portrait',len:'8',gsize:'640',gfps:'20',gq:'high',vres:'1080',vfps:'30',armStyle:'swing',legStyle:'step',facing:'front'};
 function setSeg(g,v,silent){segs[g]=v;$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
  if(g==='snd'){$('songCard').hidden=v!=='song';if(v==='song'&&!song.buf&&!silent)$('songFile').click()}
  if(g==='fmt'){$('gifRow').hidden=v!=='gif';$('vidRow').hidden=v!=='video';$('lenRow').hidden=v==='png';$('exNote').dataset.t=v==='gif'?'exNoteGif':v==='video'?'exNoteVideo':'exNotePng';$('exNote').textContent=t($('exNote').dataset.t)}
@@ -348,10 +368,10 @@ function applyLang(){
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  document.querySelectorAll('[data-s]').forEach(el=>el.textContent=T[L].s[el.dataset.s]);
  document.querySelectorAll('#presets button').forEach(b=>b.textContent=T[L].p[b.dataset.p]);
- $('cap').placeholder=t('capPh');$('cap').setAttribute('aria-label',t('textT'));
+ $('et1').placeholder=t('edT1');$('et2').placeholder='Headbop Animation';$('et1').setAttribute('aria-label',t('edT1'));$('et2').setAttribute('aria-label',t('edTitle'));$('cap').placeholder=t('capPh');$('cap').setAttribute('aria-label',t('textT'));
  $('lang').value=L;
  $('play').textContent=t(playing?'pause':'play');$('sound').textContent=t(soundOn?'soundOn':'soundOff');
- renderChars();renderLimbs();renderModes();if(typeof skinLabels==='function')skinLabels();
+ renderChars();renderBack();renderLimbs();renderModes();if(typeof skinLabels==='function')skinLabels();
 }
 langMenu($('lang'),L,l=>{L=l;try{localStorage.setItem('hb.lang',L)}catch(e){}applyLang()});
 
@@ -362,7 +382,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  if(innerWidth<=860&&cur){const g=$('stage').offsetHeight,y=document.querySelector('.tabs');const at=[...document.querySelectorAll('[data-pane]')].find(p=>!p.hidden).getBoundingClientRect().top+scrollY-g-y.offsetHeight;scrollTo({top:Math.max(0,at),behavior:'smooth'})}});
 
 // settings persistence (per viewer convenience)
-function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked}))}catch(e){}}
+function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked,ed:[$('et1').value,$('et2').value,$('aura').checked,$('auraC').value,$('green').checked,$('hands').checked]}))}catch(e){}}
 ['bgColor','accent'].forEach(id=>$(id).addEventListener('input',saveSettings));
 ['armOpp','legOpp'].forEach(id=>$(id).addEventListener('change',saveSettings));
 
@@ -630,7 +650,7 @@ function limbWeights(lb,x,y,inside){ // -> {li, wP, wA, wB}
  if(P.length>2){const s1=seg(P[0],P[1],x,y),s2=seg(P[1],beyond(P[1],P[2],lb.wB*.9),x,y);
   const n=Math.min(s1.d/(lb.wA*.5),s2.d/(lb.wB*.5*(1+.5*sstep(.4,1,s2.t))));
   const li=inside?1:(1-sstep(lb.inline?.9:1.05,lb.inline?1.9:1.55,n))*sstep(-.15,.02,s1.t);
-  const a=sstep(0,.35,s1.t),kn=sstep(lb.inline?-.12:-.07,lb.inline?.14:.09,s2.t);
+  const a=sstep(0,.35,s1.t),kn=Math.min(sstep(lb.inline?-.12:-.07,lb.inline?.14:.09,s2.t),lb.inline?sstep(-.2,.35,(s1.d-s2.d)/lb.wB):1); // on a sharply bent arm the shoulder must not follow the hand
   return{li,wB:li*kn,wA:li*(1-kn)*a,wP:li*(1-kn)*(1-a)}}
  const s1=seg(P[0],beyond(P[0],P[1],lb.wB*.9),x,y),n=s1.d/(lb.wB*.5*(1+.5*sstep(.5,1,s1.t)));
  const li=inside?1:(1-sstep(1.05,1.55,n))*sstep(-.15,.02,s1.t),a=sstep(0,.3,s1.t);
@@ -678,7 +698,7 @@ async function build(ch){
  const R=Math.max(8,(hb.y1-hb.y0)/2);
  // limbs
  const ls=ch.rig.limbScale||1;
- const limbs=(r.limbs||[]).filter(l=>l.on).map(l=>({l,P:l.pts,kind:l.kind,side:l.side,sign:l.sign??(l.side==='R'?-1:1),behind:!!l.behind,sep:!!l.sep,inline:l.inline??!!ch.custom,wA:(l.w[0]||l.w[1])*ls,wB:l.w[1]*ls}));
+ const limbs=(r.limbs||[]).filter(l=>l.on||l.found).map(l=>({l,P:l.pts,kind:l.kind,side:l.side,sign:l.sign??(l.side==='R'?-1:1),behind:!!l.behind,sep:!!l.sep,inline:l.inline??!!ch.custom,wA:(l.w[0]||l.w[1])*ls,wB:l.w[1]*ls}));
  const sheetL=limbs.filter(l=>!l.inline),inl=limbs.filter(l=>l.inline);
  limbs.forEach((lb,i)=>lb.bone=limbBone(i));
  // every limb gets its own bending sheet: each pixel goes to the nearest limb, the rest stays with the body
@@ -791,7 +811,7 @@ function boneMatrices(p,sm,rest){
  M[B_HAIR]=mul(M[B_HEAD],mul(Tm(0,ly*.45),RS(qx,qy,la*1.3,1-sq*.5,1+sq)));
  const sh=Tm(0,p.shrug||0);
  M[B_HAND]=r.hand?mul(M[B_UP],mul(sh,RS(r.hand.pivot[0],r.hand.pivot[1],p.hand))):M[B_UP];
- L8.limbs.forEach(lb=>{const ang=limbAngles(lb,sm.beats,rest?0:(reduce?.4:1));
+ L8.limbs.forEach(lb=>{const ang=limbAngles(lb,sm.beats,rest?0:(reduce?.4:1),sm.ed);
   const par=lb.kind==='arm'?M[B_UP]:(r.hip?M[B_ROOT]:M[B_UP]),lift=lb.kind==='arm'?mul(par,sh):par;
   M[lb.bone]=par;
   if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1]))}
@@ -802,13 +822,14 @@ function boneMatrices(p,sm,rest){
 // ---------- characters ----------
 let chars=[],L8=null,building=0;
 async function select(ch,{applyMotion=true}={}){
- cur=ch;document.querySelectorAll('#chars .ch[data-i]').forEach(b=>b.setAttribute('aria-pressed',chars[+b.dataset.i]===cur));
+ const prev=cur;cur=ch;document.querySelectorAll('#chars .ch[data-i]').forEach(b=>b.setAttribute('aria-pressed',chars[+b.dataset.i]===cur));
  $('rigCard').hidden=!ch.custom;$('empty').hidden=true;
  if(ch.custom){$('limbScale').value=Math.round((ch.rig.limbScale||1)*100);$('bgRemove').checked=ch.rig.bg.mode!=='keep';$('bgTol').value=ch.rig.bg.tol;$('bgClean').value=ch.rig.bg.clean;updBgO();setSeg('facing',ch.rig.facing,true);$('hipOn').checked=!!ch.rig.hip}
  if(applyMotion){const f=ch.flags||{};$('armOpp').checked=f.armOpp??true;$('legOpp').checked=f.legOpp??true;setSeg('armStyle',f.armStyle||'swing',true);setSeg('legStyle',f.legStyle||'step',true);Object.entries(DEF).forEach(([id,v])=>{if(id!=='bpm'&&!['fx','punch'].includes(id))setS(id,v)});Object.entries(ch.motion||{}).forEach(([id,v])=>setS(id,v));if(ch.backdrop)setSeg('bd',ch.backdrop)}
  renderLimbs();
  await rebuild();
  if(applyMotion&&segs.mode!=='custom')applyMode(segs.mode);else renderLimbs();
+ if(ED.back===ch)setBack(prev&&prev!==ch&&chars.includes(prev)?prev.id:'');else renderBack();
  try{localStorage.setItem('hb.cur',ch.id)}catch(e){}
 }
 const LIMB_IDS={arm:['armL','armR'],leg:['legL','legR']};
@@ -871,7 +892,7 @@ $('parts').addEventListener('click',e=>{const b=e.target.closest('[data-part]');
 // motion modes: which parts move, with values that suit them
 const MODES={
  head:{s:{nod:60,tilt:30,hair:55,lean:0,neckSlide:0,neckStretch:0,bounce:0,sway:0,bodyLean:0,breath:15,jump:0},arm:0,leg:0,hand:0},
- groove:{s:{nod:55,tilt:30,hair:50,bounce:35,sway:30,breath:20,jump:0,neckSlide:0},arm:0,leg:0,hand:1},
+ groove:{s:{nod:55,tilt:30,hair:50,bounce:35,sway:30,breath:20,jump:0,neckSlide:0},arm:1,leg:0,hand:1},
  dance:{s:{nod:55,tilt:25,hair:55,bounce:40,sway:25,breath:15,jump:0,armSwing:45,armBend:45,legStep:35,knee:40},arm:1,leg:1,hand:2,armStyle:'swing',legStyle:'step',opp:true},
  wave:{s:{nod:35,tilt:35,hair:40,bounce:15,sway:20,breath:20,jump:0,armSwing:70,armBend:70},arm:'one',leg:0,hand:3,armStyle:'wave'},
  jump:{s:{nod:45,tilt:10,hair:80,bounce:60,sway:5,breath:0,jump:70,armSwing:40,armBend:40,legStep:30,knee:55},arm:1,leg:1,hand:1,armStyle:'pump',legStyle:'tap',opp:false},
@@ -909,17 +930,17 @@ async function rebuild(){
  try{const l=await build(ch);if(my===building&&ch===cur){glUpload(l);const old=L8;L8=l;glFree(old);sim.cam=null;exportSim=null;renderLimbs();figSoon()}}catch(e){console.error(e);toast(t('badImg'))}
 }
 function clearStage(){if(editing)endEdit();building++;const old=L8;L8=null;cur=null;glFree(old);$('rigCard').hidden=$('lookBox').hidden=true;$('empty').hidden=false;$('parts').innerHTML='';try{localStorage.removeItem('hb.cur')}catch(e){}}
-$('emptyAdd').onclick=()=>$('file').click();
+$('emptyAdd').onclick=()=>{ED.adding=false;$('file').click()};
 function renderChars(){
  $('chars').innerHTML=chars.map((c,i)=>`<div style="position:relative"><button class="ch" data-i="${i}" aria-pressed="${c===cur}" style="background-image:url('${c.thumb||c.src}');width:100%"><span></span></button>${c.custom?`<button class="del" data-del="${i}" aria-label="${t('del')}">×</button>`:''}</div>`).join('')+`<button class="ch add" id="addBtn">+<span>${t('add')}</span></button>`;
  [...$('chars').querySelectorAll('.ch span')].forEach((s,i)=>{if(chars[i])s.textContent=chars[i].name?.[L]||chars[i].name?.en||chars[i].name||''});
 }
 $('chars').addEventListener('click',async e=>{
- const d=e.target.closest('[data-del]');if(d){const c=chars[+d.dataset.del];chars.splice(+d.dataset.del,1);dbDel(c.id);if(c===cur){if(chars[0])await select(chars[0]);else clearStage()}renderChars();return}
+ const d=e.target.closest('[data-del]');if(d){const c=chars[+d.dataset.del];chars.splice(+d.dataset.del,1);dbDel(c.id);if(c===ED.back)setBack('');if(c===cur){if(chars[0])await select(chars[0]);else clearStage()}renderChars();return}
  const b=e.target.closest('[data-i]');if(b){select(chars[+b.dataset.i]);return}
- if(e.target.closest('#addBtn'))$('file').click();
+ if(e.target.closest('#addBtn')){ED.adding=false;$('file').click()}
 });
-$('file').addEventListener('change',()=>{const f=$('file').files[0];if(f)addFile(f);$('file').value=''});
+$('file').addEventListener('change',()=>{const f=$('file').files[0];if(f)addFile(f);else ED.adding=false;$('file').value=''});
 // drag and drop onto the stage or the desk
 let dragN=0;
 ['dragenter','dragover'].forEach(ev=>addEventListener(ev,e=>{if([...(e.dataTransfer?.types||[])].includes('Files')){e.preventDefault();$('drop').hidden=false}}));
@@ -930,19 +951,32 @@ async function addFile(f){
  toast(t('loading'));
  let ch;try{ch=await makeChar(f)}catch(e){console.warn(e);toast(t('badImg'));return}
  chars.push(ch);persistChar(ch);
+ if(ED.adding&&cur){ED.adding=false;await setBack(ch.id);renderChars();replay();toast(t('ready'));armsFor(ch);return}ED.adding=false;
  document.querySelector('[data-tab=char]').click();
- await select(ch);renderChars();toast(t('ready'));if(!playing)togglePlay();
+ await select(ch);renderChars();toast(t('ready'));if(!playing)togglePlay();armsFor(ch);
 }
 // on-device AI: finds the face, and cuts people out of busy photos. Nothing leaves the browser.
 const ML={},MLB=/^https?:$/.test(location.protocol)&&!window.claude?'ml/':null;
 const mlScript=src=>new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=()=>j(new Error('ml'));document.head.append(s)});
 const mlLimit=(q,ms)=>Promise.race([q,new Promise((r,j)=>setTimeout(()=>j(new Error('ml timeout')),ms))]);
-async function mlTool(k){if(!MLB)throw new Error('ml');return ML[k]||(ML[k]=(async()=>{const face=k==='face',dir=MLB+k+'/';
- await mlScript(dir+(face?'face_detection.js':'selfie_segmentation.js'));
- const s=new window[face?'FaceDetection':'SelfieSegmentation']({locateFile:f=>dir+f});s.setOptions(face?{model:'short',minDetectionConfidence:.4}:{modelSelection:0});s.onResults(r=>s.cb?.(r));await s.initialize();return s})().catch(e=>{ML[k]=null;throw e}))}
+async function mlTool(k){if(!MLB)throw new Error('ml');return ML[k]||(ML[k]=(async()=>{const dir=MLB+k+'/',[js,cls,opt]={face:['face_detection.js','FaceDetection',{model:'short',minDetectionConfidence:.4}],selfie:['selfie_segmentation.js','SelfieSegmentation',{modelSelection:0}],pose:['pose.js','Pose',{modelComplexity:1,staticImageMode:true,smoothLandmarks:false,minDetectionConfidence:.3}]}[k];
+ await mlScript(dir+js);
+ const s=new window[cls]({locateFile:f=>dir+f});s.setOptions(opt);s.onResults(r=>s.cb?.(r));await s.initialize();return s})().catch(e=>{ML[k]=null;throw e}))}
 async function mlRun(k,c){const s=await mlLimit(mlTool(k),25000);return mlLimit(new Promise((r,j)=>{s.cb=r;s.send({image:c}).catch(j)}),20000)}
 async function findFace(c){const k=Math.min(1,512/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k));q.getContext('2d').drawImage(c,0,0,q.width,q.height);
  const d=((await mlRun('face',q)).detections||[]).map(d=>d.boundingBox).sort((a,b)=>b.width*b.height-a.width*a.height)[0];return d?{x:d.xCenter*c.width,y:d.yCenter*c.height,w:d.width*c.width,h:d.height*c.height}:null}
+// finds the shoulders, elbows and hands, so the arms can move by themselves
+async function findArms(c){const k=Math.min(1,640/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k)),y=q.getContext('2d');y.fillStyle='#ccc';y.fillRect(0,0,q.width,q.height);y.drawImage(c,0,0,q.width,q.height);
+ const l=(await mlRun('pose',q)).poseLandmarks;if(!l)return[];const P=i=>[l[i].x*c.width,l[i].y*c.height],D=Math.hypot(P(11)[0]-P(12)[0],P(11)[1]-P(12)[1]),Hd=Math.max(D,c.height*.12),out=[];
+ for(const[s,e,h,f]of[[11,13,15,19],[12,14,16,20]]){if([s,e,h].some(i=>(l[i].visibility??1)<.45))continue;const a=P(s),b=P(e),w=P(h),g=P(f),n=[w[0]+(g[0]-w[0])*.6,w[1]+(g[1]-w[1])*.6];if(Math.hypot(b[0]-a[0],b[1]-a[1])<Hd*.2||Math.hypot(n[0]-b[0],n[1]-b[1])<Hd*.15||n[0]<-c.width*.05||n[0]>c.width*1.05||w[1]>c.height*1.06)continue;
+  const L=a[0]<(P(11)[0]+P(12)[0])/2;if(out.some(o=>o.side===(L?'L':'R')))continue;out.push({id:L?'armL':'armR',kind:'arm',side:L?'L':'R',pts:[a,b,n],w:[Hd*.32,Hd*.3],sign:L?1:-1,on:true,inline:true,found:true})}
+ return out}
+const armLv=()=>{const a=MODES[segs.mode]?.arm;return a==='one'?1:a??2};
+// looks for the arms once per picture, in the background
+async function armsFor(ch){if(!ch?.custom||ch.rig.arms!=null||!MLB)return;ch.rig.arms=0;if((ch.rig.limbs||[]).some(l=>l.kind==='arm'))return;
+ try{const img=await loadImg(ch.src),c=canvasOf(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,0,0);const A=await findArms(c);if((ch.rig.limbs||[]).some(l=>l.kind==='arm'))return;ch.rig.arms=A.length;
+  if(A.length){ch.rig.limbs=[...(ch.rig.limbs||[]),...A];const v=armLv();if(LV[ch.id])A.forEach(l=>LV[ch.id][l.id]=v);else LV[ch.id]={hand:0,armL:v,armR:v,legL:0,legR:0};persistChar(ch);if(ch===cur&&!editing){await rebuild()}else if(ch===ED.back)await setBack(ch.id,false)}else persistChar(ch)}
+ catch(e){console.warn(e);delete ch.rig.arms}handsNote()}
 async function cutPerson(c){ // keeps the person and clears the rest; null when no clear person is found
  const k=Math.min(1,512/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k));q.getContext('2d').drawImage(c,0,0,q.width,q.height);
  const r=await mlRun('selfie',q),m=canvasOf(c.width,c.height),y=m.getContext('2d',{willReadFrequently:true});y.fillStyle='#000';y.fillRect(0,0,m.width,m.height);y.imageSmoothingQuality='high';y.drawImage(r.segmentationMask,0,0,m.width,m.height);
@@ -1082,8 +1116,11 @@ function pose(sm,rest){ // everything the renderer needs for this instant
   shrug:-S.shrug/100*R*.08*v,
   hand:S.hand/100*LVM[lvl('hand')]*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
 }
-function limbAngles(lb,b,amt){ // [upper, lower] rotation in degrees
- const arm=lb.kind==='arm',si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
+// arms on the beat: the hand snaps up (or out, when the arm hangs) and sinks back, one side a touch later and softer
+function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),g=(ed?($('hands').checked?Math.max(1,LVM[lv]):0):LVM[lv])*amt*(.45+S.armSwing/70)*(((j%2)+2)%2===s?1:.72);
+ const dir=Math.abs(vx)>.45*Math.hypot(vx,vy)?-Math.sign(vx):-out*Math.sign(vy||1),cl=(v,m)=>Math.max(-m,Math.min(m,v));return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
+function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
+ const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
  const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;
  let a,c;
  if(arm){if(st==='pump'){a=-16*A*pv*on;c=-34*Bd*pv*on}else if(st==='wave'){a=10*A*Math.sin(ph);c=30*Bd*Math.sin(2*ph+.6)}else{a=14*A*Math.sin(ph);c=-20*Bd*(.5+.5*Math.sin(ph+.8))}}
@@ -1091,6 +1128,7 @@ function limbAngles(lb,b,amt){ // [upper, lower] rotation in degrees
  const g=(lb.inline?.65:1)*LVM[lvl(lb.l.id)],cap=lb.inline?12:lb.sep?15:22,cl=v=>Math.max(-cap,Math.min(cap,v));return[cl(a*lb.sign*g),cl(c*lb.sign*g)];
 }
 function step(sm,dt,rate){
+ while(dt>.04){step(sm,.04,rate);dt-=.04}
  sm.beats+=dt*rate;
  if(!L8)return;const p=pose(sm,false),hs=sm.hs;
  hs.vy+=(120*(p.hy-hs.y)-9*hs.vy)*dt;hs.y+=hs.vy*dt;hs.va+=(120*(p.hr-hs.a)-9*hs.va)*dt;hs.a+=hs.va*dt;
@@ -1232,6 +1270,7 @@ function drawHQ(x,W,H,sm,o,ss){ // supersampled render, then a high-quality down
 function draw(x,W,H,sm,o){
  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
  if(!L8){backdrop(x,W,H,{v:pulse(sm.beats)*(reduce?.4:1)},sm.beats,o.bd);return}
+ if(editOn()){if(o.preview)view=null;return drawEdit(x,W,H,sm,o)}
  const p=pose(sm,o.rest),b=sm.beats,bd=o.bd;
  if(bd==='clear'&&o.preview){const k=16;for(let yy=0;yy<H;yy+=k)for(let xx=0;xx<W;xx+=k){x.fillStyle=((xx+yy)/k)%2?'#2a2a33':'#1c1c24';x.fillRect(xx,yy,k,k)}}
  backdrop(x,W,H,p,b,bd);
@@ -1263,19 +1302,21 @@ function draw(x,W,H,sm,o){
  }
 }
 
+/*EDIT*/
 // ---------- main loop ----------
 const ctx=cv.getContext('2d');let dpr=1,CW=0,CH=0;
 function resize(){const r=$('stage').getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);CW=Math.round(r.width*dpr);CH=Math.round(r.height*dpr);cv.width=CW;cv.height=CH}
 new ResizeObserver(resize).observe($('stage'));resize();
 let last=performance.now(),rec=null;
 function frame(now){
- const dt=Math.min(.05,(now-last)/1000);last=now;
+ const dt=Math.min(rec?.5:.1,(now-last)/1000);last=now;
  const rate=S.bpm/60*+segs.feel;
  songSync();
  if(songActive()&&song.src&&!editing){sim.beats=(songPos()-song.offset)*S.bpm/60*+segs.feel;step(sim,dt,0)}
  else if(playing&&!editing)step(sim,dt,rate);
  schedule(sim.beats,rate);
- draw(ctx,CW,CH,sim,{bd:segs.bd,cam:editing?'full':segs.cam,preview:true,rest:editing,dt});
+ if(rec&&rec.cv&&editOn()){const k=Math.min(CW/rec.cv.width,CH/rec.cv.height),w=rec.cv.width*k,h=rec.cv.height*k;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,CW,CH);ctx.drawImage(rec.cv,(CW-w)/2,(CH-h)/2,w,h)} // while recording, show the recorded picture instead of drawing everything twice
+ else draw(ctx,CW,CH,sim,{bd:segs.bd,cam:editing?'full':segs.cam,preview:true,rest:editing,dt});
  if(view){view={s:view.s/dpr,ox:view.ox/dpr,oy:view.oy/dpr}}
  if(rec)recFrame(dt);
  requestAnimationFrame(frame);
@@ -1305,7 +1346,7 @@ $('go').onclick=async()=>{
  if(!L8){toast(t('needPic'));return}status('');cancelFlag=false;
  const f=segs.fmt;
  try{
-  if(f==='png'){const[w,h]=frameSize(2400);const c=canvasOf(w,h),s2={...sim,hs:{...sim.hs},cam:null};drawHQ(c.getContext('2d'),w,h,s2,{bd:segs.bd,cam:segs.cam,snapCam:true},1.5);
+  if(f==='png'){const[w,h]=frameSize(2400);const c=canvasOf(w,h),s2={...sim,hs:{...sim.hs},cam:null};drawHQ(c.getContext('2d'),w,h,s2,{bd:segs.bd,cam:segs.cam,snapCam:true,loop:true},1.5);
    const blob=await new Promise(r=>c.toBlob(r,'image/png'));await saveFile(fileBase()+'.png',blob)}
   else if(f==='gif')await exportGif();
   else await exportVideo();
@@ -1322,7 +1363,7 @@ async function exportGif(){
  const frames=[];
  status(t('rendering'));
  const ss=segs.gq==='normal'?1:2;
- for(let i=0;i<n;i++){if(cancelFlag)throw new Error(t('declined'));drawHQ(x,w,h,sm,{bd:segs.bd,cam:segs.cam,snapCam:true},ss);frames.push(x.getImageData(0,0,w,h).data);step(sm,dt,rate);
+ for(let i=0;i<n;i++){if(cancelFlag)throw new Error(t('declined'));drawHQ(x,w,h,sm,{bd:segs.bd,cam:segs.cam,snapCam:true,loop:true},ss);frames.push(x.getImageData(0,0,w,h).data);step(sm,dt,rate);
   if(i%4===0){prog(i/n*.4);await new Promise(r=>setTimeout(r))}}
  status(t('encoding'));
  const blob=await encodeGif(frames,w,h,Math.max(2,Math.round(100/fps)),segs.bd==='clear',p=>prog(.4+p*.6),{dither:segs.gq==='max',samples:segs.gq==='normal'?60000:150000});
@@ -1340,15 +1381,16 @@ async function exportVideo(){
  if(soundOn&&ac){recDest=recDest||ac.createMediaStreamDestination();master.connect(recDest);recDest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr))}
  const mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:(hi?16e6:8e6)*(vf>30?1.5:1)}),chunks=[];
  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- const rate=S.bpm/60*+segs.feel,secs=+segs.len/rate;
+ const rate=S.bpm/60*+segs.feel;let secs=+segs.len/rate;
  if(!playing)togglePlay();
+ if(editOn()){if(!songActive()){sim.beats=0;lastSched=-1}ED.b0=Math.ceil(sim.beats-.001);ED.run=hasTitle();ED.len=+segs.len;ED.solo=$('green').checked;secs=(ED.b0-sim.beats+(ED.run?INTRO:0)+ED.len+(ED.solo?8*(ED.bl?2:1)+1.2:0))/rate}
  $('go').disabled=true;$('cancel').hidden=false;status(t('recording'));
  const done=new Promise(res=>mr.onstop=res);
  const xs=c.getContext('2d'),sm={beats:sim.beats,hs:{...sim.hs},cam:null};
- rec={t:0,secs,stop:(cancel)=>{rec=null;if(mr.state!=='inactive')mr.stop();if(cancel)cancelFlag=true},
+ rec={t:0,secs,cv:c,stop:(cancel)=>{rec=null;if(mr.state!=='inactive')mr.stop();if(cancel)cancelFlag=true},
   frame:dt=>{sm.beats=sim.beats;sm.hs=sim.hs;draw(xs,w,h,sm,{bd:segs.bd,cam:segs.cam,dt})}};
  rec.frame(0);mr.start(250);
- await done;
+ await done;ED.solo=false;
  try{master.disconnect(recDest);master.connect(ac.destination)}catch(e){}
  prog(null);
  if(cancelFlag){status(t('declined'));return}
@@ -1419,21 +1461,21 @@ const skinLabels=()=>$('skins').querySelectorAll('button').forEach(b=>{const n=S
 // ---------- stage pictures, surprise button, full screen ----------
 function drawStageThumbs(){const c=canvasOf(168,126),x=c.getContext('2d');$('bd').querySelectorAll('button').forEach(b=>{const k=b.dataset.v;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,168,126);
  if(k==='clear'){for(let i=0;i<14;i++)for(let j=0;j<11;j++){x.fillStyle=(i+j)%2?'#3a3a46':'#24242e';x.fillRect(i*12,j*12,12,12)}}else backdrop(x,168,126,{v:.6},1.3,k);b.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`})}
-const LOOKS={sticker:{mode:'groove',fig:'sticker',bd:'comic',crew:'1',hit:'none',acc:'#ff5a36',fx:60},club:{mode:'dance',fig:'neon',bd:'tunnel',crew:'1',hit:'none',acc:'#00d5e0',fx:70},manga:{mode:'head',fig:'manga',bd:'color',crew:'1',hit:'shake',acc:'#ff2e4d',fx:80,bgc:'#d3132f'},crew:{mode:'dance',fig:'none',bd:'disco',crew:'5',hit:'none',acc:'#ff4fa3',fx:60},arcade:{mode:'groove',fig:'pixel',bd:'sunset',crew:'1',hit:'none',acc:'#ff5fd0',fx:60},holo:{mode:'groove',fig:'holo',bd:'space',crew:'1',hit:'echo',acc:'#35c9ff',fx:55},love:{mode:'groove',fig:'sticker',bd:'hearts',crew:'1',hit:'spin',acc:'#ff3d6e',fx:60},fire:{mode:'head',fig:'none',bd:'fire',crew:'1',hit:'echo',acc:'#ff8a1f',fx:85}};
+const LOOKS={sticker:{mode:'groove',fig:'sticker',bd:'comic',crew:'1',hit:'none',acc:'#ff5a36',fx:60},club:{mode:'dance',fig:'neon',bd:'tunnel',crew:'1',hit:'none',acc:'#00d5e0',fx:70},manga:{mode:'head',fig:'manga',bd:'color',crew:'1',hit:'shake',acc:'#ff2e4d',fx:80,bgc:'#d3132f'},crew:{mode:'dance',fig:'none',bd:'disco',crew:'5',hit:'none',acc:'#ff4fa3',fx:60},arcade:{mode:'groove',fig:'pixel',bd:'sunset',crew:'1',hit:'none',acc:'#ff5fd0',fx:60},holo:{mode:'groove',fig:'holo',bd:'space',crew:'1',hit:'echo',acc:'#35c9ff',fx:55},love:{mode:'groove',fig:'sticker',bd:'hearts',crew:'1',hit:'spin',acc:'#ff3d6e',fx:60},fire:{mode:'head',fig:'none',bd:'fire',crew:'1',hit:'echo',acc:'#ff8a1f',fx:85},edsun:{mode:'groove',fig:'none',bd:'stage',crew:'1',hit:'none',acc:'#ff9a3c',fx:55,edit:'sunset'},edrain:{mode:'groove',fig:'none',bd:'stage',crew:'1',hit:'none',acc:'#b842ff',fx:55,edit:'rain'}};
 $('looks').innerHTML=Object.keys(LOOKS).map(k=>`<button data-look="${k}"><span data-t="lk${k[0].toUpperCase()+k.slice(1)}"></span></button>`).join('');
-const KEEP=['fig','bd','crew','hit'];
+const KEEP=['fig','bd','crew','hit','edit'];for(const k in LOOKS)LOOKS[k].edit??='off';
 function figThumbs(){const has=!!(cur&&L8);$('lookBox').hidden=!has;if(!has||editing)return;const c=canvasOf(180,240),x=c.getContext('2d'),old={...segs},a=$('accent').value,bg=$('bgColor').value,fx=S.fx,cap=$('cap').value,z={...zoom};$('cap').value='';zoom.z=1;zoom.px=zoom.py=0;
- const shot=el=>{const sm=newSim();sm.beats=4.02;draw(x,180,240,sm,{bd:segs.bd,cam:'full',snapCam:true});el.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`};
+ const shot=el=>{const sm=newSim();sm.beats=4.02;draw(x,180,240,sm,{bd:segs.bd,cam:'full',snapCam:true,loop:true});el.style.backgroundImage=`url(${c.toDataURL('image/jpeg',.85)})`};
  try{$('looks').querySelectorAll('button').forEach(e=>{const l=LOOKS[e.dataset.look];KEEP.forEach(k=>segs[k]=l[k]);$('accent').value=l.acc;if(l.bgc)$('bgColor').value=l.bgc;S.fx=l.fx;shot(e)});
-  $('accent').value=a;$('bgColor').value='#4b4b52';S.fx=40;segs.crew='1';segs.hit='none';segs.bd='color';$('fig').querySelectorAll('button').forEach(e=>{segs.fig=e.dataset.v;shot(e)})}
+  $('accent').value=a;$('bgColor').value='#4b4b52';S.fx=40;segs.crew='1';segs.hit='none';segs.edit='off';segs.bd='color';$('fig').querySelectorAll('button').forEach(e=>{segs.fig=e.dataset.v;shot(e)})}
  finally{Object.assign(segs,old);$('accent').value=a;$('bgColor').value=bg;S.fx=fx;$('cap').value=cap;Object.assign(zoom,z)}}
 let ftT=0;const figSoon=()=>{clearTimeout(ftT);ftT=setTimeout(figThumbs,250)};
 const markLook=k=>$('looks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.look===k));
-$('looks').addEventListener('click',e=>{const k=e.target.closest('[data-look]')?.dataset.look;if(!k||!cur)return;const l=LOOKS[k];applyMode(l.mode);KEEP.forEach(g=>setSeg(g,l[g],true));$('accent').value=l.acc;if(l.bgc)$('bgColor').value=l.bgc;setS('fx',l.fx);markLook(k);saveSettings();if(!playing)togglePlay()});
+$('looks').addEventListener('click',e=>{const k=e.target.closest('[data-look]')?.dataset.look;if(!k||!cur)return;const l=LOOKS[k];applyMode(l.mode);KEEP.forEach(g=>setSeg(g,l[g],true));$('accent').value=l.acc;if(l.bgc)$('bgColor').value=l.bgc;setS('fx',l.fx);markLook(k);editSync();if(l.edit!=='off'&&!ED.asp){ED.asp=1;setSeg('aspect','square');setSeg('fmt','video');setSeg('len','16')}saveSettings();ED.run=false;ED.b0=Math.ceil(sim.beats);if(!playing)togglePlay()});
 KEEP.forEach(g=>$(g).addEventListener('click',()=>markLook('')));
 const pickOne=a=>a[Math.floor(Math.random()*a.length)];
 $('surprise').onclick=()=>{if(cur)applyMode(pickOne(['groove','dance','jump','head']));
- setSeg('bd',pickOne(BDS.slice(0,13)));setSeg('fig',pickOne(FIGS));setSeg('crew',pickOne(['1','1','3','5']));setSeg('hit',pickOne(['none','shake','echo','flash','spin']));markLook('');$('accent').value=pickOne(['#ff8fab','#ff4fa3','#14b8cc','#ff6b4a','#6fcf3f','#ffb01f']);setS('fx',50+Math.round(Math.random()*45));setS('nod',45+Math.round(Math.random()*40));
+ setSeg('edit','off');editSync();setSeg('bd',pickOne(BDS.slice(0,13)));setSeg('fig',pickOne(FIGS));setSeg('crew',pickOne(['1','1','3','5']));setSeg('hit',pickOne(['none','shake','echo','flash','spin']));markLook('');$('accent').value=pickOne(['#ff8fab','#ff4fa3','#14b8cc','#ff6b4a','#6fcf3f','#ffb01f']);setS('fx',50+Math.round(Math.random()*45));setS('nod',45+Math.round(Math.random()*40));
  if(!songActive())setS('bpm',pickOne([92,98,104,110,118,126]));renderChars();saveSettings();if(!playing)togglePlay()};
 if(!document.fullscreenEnabled)$('full').hidden=true;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen().catch(()=>{});
@@ -1448,23 +1490,24 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&document.q
 // ---------- bridge: an editor that embeds this page can send a picture and get back a head-bopping loop ----------
 if(window.parent!==window)addEventListener('message',async e=>{const q=e.data;if(e.source!==window.parent||q?.bop!=='render')return;try{
  const ch=await makeChar(new File([q.image],'picture'),q.whole);playing=false;segs.mode=q.whole?'head':MODES[q.mode]?q.mode:'dance';await select(ch);applyMode(segs.mode);
- segs.fig=segs.hit='none';segs.crew='1';S.nod=65;S.shadow=0;zoom.z=1;zoom.px=zoom.py=0;$('cap').value='';loopB=q.beats;const n=q.beats*q.per,cols=q.w>q.h?4:8,A=canvasOf(q.w*cols,q.h*Math.ceil(n/cols)),x=A.getContext('2d'),c=canvasOf(q.w,q.h),y=c.getContext('2d'),sm=newSim();for(let i=0;i<n;i++)step(sm,.03,1/q.per/.03);
+ segs.fig=segs.hit='none';segs.edit='off';segs.crew='1';S.nod=65;S.shadow=0;zoom.z=1;zoom.px=zoom.py=0;$('cap').value='';loopB=q.beats;const n=q.beats*q.per,cols=q.w>q.h?4:8,A=canvasOf(q.w*cols,q.h*Math.ceil(n/cols)),x=A.getContext('2d'),c=canvasOf(q.w,q.h),y=c.getContext('2d'),sm=newSim();for(let i=0;i<n;i++)step(sm,.03,1/q.per/.03);
  for(let i=0;i<n;i++){sm.beats=i/q.per;draw(y,q.w,q.h,sm,{bd:'clear',cam:'full',snapCam:true,fit:q.whole?.985:0});x.drawImage(c,(i%cols)*q.w,Math.floor(i/cols)*q.h);step(sm,.03,1/q.per/.03)}
  const blob=await new Promise(r=>A.toBlob(r,'image/webp',.86));window.parent.postMessage({id:q.id,blob,n,cols,fw:q.w,fh:q.h,beats:q.beats},'*')}catch(err){window.parent.postMessage({id:q.id,err:String(err.message||err)},'*')}});
 
 // ---------- boot ----------
 (async()=>{
- try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv;if(s.ed){[$('et1').value,$('et2').value]=s.ed;$('aura').checked=s.ed[2];$('auraC').value=s.ed[3];$('green').checked=s.ed[4];$('hands').checked=s.ed[5]!==false}}}catch(e){}
  setSeg('fmt',segs.fmt,true);
  syncAdv();
  let sk='base';try{sk=localStorage.getItem('hb.skin')||sk}catch(e){}if(!SKINS.some(s=>s[0]===sk))sk='base';setSkin(sk,{lights:false});
  applyLang();
  drawStageThumbs();
  const inFrame=window.parent!==window&&location.pathname.endsWith('bop.html');if(!inFrame)idb=await dbOpen();
- const saved=await dbAll();saved.sort((a,b)=>a.id<b.id?-1:1).forEach(c=>chars.push(c));renderChars();
+ const all=await dbAll(),ob=all.find(c=>c.id==='_editbg'),saved=all.filter(c=>c.id!=='_editbg');if(ob)loadImg(ob.src).then(i=>ED.own=i).catch(()=>{});saved.sort((a,b)=>a.id<b.id?-1:1).forEach(c=>chars.push(c));renderChars();
  let start=chars[0];try{const id=localStorage.getItem('hb.cur');start=chars.find(c=>c.id===id)||start}catch(e){}
  let hadSet=false;try{hadSet=!!localStorage.getItem('hb.set')}catch(e){}
  if(start&&!inFrame)await select(start,{applyMotion:!hadSet});else clearStage();
+ for(const k in SCN)$('edit').querySelector(`[data-v=${k}]`).style.backgroundImage=`url(${SCN[k]})`;editSync();if(!inFrame&&cur)try{await setBack(localStorage.getItem('hb.back')||'',false)}catch(e){}
  settingsReady=true;
  if(window.parent!==window){window.parent.postMessage({bop:'ready'},'*');if(location.pathname.endsWith('bop.html'))return}
  requestAnimationFrame(frame);
