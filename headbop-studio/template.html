@@ -760,8 +760,11 @@ async function build(ch){
   const aL=(x,y)=>d[(Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0))*4+3];
   sheets.push({canvas:lb.texCanvas,mesh:makeMesh(aL,box,g*.8,(x,y)=>{const q=limbWeights(lb,x,y,true);return[[lb.bone,q.wP],[lb.bone+1,q.wA],[lb.bone+2,q.wB]]},w,h),z:lb.behind?-1-li*.01:1+li*.01});lb.texData=null});
  cuts.forEach((lb,i)=>{if(!lb.cut)return;const M=lb.mask,g0=lb.cut,aL=(x,y)=>M[Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0)]*255;
-  sheets.push({canvas:lb.tex2,shadow:true,mesh:makeMesh(aL,box,g,(x,y)=>{const s=seg(g0.e,g0.w,x,y).t,hd=sstep(.86,1.12,s);return[[lb.bone+2,1-hd],[lb.bone+3,hd]]},w,h),z:2+i*.01});lb.mask=lb.tex2=null});
+  sheets.push({canvas:lb.tex2,shadow:true,elbow:g0.e[1],mesh:makeMesh(aL,box,g,(x,y)=>{const s=seg(g0.e,g0.w,x,y).t,hd=sstep(.86,1.12,s);return[[lb.bone+2,1-hd],[lb.bone+3,hd]]},w,h),z:2+i*.01});lb.mask=lb.tex2=null});
  sheets.push(main);sheets.sort((a,b)=>a.z-b.z);
+ // how much each point goes along with the head: all of it from the neck up, none at the waist. A cut-out arm goes along as one piece, like its elbow.
+ const y2=hip?hip.y+hip.f*2:y1,yn=Np[1]+R*.15,fol=y=>{const q=Math.max(0,Math.min(1,(y2-y)/Math.max(R*.6,y2-yn)));return q*(1.6-.6*q)};
+ if(!keep)for(const s of sheets){const m=s.mesh;m.bend=new Float32Array(m.nv);for(let v=0;v<m.nv;v++)m.bend[v]=fol(s.elbow??m.p0[v*2+1])}
  const aMap=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)aMap[yy*w+xx]=base[(Math.min(H-1,Math.round(yy*k))*W+Math.min(W-1,Math.round(xx*k)))*4+3];
  limbs.forEach(lb=>{let on=0,n=0;for(let s=0;s<lb.P.length-1;s++)for(let q=0;q<=12;q++){const a=lb.P[s],c=lb.P[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/12),yy=Math.round(a[1]+(c[1]-a[1])*q/12);n++;if(xx>=0&&yy>=0&&xx<w&&yy<h&&aMap[yy*w+xx]>100)on++}lb.cover=n?on/n:1});
  return{w,h,k,sheets,main,limbs,aMap,bbox:{x0,y0,x1,y1},hb,headR:R,border,keep,r,neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot};
@@ -798,11 +801,11 @@ function glFree(l){if(!glOK||!l)return;for(const s of l.sheets){if(s.tex)gl.dele
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
 const I=[1,0,0,1,0,0],Tm=(x,y)=>[1,0,0,1,x,y];
 const RS=(px,py,deg,sx=1,sy=1)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return mul(Tm(px,py),mul([c*sx,s*sx,-s*sy,c*sy,0,0],Tm(-px,-py)))};
-function skin(mesh,M){const{nv,p0,bi,bw,out,dep}=mesh,tx=M.tx||0,ty=M.ty||0;
+function skin(mesh,M){const{nv,p0,bi,bw,out,dep,bend}=mesh,tx=M.tx||0,ty=M.ty||0,bx=M.bx||0,by=M.by||0;
  for(let v=0;v<nv;v++){let x=p0[v*2],y=p0[v*2+1];if(dep&&dep[v]){x+=dep[v]*tx;y+=dep[v]*ty} // the face slides over the head: it turns instead of only leaning
  let X=0,Y=0;
   for(let k=0;k<4;k++){const w=bw[v*4+k];if(!w)continue;const m=M[bi[v*4+k]];X+=w*(m[0]*x+m[2]*y+m[4]);Y+=w*(m[1]*x+m[3]*y+m[5])}
-  out[v*2]=X;out[v*2+1]=Y}
+  const bu=bend?bend[v]:0;out[v*2]=X+bx*bu;out[v*2+1]=Y+by*bu}
  return out}
 function renderGL(W,H,V,M){
  if(glc.width!==W||glc.height!==H){glc.width=W;glc.height=H}
@@ -821,7 +824,7 @@ function renderGL(W,H,V,M){
  }
 }
 function boneMatrices(p,sm,rest){
- const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0}
+ const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0;M.bx=p.bx||0;M.by=p.by||0}
  M[B_ROOT]=I;
  M[B_UP]=r.hip?RS(r.hip.x,r.hip.y,p.upR,p.upSx,p.upS):RS((bb.x0+bb.x1)/2,bb.y1,0,p.upSx,p.upS);
  const[nx,ny]=L8.neck;
@@ -1131,7 +1134,8 @@ function pose(sm,rest){ // everything the renderer needs for this instant
  hx+=slide;hy-=stretch;
  const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100,br=S.breath/100*Math.sin(Math.PI*b/2)*amt;
  const b8=((b%8)+8)%8;
- return{v,hx,hy,hr,hs,turn:(-hr/9-slide/(R*.13||1)*.5)*amt,pitch:(nod*1.1*v+lean*.6)*amt,blink:rest?0:Math.max(0,1-Math.abs(b8-5.6)/.22),
+ const by=hy*.55,bx=hx*.45+S.sway/100*R*.08*sw*amt;hy*=.55;hx*=.55;
+ return{v,hx,hy,hr,hs,bx,by,turn:(-hr/14-slide/(R*.13||1)*.4)*amt,pitch:(nod*.6*v+lean*.5)*amt,blink:rest?0:Math.max(0,1-Math.abs(b8-5.6)/.22),
   allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v)-S.jump/100*H*.06*Math.pow(Math.max(0,Math.sin(Math.PI*(b-Math.floor(b)))),1.4)*amt,
   allR:L8.r.hip?0:S.sway/100*2.2*sw*amt+S.bodyLean/50*3,
   upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2+S.bodyLean/50*4:0,upS:(1-B*.014*v)*(1+br*.008),upSx:1+br*.012,
@@ -1140,11 +1144,11 @@ function pose(sm,rest){ // everything the renderer needs for this instant
 }
 // arms on the beat: the hand snaps up (or out, when the arm hangs) and sinks back, one side a touch later and softer
 function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),flat=Math.abs(vx)>.45*Math.hypot(vx,vy),dir=flat?-Math.sign(vx):-out*Math.sign(vy||1),pw=.45+S.armSwing/70,cl=(v,m)=>Math.max(-m,Math.min(m,v)),cut=lb.cut;
- if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,lg=.04+(s?0:.12),q=sweep(b,lg,1.25),n=beatNod(b,.05);
-  if(cut){const op=lb.face?-13:flat?-17:-27,q2=sweep(b,lg+.22,1.2);return[cl(-out*mixv(-4,1.5,q)*g,6),cl(dir*(mixv(op,4,q)-2.5*n)*g,34),cl(dir*(mixv(-13,3,q2)+3*n)*g,18),1+mixv(-.02,.055,q)*Math.min(1,g)]}
-  const open=flat?(s?10:-10):-15,shut=flat?(s?-3:4):9;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
+ if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,lg=s?.02:.1,q=sweep(b,lg),n=beatNod(b,.05);
+  if(cut){const op=lb.face?-7:flat?-8:-12,q2=sweep(b,lg+.12);return[cl(-out*mixv(-1.2,.8,q)*g,3),cl(dir*(mixv(op,3,q)-1*n)*g,20),cl(dir*(mixv(-5,2,q2)+1.2*n)*g,9),1+mixv(-.01,.025,q)*Math.min(1,g)]}
+  const open=flat?(s?5:-5):-8,shut=flat?(s?-2:2):4;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
  const E=x=>edEnv(x,.12,.42),e=E(b-lag),lo=1-e,j=Math.floor(b-lag),alt=((j%2)+2)%2===s?1:.72,g=LVM[lv]*amt*pw*alt;
- if(cut){const e2=E(b-lag-.12);return[cl(-out*(2.6*e-lo)*g,5),cl(dir*(15*e-9*lo)*g*(.6+S.armBend/100),lb.face?14:24),cl(dir*(9*e2-7*(1-e2))*g,15),1+.035*e*Math.min(1,g)]}
+ if(cut){const e2=E(b-lag-.12);return[cl(-out*(2.6*e-lo)*g,5),cl(dir*(8*e-5*lo)*g*(.6+S.armBend/100),lb.face?9:16),cl(dir*(4*e2-3*(1-e2))*g,8),1+.035*e*Math.min(1,g)]}
  return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
 function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];

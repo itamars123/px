@@ -11,16 +11,18 @@ function renderBack(){const L0=chars.filter(c=>c!==cur);$('back').innerHTML=`<bu
 const replay=()=>{if(!playing)togglePlay();ED.b0=Math.ceil(sim.beats);ED.run=hasTitle()};
 // snap up on the beat, sink softly: the classic edit bop
 const edEnv=(f,a=.13,d=.52)=>{f=frac(f);const q=f<a?sstep(0,a,f):Math.exp(-(f-a)/d);return q};
-// the edit move: every bar opens wide, glides into a closed pose, passes it a little and settles; each beat adds a small sharp nod
-const SWK=[[0,0,0],[.22,.06,.45],[.5,.26,.85],[.8,.56,.95],[1.15,.86,.6],[1.55,1,0],[2.1,.93,-.1],[3,.86,0],[4,.86,0]];
-function sweep(b,lag=0,sp=1){const u=Math.max(0,(((b%4)+4)%4-lag)*sp);if(u>=4)return .86;let i=0;while(u>=SWK[i+1][0])i++;const[x0,y0,m0]=SWK[i],[x1,y1,m1]=SWK[i+1],h=x1-x0,q=(u-x0)/h;return(2*q**3-3*q*q+1)*y0+(q**3-2*q*q+q)*h*m0+(-2*q**3+3*q*q)*y1+(q**3-q*q)*h*m1}
-const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return(((b%4)+4)%4)<.5?0:Math.exp(-((q/(q<0?.13:.17))**2))},mixv=(a,b,s)=>a+(b-a)*s;
-function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,lag=dir>0?0:.06,s=sweep(b,lag+.06),sb=sweep(b,lag),n=beatNod(b,lag)*S.nod/55,ti=(.4+S.tilt/50)*k;
- return{...p,v:beatNod(b,lag),hx:dir*mixv(.17,-.25,s)*R*k,hy:(mixv(-.02,.04,s)+.155*n)*R*k,hr:dir*(mixv(5,-10,s)+1.2*n)*ti,hs:1,allY:0,allR:dir*mixv(1.6,-1.8,sb)*k,turn:dir*mixv(.95,-.8,s)*k,pitch:.9*n*k+.15,blink:reduce?0:Math.max(0,1-sstep(.3,.72,s)),upR:0,upS:1-.006*n*k,upSx:1,shrug:0}}
+// The edit move, tuned to measurements of hand-made edits: over a bar the figure glides to one side and drifts back in time for the next bar, never jumping.
+// Every beat the head dips about a tenth of its height; the chest goes most of the way with it and the waist hardly at all, so the head never slides on a frozen body.
+const SWK=[[0,0,0],[.3,.06,.45],[.65,.36,1],[1,.71,.85],[1.4,.95,.35],[1.75,1,0],[2.3,.93,-.12],[2.8,.84,-.3],[3.3,.52,-.85],[3.7,.15,-.75],[4,0,0]];
+function sweep(b,lag=0){const u=(((b-lag)%4)+4)%4;let i=0;while(i<SWK.length-2&&u>=SWK[i+1][0])i++;const[x0,y0,m0]=SWK[i],[x1,y1,m1]=SWK[i+1],h=x1-x0,q=(u-x0)/h;return(2*q**3-3*q*q+1)*y0+(q**3-2*q*q+q)*h*m0+(-2*q**3+3*q*q)*y1+(q**3-q*q)*h*m1}
+// down onto the beat, a softer way back up, a hint of lift before the next one
+const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return q<0?Math.exp(-((q/.2)**2)):Math.exp(-((q/.27)**2))-.12*Math.exp(-(((q-.46)/.12)**2))},mixv=(a,b,s)=>a+(b-a)*s;
+function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,front=dir>0,lag=front?0:.08,am=front?1:.7,s=sweep(b,lag+.06),sb=sweep(b,lag),nk=Math.min(1.5,S.nod/55),n=beatNod(b,lag)*nk,nh=beatNod(b,lag+.04)*nk,ti=(.4+S.tilt/50)*k;
+ return{...p,v:Math.max(0,beatNod(b,lag)),bx:dir*mixv(.06,-.1,sb)*R*k*am,by:.092*n*R*k,hx:dir*mixv(.045,-.08,s)*R*k*am,hy:.058*nh*R*k,hr:dir*(mixv(2.2,-6,s)*am-.7*nh)*ti,hs:1,allY:0,allR:0,turn:dir*mixv(.32,-.36,s)*k,pitch:.5*nh*k,blink:reduce?0:Math.max(0,1-Math.abs(((b%8)+8)%8-3.6)/.26),upR:0,upS:1,upSx:1,shrug:0}}
 function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
   const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.05-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
-  const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s,py-e.cy*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),base));V=mul(V,RS(e.cx,l.bbox.y1,p.allR));
+  const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s,py-e.cy*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),base));
   if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false));return[glc,p]}
   let y;[fgC,y]=fit2(fgC,W,H);y.setTransform(...V);l.sheets.forEach(s2=>y.drawImage(s2.canvas,0,0,l.w,l.h));return[fgC,p]}finally{L8=k8;cur=kc}}
 let eA=null,eB=null,eS=null,eM=null,eT=null;
@@ -36,9 +38,9 @@ function edRain(x,W,H,b,near){const m=Math.min(W,H),z=loopB>=4?loopB:16;x.save()
 function edSolo(x,W,H,sm,k){const two=!!ED.bl,i=two?Math.floor(k/8):0,back=i>0,l=back?ED.bl:L8,ch=back?ED.back:cur,q=k-i*8,bb=l.bbox,s=Math.min(W*.96/(bb.x1-bb.x0),H*.88/(bb.y1-bb.y0));x.setTransform(1,0,0,1,0,0);x.fillStyle='#00ff00';x.fillRect(0,0,W,H);const k8=L8,kc=cur;L8=l;cur=ch;try{const p=edPose(sm,q,1),o=edPose(sm,q-.09,1),V=mul([s,0,0,s,W/2-(bb.x0+bb.x1)/2*s,H-bb.y1*s],RS((bb.x0+bb.x1)/2,bb.y1,p.allR));if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:q,hs:{y:o.hy,a:o.hr},ed:1},false));x.drawImage(glc,0,0,W,H)}}finally{L8=k8;cur=kc}}
 function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!o.loop&&ED.run?INTRO:0;
  if(!o.loop){if(intro&&k<INTRO)return edTitle(x,W,H,k);k-=intro;if(!ED.run&&k<0)k=sm.beats;if(ED.solo){const n=ED.len,s=8*(ED.bl?2:1);if(k>=n+s){x.setTransform(1,0,0,1,0,0);const q=(k-n-s)/.7;x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=Math.max(0,1-q);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1;return}if(k>=n)return edSolo(x,W,H,sm,k-n)}}
- const st=segs.edit,Q=EDT[st],m=Math.min(W,H),fxk=S.fx/45,pk=.35+S.punch/30,b=Math.max(0,k),n=Math.floor(b),f=b-n,bar=Math.floor(n/4),down=n%4===0,live=!o.loop&&!reduce,first=reduce?0:Math.exp(-(b%(o.loop?Math.min(8,loopB):8))/.15),e=edEnv(b,.08,.42),amt=reduce?.3:1;
+ const st=segs.edit,Q=EDT[st],m=Math.min(W,H),fxk=S.fx/45,pk=.35+S.punch/30,b=Math.max(0,k),n=Math.floor(b),f=b-n,bar=Math.floor(n/4),down=n%4===0,live=!o.loop&&!reduce,first=reduce?0:(live?Math.exp(-(b%8)/.45):0),e=edEnv(b,.08,.42),amt=reduce?.3:1;
  // the street stands still; only a quick zoom opens each section
- const z=1+.5*first*pk*amt,ro=0,ox=0,oy=m*.12*first*pk*amt;
+ const z=1.02+(live&&b<8?.3:.07)*first*pk*amt,ro=0,ox=0,oy=m*(live&&b<8?.07:.012)*first*pk*amt;
  const cam=d=>[1+(z-1)*d,ro*(.5+.5*d),ox*d,(oy+(z-1)*m*.06)*d];
  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#15121c';x.fillRect(0,0,W,H);
  const im=sceneImg(),c6=cam(.62);let to=(u,v)=>[u*W,v*H];
@@ -47,7 +49,7 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
  if(st==='rain'){const bolt=n%8===0?Math.exp(-f/.34):0;if(bolt>.02&&amt===1){x.globalAlpha=.32*bolt*Math.min(1.4,fxk);x.fillStyle='#dcd6ff';x.fillRect(0,0,W,H);x.globalAlpha=1}edRain(x,W,H,b,false)}
  const tall=H>W*1.2,y0=tall?.44:.45,two=!!ED.bl;let bx,two2=1;
  if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155]);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);tint(bx,W,H,src,Q.far);
-  const au=$('aura').checked,u=reduce?4:b%4,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
+  const au=$('aura').checked,u=live?b:8,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
   if(au&&gl<1){bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6*(1-gl);bx.fillStyle='#07050c';bx.fillRect(0,0,W,H);bx.globalAlpha=1;bx.globalCompositeOperation='source-over'}
   x.globalAlpha=.4*vis;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
   if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;big(x,soft(eA,W,H,'#ffffff',9),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}
