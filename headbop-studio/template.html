@@ -244,7 +244,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
    <div id="editMore" hidden>
     <div class="row" id="ownRow" hidden><button class="hotbtn" id="ownPick" data-t="edPick"></button><input type="file" id="bgFile" accept="image/*" hidden></div>
     <h2 data-t="edBack"></h2><div class="bds" id="back"></div>
-    <div class="row"><label class="check"><input type="checkbox" id="aura" checked><span data-t="edAura"></span></label><label class="check"><input type="color" id="auraC" value="#b842ff"><span data-t="edAuraC"></span></label></div>
+    <div class="row"><label class="check"><input type="checkbox" id="aura"><span data-t="edAura"></span></label><label class="check"><input type="color" id="auraC" value="#b842ff"><span data-t="edAuraC"></span></label></div>
     <h2 data-t="edHands"></h2>
     <div class="row"><label class="check"><input type="checkbox" id="hands" checked><span data-t="edHandsOn"></span></label><label class="check"><input type="checkbox" id="blink" checked><span data-t="edBlink"></span></label><button id="handsPick" data-t="edHandsPick"></button></div>
     <p class="note" id="handsNote" hidden data-t="edHandsNo"></p>
@@ -382,7 +382,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  if(innerWidth<=860&&cur){const g=$('stage').offsetHeight,y=document.querySelector('.tabs');const at=[...document.querySelectorAll('[data-pane]')].find(p=>!p.hidden).getBoundingClientRect().top+scrollY-g-y.offsetHeight;scrollTo({top:Math.max(0,at),behavior:'smooth'})}});
 
 // settings persistence (per viewer convenience)
-function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked,ed:[$('et1').value,$('et2').value,$('aura').checked,$('auraC').value,$('green').checked,$('hands').checked,$('blink').checked]}))}catch(e){}}
+function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:4,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked,ed:[$('et1').value,$('et2').value,$('aura').checked,$('auraC').value,$('green').checked,$('hands').checked,$('blink').checked]}))}catch(e){}}
 ['bgColor','accent'].forEach(id=>$(id).addEventListener('input',saveSettings));
 ['armOpp','legOpp'].forEach(id=>$(id).addEventListener('change',saveSettings));
 
@@ -721,8 +721,8 @@ async function build(ch){
   inpaint(bodyData,W,H,fill)}
  for(let i=0;i<N;i++)if(owner[i]>=0&&!fill[i])bodyData[i*4+3]=0;
  // arms found in the picture: cut out the forearm and hand, then paint the body behind them
- const cuts=cuttable(limbs);if(cuts.length&&!window.__nocut){const E=r.head.ellipse,ms=armMasks(base,W,H,k,cuts),hole=new Float32Array(N);
-  cuts.forEach((lb,i)=>{const m=ms[i];if(m.on<40)return;lb.cut=m.g;lb.tex2=layer(base,W,H,m.O);lb.mask=m.O;let over=0;for(let y=0;y<H;y+=3)for(let q=0;q<W;q+=3){const j=y*W+q;if(m.hole[j]>hole[j])hole[j]=m.hole[j];if(E&&m.O[j]>.5&&((q/k-E.cx)/E.rx)**2+((y/k-E.cy)/E.ry)**2<.8)over++}lb.face=over>40;for(let j=0;j<N;j++)if(m.hole[j]>hole[j])hole[j]=m.hole[j]});
+ const cuts=cuttable(limbs),fold=cuts.length?null:crossed(limbs);if(fold)cuts.push(fold[0]);if(cuts.length&&!window.__nocut){const E=r.head.ellipse,ms=armMasks(base,W,H,k,fold?[fold]:cuts),hole=new Float32Array(N);
+  cuts.forEach((lb,i)=>{const m=ms[i];if(m.on<40)return;if(fold){fold.forEach(l=>l.still=true);const[a,b]=fold;lb.fold=[(a.P[1][0]+b.P[1][0])/2,(a.P[1][1]+b.P[1][1])/2];lb.foldG=m.g}else lb.cut=m.g;lb.tex2=layer(base,W,H,m.O);lb.mask=m.O;let over=0;for(let y=0;y<H;y+=3)for(let q=0;q<W;q+=3){const j=y*W+q;if(m.hole[j]>hole[j])hole[j]=m.hole[j];if(E&&m.O[j]>.5&&((q/k-E.cx)/E.rx)**2+((y/k-E.cy)/E.ry)**2<.8)over++}lb.face=over>40;for(let j=0;j<N;j++)if(m.hole[j]>hole[j])hole[j]=m.hole[j]});
   paintBehind(bodyData,W,H,hole)}
  const mainCanvas=layer(bodyData,W,H,null);
  // soft weight maps at picture resolution
@@ -759,12 +759,12 @@ async function build(ch){
  limbs.forEach((lb,li)=>{if(lb.inline)return;const d=lb.texData;
   const aL=(x,y)=>d[(Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0))*4+3];
   sheets.push({canvas:lb.texCanvas,mesh:makeMesh(aL,box,g*.8,(x,y)=>{const q=limbWeights(lb,x,y,true);return[[lb.bone,q.wP],[lb.bone+1,q.wA],[lb.bone+2,q.wB]]},w,h),z:lb.behind?-1-li*.01:1+li*.01});lb.texData=null});
- cuts.forEach((lb,i)=>{if(!lb.cut)return;const M=lb.mask,g0=lb.cut,aL=(x,y)=>M[Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0)]*255;
-  sheets.push({canvas:lb.tex2,shadow:true,elbow:g0.e[1],mesh:makeMesh(aL,box,g,(x,y)=>{const s=seg(g0.e,g0.w,x,y).t,hd=sstep(.86,1.12,s);return[[lb.bone+2,1-hd],[lb.bone+3,hd]]},w,h),z:2+i*.01});lb.mask=lb.tex2=null});
+ cuts.forEach((lb,i)=>{if(!lb.cut&&!lb.fold)return;const M=lb.mask,g0=lb.cut||lb.foldG,aL=(x,y)=>M[Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0)]*255;
+  sheets.push({canvas:lb.tex2,shadow:true,at:lb.fold||g0.e,mesh:makeMesh(aL,box,g,(x,y)=>{if(lb.fold)return[[lb.bone+3,1]];const s=seg(g0.e,g0.w,x,y).t,hd=sstep(.86,1.12,s);return[[lb.bone+2,1-hd],[lb.bone+3,hd]]},w,h),z:2+i*.01});lb.mask=lb.tex2=null});
  sheets.push(main);sheets.sort((a,b)=>a.z-b.z);
  // how much each point goes along with the head: all of it from the neck up, none at the waist. A cut-out arm goes along as one piece, like its elbow.
  const y2=hip?hip.y+hip.f*2:y1,yn=Np[1]+R*.15,fol=y=>{const q=Math.max(0,Math.min(1,(y2-y)/Math.max(R*.6,y2-yn)));return q*(1.6-.6*q)};
- if(!keep)for(const s of sheets){const m=s.mesh;m.bend=new Float32Array(m.nv);for(let v=0;v<m.nv;v++)m.bend[v]=fol(s.elbow??m.p0[v*2+1])}
+ if(!keep)for(const s of sheets){const m=s.mesh;m.bend=new Float32Array(m.nv);m.off=new Float32Array(m.nv*3);for(let v=0;v<m.nv;v++){const x=s.at?s.at[0]:m.p0[v*2],y=s.at?s.at[1]:m.p0[v*2+1],q=m.bend[v]=fol(y),ro=sstep(yn-R*.35,yn+R*.3,y)*Math.min(1,q*1.6)*(1-sstep(yn+R*1.2,Math.max(yn+R*1.6,y2),y));m.off[v*3]=(y2-y)*q;m.off[v*3+1]=(x-Np[0])*q;m.off[v*3+2]=(x-Np[0])*ro}}
  const aMap=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)aMap[yy*w+xx]=base[(Math.min(H-1,Math.round(yy*k))*W+Math.min(W-1,Math.round(xx*k)))*4+3];
  limbs.forEach(lb=>{let on=0,n=0;for(let s=0;s<lb.P.length-1;s++)for(let q=0;q<=12;q++){const a=lb.P[s],c=lb.P[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/12),yy=Math.round(a[1]+(c[1]-a[1])*q/12);n++;if(xx>=0&&yy>=0&&xx<w&&yy<h&&aMap[yy*w+xx]>100)on++}lb.cover=n?on/n:1});
  return{w,h,k,sheets,main,limbs,aMap,bbox:{x0,y0,x1,y1},hb,headR:R,border,keep,r,neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot};
@@ -801,11 +801,11 @@ function glFree(l){if(!glOK||!l)return;for(const s of l.sheets){if(s.tex)gl.dele
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
 const I=[1,0,0,1,0,0],Tm=(x,y)=>[1,0,0,1,x,y];
 const RS=(px,py,deg,sx=1,sy=1)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return mul(Tm(px,py),mul([c*sx,s*sx,-s*sy,c*sy,0,0],Tm(-px,-py)))};
-function skin(mesh,M){const{nv,p0,bi,bw,out,dep,bend}=mesh,tx=M.tx||0,ty=M.ty||0,bx=M.bx||0,by=M.by||0;
+function skin(mesh,M){const{nv,p0,bi,bw,out,dep,bend,off}=mesh,tx=M.tx||0,ty=M.ty||0,bx=M.bx||0,by=M.by||0,ba=(M.ba||0)*Math.PI/180,sr=(M.sr||0)*Math.PI/180;
  for(let v=0;v<nv;v++){let x=p0[v*2],y=p0[v*2+1];if(dep&&dep[v]){x+=dep[v]*tx;y+=dep[v]*ty} // the face slides over the head: it turns instead of only leaning
  let X=0,Y=0;
   for(let k=0;k<4;k++){const w=bw[v*4+k];if(!w)continue;const m=M[bi[v*4+k]];X+=w*(m[0]*x+m[2]*y+m[4]);Y+=w*(m[1]*x+m[3]*y+m[5])}
-  const bu=bend?bend[v]:0;out[v*2]=X+bx*bu;out[v*2+1]=Y+by*bu}
+  if(bend){const bu=bend[v];X+=bx*bu+off[v*3]*ba;Y+=by*bu+off[v*3+1]*ba+off[v*3+2]*sr}out[v*2]=X;out[v*2+1]=Y}
  return out}
 function renderGL(W,H,V,M){
  if(glc.width!==W||glc.height!==H){glc.width=W;glc.height=H}
@@ -824,7 +824,7 @@ function renderGL(W,H,V,M){
  }
 }
 function boneMatrices(p,sm,rest){
- const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0;M.bx=p.bx||0;M.by=p.by||0}
+ const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0;M.bx=p.bx||0;M.by=p.by||0;M.ba=p.ba||0;M.sr=p.sr||0}
  M[B_ROOT]=I;
  M[B_UP]=r.hip?RS(r.hip.x,r.hip.y,p.upR,p.upSx,p.upS):RS((bb.x0+bb.x1)/2,bb.y1,0,p.upSx,p.upS);
  const[nx,ny]=L8.neck;
@@ -836,7 +836,7 @@ function boneMatrices(p,sm,rest){
  L8.limbs.forEach(lb=>{const ang=limbAngles(lb,sm.beats,rest?0:(reduce?.4:1),sm.ed);
   const par=lb.kind==='arm'?M[B_UP]:(r.hip?M[B_ROOT]:M[B_UP]),lift=lb.kind==='arm'?mul(par,sh):par;
   M[lb.bone]=par;
-  if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));const z=ang[3]||1;M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1],z,z));if(lb.cut)M[lb.bone+3]=mul(M[lb.bone+2],RS(lb.cut.w[0],lb.cut.w[1],ang[2]||0))}
+  if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));const z=ang[3]||1;M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1],z,z));if(lb.fold){const f=foldPose(lb,sm.beats,rest?0:(reduce?.4:1),sm.ed);M[lb.bone+3]=mul(M[B_UP],mul(Tm(f[1]*L8.headR,f[2]*L8.headR),RS(lb.fold[0],lb.fold[1],f[0],f[3],f[3])))}if(lb.cut)M[lb.bone+3]=mul(M[lb.bone+2],RS(lb.cut.w[0],lb.cut.w[1],ang[2]||0))}
   else{M[lb.bone+1]=par;M[lb.bone+2]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]*.5+ang[1]))}});
  return M;
 }
@@ -1135,7 +1135,8 @@ function pose(sm,rest){ // everything the renderer needs for this instant
  const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100,br=S.breath/100*Math.sin(Math.PI*b/2)*amt;
  const b8=((b%8)+8)%8;
  const by=hy*.55,bx=hx*.45+S.sway/100*R*.08*sw*amt;hy*=.55;hx*=.55;
- return{v,hx,hy,hr,hs,bx,by,turn:(-hr/14-slide/(R*.13||1)*.4)*amt,pitch:(nod*.6*v+lean*.5)*amt,blink:rest?0:Math.max(0,1-Math.abs(b8-5.6)/.22),
+ const sY=S.sway/100,ba=((sY*5+.7)*Math.sin(PI*(b-.08))+S.bodyLean/50*1.5)*amt,sr=(sY*5+1)*Math.sin(PI*(b+.12))*amt;
+ return{v,hx,hy,hr,hs,bx,by,ba,sr,turn:(-hr/14-slide/(R*.13||1)*.4)*amt,pitch:(nod*.6*v+lean*.5)*amt,blink:rest?0:Math.max(0,1-Math.abs(b8-5.6)/.22),
   allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v)-S.jump/100*H*.06*Math.pow(Math.max(0,Math.sin(Math.PI*(b-Math.floor(b)))),1.4)*amt,
   allR:L8.r.hip?0:S.sway/100*2.2*sw*amt+S.bodyLean/50*3,
   upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2+S.bodyLean/50*4:0,upS:(1-B*.014*v)*(1+br*.008),upSx:1+br*.012,
@@ -1150,7 +1151,10 @@ function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1
  const E=x=>edEnv(x,.12,.42),e=E(b-lag),lo=1-e,j=Math.floor(b-lag),alt=((j%2)+2)%2===s?1:.72,g=LVM[lv]*amt*pw*alt;
  if(cut){const e2=E(b-lag-.12);return[cl(-out*(2.6*e-lo)*g,5),cl(dir*(8*e-5*lo)*g*(.6+S.armBend/100),lb.face?9:16),cl(dir*(4*e2-3*(1-e2))*g,8),1+.035*e*Math.min(1,g)]}
  return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
-function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
+// folded arms move as one piece over the chest: a slow tilt, and a dip that comes a touch after the head
+function foldPose(lb,b,amt,ed){const lv=lvl(lb.l.id),g=(ed?($('hands').checked?Math.max(1,LVM[lv]):0):LVM[lv])*amt*(.45+S.armSwing/70);if(ed){const q=sweep(b,.16),n=beatNod(b,.1);return[mixv(-4.5,3,q)*g+.8*n*g,mixv(.05,-.05,q)*g,(mixv(-.07,.03,q)+.075*n)*g,1+mixv(0,.02,q)*g]}
+ const e=edEnv(b-.1,.14,.42);return[3.2*Math.sin(Math.PI*(b-.15))*g,.03*Math.sin(Math.PI*(b-.15))*g,(.09*e-.03)*g,1]}
+function limbAngles(lb,b,amt,ed){if(lb.still)return[0,0]; // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
  const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;
  let a,c;
@@ -1527,7 +1531,7 @@ if(window.parent!==window)addEventListener('message',async e=>{const q=e.data;if
 
 // ---------- boot ----------
 (async()=>{
- try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv;if(s.ed){[$('et1').value,$('et2').value]=s.ed;$('aura').checked=s.ed[2];$('auraC').value=s.ed[3];$('green').checked=s.ed[4];$('hands').checked=s.ed[5]!==false;$('blink').checked=s.ed[6]!==false}}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv;if(s.ed){[$('et1').value,$('et2').value]=s.ed;$('aura').checked=s.ed[2]&&s.v>=4;$('auraC').value=s.ed[3];$('green').checked=s.ed[4];$('hands').checked=s.ed[5]!==false;$('blink').checked=s.ed[6]!==false}}}catch(e){}
  setSeg('fmt',segs.fmt,true);
  syncAdv();
  let sk='base';try{sk=localStorage.getItem('hb.skin')||sk}catch(e){}if(!SKINS.some(s=>s[0]===sk))sk='base';setSkin(sk,{lights:false});

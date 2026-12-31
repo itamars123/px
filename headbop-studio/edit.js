@@ -17,12 +17,12 @@ const SWK=[[0,0,0],[.3,.06,.45],[.65,.36,1],[1,.71,.85],[1.4,.95,.35],[1.75,1,0]
 function sweep(b,lag=0){const u=(((b-lag)%4)+4)%4;let i=0;while(i<SWK.length-2&&u>=SWK[i+1][0])i++;const[x0,y0,m0]=SWK[i],[x1,y1,m1]=SWK[i+1],h=x1-x0,q=(u-x0)/h;return(2*q**3-3*q*q+1)*y0+(q**3-2*q*q+q)*h*m0+(-2*q**3+3*q*q)*y1+(q**3-q*q)*h*m1}
 // down onto the beat, a softer way back up, a hint of lift before the next one
 const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return q<0?Math.exp(-((q/.2)**2)):Math.exp(-((q/.27)**2))-.12*Math.exp(-(((q-.46)/.12)**2))},mixv=(a,b,s)=>a+(b-a)*s;
-function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,front=dir>0,lag=front?0:.08,am=front?1:.7,s=sweep(b,lag+.06),sb=sweep(b,lag),nk=Math.min(1.5,S.nod/55),n=beatNod(b,lag)*nk,nh=beatNod(b,lag+.04)*nk,ti=(.4+S.tilt/50)*k;
- return{...p,v:Math.max(0,beatNod(b,lag)),bx:dir*mixv(.06,-.1,sb)*R*k*am,by:.092*n*R*k,hx:dir*mixv(.045,-.08,s)*R*k*am,hy:.058*nh*R*k,hr:dir*(mixv(2.2,-6,s)*am-.7*nh)*ti,hs:1,allY:0,allR:0,turn:dir*mixv(.32,-.36,s)*k,pitch:.5*nh*k,blink:reduce?0:Math.max(0,1-Math.abs(((b%8)+8)%8-3.6)/.26),upR:0,upS:1,upSx:1,shrug:0}}
+function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,front=dir>0,lag=front?0:.08,am=front?1:.7,s=sweep(b,lag+.06),sb=sweep(b,lag),sw0=sweep(b,lag-.08),s2=sweep(b,lag+.14),nk=Math.min(1.5,S.nod/55),n=beatNod(b,lag)*nk,nh=beatNod(b,lag+.04)*nk,ti=(.4+S.tilt/50)*k;
+ return{...p,v:Math.max(0,beatNod(b,lag)),rx:dir*mixv(.05,-.07,sw0)*k*am,ry:.07*n*k,rr:dir*mixv(.7,-.9,sw0)*k*am,ba:dir*(mixv(1.4,-1.8,sb)*am)*k,sr:dir*(mixv(-2.6,3,s2)+1.1*n)*k*am,bx:0,by:.05*n*R*k,hx:dir*mixv(.03,-.05,s)*R*k*am,hy:.05*nh*R*k,hr:dir*(mixv(1.2,-3.4,s)*am-.7*nh)*ti,hs:1,allY:0,allR:0,turn:dir*mixv(.32,-.36,s)*k,pitch:.5*nh*k,blink:reduce?0:Math.max(0,1-Math.abs(((b%8)+8)%8-3.6)/.26),upR:0,upS:1,upSx:1,shrug:0}}
 function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
-  const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.05-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
+  const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.14-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
-  const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s,py-e.cy*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),base));
+  const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s+p.rx*L8.headR*s,py-e.cy*s+p.ry*L8.headR*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),mul(base,RS(e.cx,l.bbox.y1,p.rr))));
   if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false));return[glc,p]}
   let y;[fgC,y]=fit2(fgC,W,H);y.setTransform(...V);l.sheets.forEach(s2=>y.drawImage(s2.canvas,0,0,l.w,l.h));return[fgC,p]}finally{L8=k8;cur=kc}}
 let eA=null,eB=null,eS=null,eM=null,eT=null;
@@ -52,13 +52,13 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
   const au=$('aura').checked,u=live?b:8,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
   if(au&&gl<1){bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6*(1-gl);bx.fillStyle='#07050c';bx.fillRect(0,0,W,H);bx.globalAlpha=1;bx.globalCompositeOperation='source-over'}
   x.globalAlpha=.4*vis;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
-  if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;big(x,soft(eA,W,H,'#ffffff',9),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}
+  if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;x.globalCompositeOperation='source-over';x.globalAlpha=1}
   two2=vis}
  const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165]);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);tint(fxx,W,H,src,Q.fig);
  if(two){const s=soft(eB,W,H,'#08040e',22);bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6;big(bx,s,W,H,-m*.03,m*.012);bx.globalAlpha=1;bx.globalCompositeOperation='source-over';x.globalAlpha=two2;x.drawImage(eA,0,0)}
  else{x.globalAlpha=.4;big(x,soft(eB,W,H,'#0a0612',26),W,H,0,m*.02)}
  x.globalAlpha=1;x.drawImage(eB,0,0);
- x.globalCompositeOperation='lighter';x.globalAlpha=(.4+.4*e)*Math.min(1.3,fxk);x.drawImage(edRim(W,H,eB,Q.rim,m,false),0,0);x.globalAlpha=1;
+ x.globalCompositeOperation='lighter';x.globalAlpha=(.2+.12*e)*Math.min(1.3,fxk);x.drawImage(edRim(W,H,eB,Q.rim,m,false),0,0);x.globalAlpha=1;
  if(Q.sun){const g=x.createLinearGradient(W,0,W*.35,H*.9);g.addColorStop(0,'#ffb84d');g.addColorStop(.25,'#ffb84d22');g.addColorStop(.5,'#ffb84d00');x.globalAlpha=(.13+.13*e)*Math.min(1.4,fxk);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;dots.slice(0,40).forEach(d=>{const y=1-frac(d.y+b*d.k/16);x.globalAlpha=.55*d.s;x.fillStyle='#ffe2a6';x.beginPath();x.arc(frac(d.x+.02*Math.sin(PI*(b/8+d.s*2)))*W,y*H,m*.0028*(.5+d.s),0,7);x.fill()});x.globalAlpha=1}
  x.globalCompositeOperation='source-over';if(st==='rain')edRain(x,W,H,b,true);
  const v=x.createRadialGradient(W/2,H*.45,m*.35,W/2,H*.47,Math.hypot(W,H)*.6);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000a6');x.fillStyle=v;x.fillRect(0,0,W,H);

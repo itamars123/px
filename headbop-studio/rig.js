@@ -4,7 +4,10 @@ function armGeom(lb){const[a,b,n]=lb.P,w=lb.l.wrist||[b[0]+(n[0]-b[0])*.72,b[1]+
 // which arms can be cut: three points, not lying across the other forearm
 function cuttable(limbs){const A=limbs.filter(l=>l.kind==='arm'&&l.inline&&l.P.length>2&&l.l.cut!==false&&l.l.on!==false||l.kind==='arm'&&l.inline&&l.l.found&&l.P.length>2);
  return A.filter(l=>{const g=armGeom(l);if(Math.hypot(g.w[0]-g.e[0],g.w[1]-g.e[1])<l.wB*.45)return false;return!A.some(o=>o!==l&&(segX(l.P[1],l.P[2],o.P[1],o.P[2])||Math.min(seg(o.P[1],o.P[2],...l.P[2]).d,seg(l.P[1],l.P[2],...o.P[2]).d)<l.wB*.35))})}
-// grows the arm and the body towards each other; they meet on the ink lines
+// arms folded over each other are cut as one piece
+function crossed(limbs){const A=limbs.filter(l=>l.kind==='arm'&&l.inline&&l.P.length>2&&l.l.cut!==false&&(l.l.found||l.l.on!==false));if(A.length<2)return null;const[l,o]=A;
+ return segX(l.P[1],l.P[2],o.P[1],o.P[2])||Math.min(seg(o.P[1],o.P[2],...l.P[2]).d,seg(l.P[1],l.P[2],...o.P[2]).d)<l.wB*.6?[l,o]:null}
+// grows the arm and the body towards each other; they meet on the ink lines. Each side remembers its colour across a line, so a finger stays with its hand
 function armMasks(base,W,H,k,list){
  const w=W/k,h=H/k,q=Math.min(1,460/Math.max(w,h)),gw=Math.max(8,Math.round(w*q)),gh=Math.max(8,Math.round(h*q)),n=gw*gh,s=W/gw,C=new Float32Array(n*3),al=new Float32Array(n),ink=new Float32Array(n);
  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let r=0,g=0,b=0,a=0,m=0,lo=1;const x1=Math.min(W,Math.ceil((x+1)*s)),y1=Math.min(H,Math.ceil((y+1)*H/gh));for(let yy=Math.floor(y*H/gh);yy<y1;yy++)for(let xx=Math.floor(x*s);xx<x1;xx++){const i=(yy*W+xx)*4,A=base[i+3]/255;r+=base[i]*A;g+=base[i+1]*A;b+=base[i+2]*A;a+=A;m++;if(A>.5){const l=(base[i]*.3+base[i+1]*.59+base[i+2]*.11)/255;if(l<lo)lo=l}}
@@ -12,15 +15,22 @@ function armMasks(base,W,H,k,list){
  const lum=i=>C[i*3]*.3+C[i*3+1]*.59+C[i*3+2]*.11,R=5,loc=new Float32Array(n);
  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let t=0,c=0;for(let b=-R;b<=R;b+=2)for(let a=-R;a<=R;a+=2){const X=x+a,Y=y+b;if(X<0||Y<0||X>=gw||Y>=gh)continue;const j=Y*gw+X;if(al[j]>.5){t+=lum(j);c++}}loc[y*gw+x]=c?t/c:0}
  for(let i=0;i<n;i++)ink[i]=Math.max(0,Math.min(1,(loc[i]-ink[i])/(.12+loc[i]*.6)));
- return list.map(lb=>{const g=armGeom(lb),lab=new Int8Array(n),D=new Float32Array(n).fill(1e9),bk=[],push=(i,d,l)=>{if(d>=D[i])return;D[i]=d;lab[i]=l;(bk[d|0]=bk[d|0]||[]).push(i)};
-  const rE=lb.wB*.62,rH=Math.max(lb.wB*.72,g.hl*1.05),core=lb.wB*.13;
-  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;if(al[i]<.12)continue;const X=(x+.5)/q,Y=(y+.5)/q,z=seg(g.e,g.tip,X,Y),z2=seg(g.e,g.n,X,Y),c=Math.max(0,Math.min(1,z.t));
-   if(z2.t>.06&&z2.d<core)push(i,0,1);else if(z.d>rE+(rH-rE)*sstep(.45,.8,c)||z.t<-.04)push(i,0,2)}
-  for(let d=0;d<bk.length;d++){const B=bk[d];if(!B)continue;for(let m=0;m<B.length;m++){const i=B[m];if((D[i]|0)!==d)continue;const x=i%gw;for(const j of[x?i-1:-1,x<gw-1?i+1:-1,i-gw,i+gw]){if(j<0||j>=n||al[j]<.12)continue;const cd=Math.abs(C[i*3]-C[j*3])+Math.abs(C[i*3+1]-C[j*3+1])+Math.abs(C[i*3+2]-C[j*3+2]);push(j,D[i]+1+16*ink[j]+14*cd,lab[i])}}}
+ return list.map(it=>{const pair=Array.isArray(it)?it:null,lb=pair?pair[0]:it,g=armGeom(lb),gs=pair?pair.map(armGeom):[g],lab=new Int8Array(n),ref=new Int32Array(n),Nr=new Uint8Array(n),D=new Float32Array(n).fill(1e9),bk=[],push=(i,d,l,rf=i)=>{if(d>=D[i])return;D[i]=d;lab[i]=l;ref[i]=ink[i]>.3?rf:i;(bk[d|0]=bk[d|0]||[]).push(i)};
+  const rE=lb.wB*.62,rH=Math.max(lb.wB*(pair?1.25:.95),g.hl*1.3),core=lb.wB*.13;
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const i=y*gw+x;if(al[i]<.12)continue;const X=(x+.5)/q,Y=(y+.5)/q;let arm=false,near=false;for(const g of gs){const z=seg(g.e,g.tip,X,Y),z2=seg(g.e,g.n,X,Y),c=Math.max(0,Math.min(1,z.t));if(z2.t>.06&&z2.d<core)arm=true;if(!(z.d>rE+(rH-rE)*sstep(.45,.8,c)||z.t<-.04))near=true}
+   // folded arms: the outer side of each upper arm stays with the body
+   if(pair&&!arm)for(const l of pair){const s=seg(l.P[0],l.P[1],X,Y),o=(X-(l.P[0][0]+(l.P[1][0]-l.P[0][0])*Math.max(0,Math.min(1,s.t))))*(l.side==='R'?1:-1);if(s.t<.82&&o>lb.wB*.27)near=false}
+   if(near)Nr[i]=1;if(arm)push(i,0,1);else if(!near)push(i,0,2)}
+  for(let d=0;d<bk.length;d++){const B=bk[d];if(!B)continue;for(let m=0;m<B.length;m++){const i=B[m];if((D[i]|0)!==d)continue;const x=i%gw;for(const j of[x?i-1:-1,x<gw-1?i+1:-1,i-gw,i+gw]){if(j<0||j>=n||al[j]<.12)continue;const r=ref[i],cd=ink[j]>.3?0:Math.abs(C[r*3]-C[j*3])+Math.abs(C[r*3+1]-C[j*3+1])+Math.abs(C[r*3+2]-C[j*3+2]);push(j,D[i]+1+16*ink[j]+24*cd,lab[i],r)}}}
+  // a small patch of one colour (a hand, with ink lines between its fingers) is never split: it goes where most of it is
+  {let cap=0;for(let i=0;i<n;i++)cap+=Nr[i];const seen=new Uint8Array(n);for(let s0=0;s0<n;s0++){if(seen[s0]||!Nr[s0]||ink[s0]>.3||al[s0]<.5||lab[s0]!==1)continue;const Q=[s0],sr=s0;seen[s0]=1;let a1=0,big=false;
+    for(let m=0;m<Q.length;m++){const i=Q[m],x=i%gw,y=i/gw|0;if(lab[i]===1)a1++;if(Q.length>cap*.22){big=true}
+     for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=gw||Y>=gh)continue;const j=Y*gw+X;if(seen[j]||ink[j]>.3||al[j]<.5)continue;if(Math.abs(C[j*3]-C[i*3])+Math.abs(C[j*3+1]-C[i*3+1])+Math.abs(C[j*3+2]-C[i*3+2])>.14||Math.abs(C[j*3]-C[sr*3])+Math.abs(C[j*3+1]-C[sr*3+1])+Math.abs(C[j*3+2]-C[sr*3+2])>.34)continue;seen[j]=1;Q.push(j)}}
+    if(big||Q.length<10||a1===Q.length)continue;const l=a1>Q.length*.4?1:2;for(const i of Q)for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const j=i+b*gw+a;if(j>=0&&j<n&&(j===i||(a*a+b*b<6&&ink[j]>.3)))lab[j]=l}}}
   // full-size mask: smooth the small one, sharpen its edge, and let it melt into the sleeve at the elbow
   let M=new Float32Array(n);for(let i=0;i<n;i++)M[i]=lab[i]===1?1:0;for(let it=0;it<2;it++){const E=new Float32Array(n);for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){let t=0,c=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=gw||Y>=gh)continue;const j=Y*gw+X;if(al[j]<.12&&lab[j]!==1){continue}t+=M[j];c++}E[y*gw+x]=c?t/c:0}M=E}
   const O=new Float32Array(W*H),hole=new Float32Array(W*H);let on=0;const LL=Math.hypot(g.n[0]-g.e[0],g.n[1]-g.e[1]);
-  for(let y=0;y<H;y++){const fy=Math.max(0,Math.min(gh-1.001,(y+.5)*gh/H-.5)),y0=fy|0,ty=fy-y0;for(let x=0;x<W;x++){const i=y*W+x;if(base[i*4+3]<3)continue;const fx=Math.max(0,Math.min(gw-1.001,(x+.5)*gw/W-.5)),x0=fx|0,tx=fx-x0,j=y0*gw+x0,v=(M[j]*(1-tx)+M[j+1]*tx)*(1-ty)+(M[j+gw]*(1-tx)+M[j+gw+1]*tx)*ty;if(v<.1)continue;const X=x/k,Y=y/k,t=((X-g.e[0])*(g.n[0]-g.e[0])+(Y-g.e[1])*(g.n[1]-g.e[1]))/LL/lb.wB,m=sstep(.32,.62,v);O[i]=m*sstep(-.08,.14,t);hole[i]=sstep(.1,.4,v)*sstep(.2,.34,t);on++}}
+  for(let y=0;y<H;y++){const fy=Math.max(0,Math.min(gh-1.001,(y+.5)*gh/H-.5)),y0=fy|0,ty=fy-y0;for(let x=0;x<W;x++){const i=y*W+x;if(base[i*4+3]<3)continue;const fx=Math.max(0,Math.min(gw-1.001,(x+.5)*gw/W-.5)),x0=fx|0,tx=fx-x0,j=y0*gw+x0,v=(M[j]*(1-tx)+M[j+1]*tx)*(1-ty)+(M[j+gw]*(1-tx)+M[j+gw+1]*tx)*ty;if(v<.1)continue;const X=x/k,Y=y/k,t=((X-g.e[0])*(g.n[0]-g.e[0])+(Y-g.e[1])*(g.n[1]-g.e[1]))/LL/lb.wB,m=sstep(.32,.62,v);if(pair){const dE=Math.min(...gs.map(z=>Math.hypot(X-z.e[0],Y-z.e[1])))/lb.wB;O[i]=m*sstep(.3,.62,dE);hole[i]=sstep(.1,.4,v)*sstep(.62,.8,dE)}else{O[i]=m*sstep(-.08,.14,t);hole[i]=sstep(.1,.4,v)*sstep(.2,.34,t)};on++}}
   return{O,hole,on,g}})}
 // Paints a hole with pieces of the same picture (and of its mirror image): patches that fit the edge are found coarse to fine and copied at full size.
 function paintBehind(data,W,H,hole){
