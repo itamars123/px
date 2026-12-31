@@ -80,3 +80,13 @@ function refineEyes(c,E){const[a,b]=E,dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<12)re
   out.push({cu,cv,hw,hh})}
  const[m,n]=out,ra=Math.max(m.hw/n.hw,n.hw/m.hw,m.hh/n.hh/1.15,n.hh/m.hh/1.15);if(ra>1.5||Math.max(m.hw/n.hw,n.hw/m.hw)>1.35||Math.abs(m.cv-n.cv)>12||m.hw<6||n.hw<6)return null;
  return out.map(e=>{const[X,Y]=P(e.cu,e.cv);return{x:(X-W/2)/q+mx,y:(Y-H*.42)/q+my,rx:e.hw/q,ry:e.hh/q}})}
+// cleans the pale line a cut-out leaves: edge pixels that are lighter than the figure just inside them take the inner colour
+function defringe(d,W,H,r){const N=W*H,L=new Uint8Array(N);let cur=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(d[i*4+3]<8)continue;if((x&&d[i*4-1]<128)||(x<W-1&&d[i*4+7]<128)||(y&&d[(i-W)*4+3]<128)||(y<H-1&&d[(i+W)*4+3]<128)||d[i*4+3]<200){L[i]=1;cur.push(i)}}
+ if(cur.length>N*.2)return;const rings=[cur];for(let s=2;s<=r;s++){const nx=[];for(const i of cur){const x=i%W;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<N&&!L[j]&&d[j*4+3]>=200){L[j]=s;nx.push(j)}}rings.push(cur=nx)}
+ for(let s=r;s>=1;s--)for(const i of rings[s-1]){const x=i%W,y=i/W|0;let R=0,G=0,B=0,n=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;if(d[j*4+3]<8||(L[j]&&L[j]<=s))continue;R+=d[j*4];G+=d[j*4+1];B+=d[j*4+2];n++}
+  if(!n)continue;R/=n;G/=n;B/=n;const a=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11,b2=R*.3+G*.59+B*.11,k=sstep(4,26,a-b2)*(d[i*4+3]<250?1:.9);if(k>0){d[i*4]+=(R-d[i*4])*k;d[i*4+1]+=(G-d[i*4+1])*k;d[i*4+2]+=(B-d[i*4+2])*k}}
+ for(const i of rings[0])if(d[i*4+3]<235)d[i*4+3]*=.72}
+// removes crumbs: bits of a layer that touch nothing big
+function noCrumbs(d,W,H,min){const q=3,w=Math.ceil(W/q),h=Math.ceil(H/q),G=new Uint8Array(w*h),S=new Uint8Array(w*h);let all=0;for(let y=0;y<H;y+=1)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40)G[(y/q|0)*w+(x/q|0)]=1;for(const v of G)all+=v;
+ for(let s=0;s<G.length;s++){if(!G[s]||S[s])continue;const Q=[s];S[s]=1;for(let m=0;m<Q.length;m++){const i=Q[m],x=i%w;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<G.length&&G[j]&&!S[j]){S[j]=1;Q.push(j)}}
+  if(Q.length<all*min)for(const i of Q){const x0=(i%w)*q,y0=(i/w|0)*q;for(let y=y0;y<Math.min(H,y0+q);y++)for(let x=x0;x<Math.min(W,x0+q);x++)d[(y*W+x)*4+3]=0}}}

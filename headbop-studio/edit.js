@@ -19,14 +19,13 @@ function sweep(b,lag=0){const u=(((b-lag)%4)+4)%4;let i=0;while(i<SWK.length-2&&
 const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return q<0?Math.exp(-((q/.2)**2)):Math.exp(-((q/.27)**2))-.12*Math.exp(-(((q-.46)/.12)**2))},mixv=(a,b,s)=>a+(b-a)*s;
 function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,front=dir>0,lag=front?0:.08,am=front?1:.7,s=sweep(b,lag+.06),sb=sweep(b,lag),sw0=sweep(b,lag-.08),s2=sweep(b,lag+.14),nk=Math.min(1.5,S.nod/55),n=beatNod(b,lag)*nk,nh=beatNod(b,lag+.04)*nk,ti=(.4+S.tilt/50)*k;
  return{...p,v:Math.max(0,beatNod(b,lag)),rx:dir*mixv(.05,-.07,sw0)*k*am,ry:.07*n*k,rr:dir*mixv(.7,-.9,sw0)*k*am,ba:dir*(mixv(1.4,-1.8,sb)*am)*k,sr:dir*(mixv(-2.6,3,s2)+1.1*n)*k*am,bx:0,by:.05*n*R*k,hx:dir*mixv(.03,-.05,s)*R*k*am,hy:.05*nh*R*k,hr:dir*(mixv(1.2,-3.4,s)*am-.7*nh)*ti,hs:1,allY:0,allR:0,turn:dir*mixv(.32,-.36,s)*k,pitch:.5*nh*k,blink:reduce?0:Math.max(0,1-Math.abs(((b%8)+8)%8-3.6)/.26),upR:0,upS:1,upSx:1,shrug:0}}
-function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
+function edFigure(W,H,l,ch,sm,b,dir,cam,place,ti){const k8=L8,kc=cur;L8=l;cur=ch;try{
   const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.14-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
   const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s+p.rx*L8.headR*s,py-e.cy*s+p.ry*L8.headR*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),mul(base,RS(e.cx,l.bbox.y1,p.rr))));
-  if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false));return[glc,p]}
+  if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false),ti);return[glc,p]}
   let y;[fgC,y]=fit2(fgC,W,H);y.setTransform(...V);l.sheets.forEach(s2=>y.drawImage(s2.canvas,0,0,l.w,l.h));return[fgC,p]}finally{L8=k8;cur=kc}}
 let eA=null,eB=null,eS=null,eM=null,eT=null;
-const tint=(x,W,H,src,c)=>{x.globalCompositeOperation='multiply';x.fillStyle=c;x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-in';x.drawImage(src,0,0,W,H);x.globalCompositeOperation='source-over'};
 // a soft coloured copy of a shape: shrink it, colour it, let the browser smooth it back up (works in every browser)
 function soft(src,W,H,c,div){const w=Math.max(4,Math.round(W/div)),h=Math.max(4,Math.round(H/div));let a,b2;[eS,a]=fit2(eS,w*2,h*2);a.drawImage(src,0,0,w*2,h*2);[eM,b2]=fit2(eM,w,h);b2.drawImage(eS,0,0,w,h);if(c){b2.globalCompositeOperation='source-in';b2.fillStyle=c;b2.fillRect(0,0,w,h);b2.globalCompositeOperation='source-over'}return eM}
 const big=(x,s,W,H,dx=0,dy=0)=>{x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,dx,dy,W,H)};
@@ -47,19 +46,20 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
  if(im){const iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight,s=Math.max(W/iw,H/ih)*1.03;x.save();x.translate(W/2+c6[2],H/2+c6[3]);x.rotate(c6[1]*PI/180);x.scale(c6[0]*s,c6[0]*s);x.imageSmoothingQuality='high';x.drawImage(im,-iw/2,-ih/2);x.restore();to=(u,v)=>[W/2+c6[2]+(u-.5)*iw*s*c6[0],H/2+c6[3]+(v-.5)*ih*s*c6[0]]}
  const lamp=Q.sun||Q.lamp;if(lamp){const[a,c]=to(...lamp);x.globalCompositeOperation='lighter';glow(x,a,c,m*(Q.sun?.5:.22)*(1+.12*e),Q.sun?'#ff9a2e':'#ffb347',(Q.sun?.34:.3)*(.7+.5*e*fxk));if(Q.sun)glow(x,a,c,m*.16*(1+.2*e),'#fff3c4',.6);x.globalCompositeOperation='source-over'}
  if(st==='rain'){const bolt=n%8===0?Math.exp(-f/.34):0;if(bolt>.02&&amt===1){x.globalAlpha=.32*bolt*Math.min(1.4,fxk);x.fillStyle='#dcd6ff';x.fillRect(0,0,W,H);x.globalAlpha=1}edRain(x,W,H,b,false)}
+ if(Q.sun){x.globalCompositeOperation='lighter';dots.slice(0,40).forEach(d=>{const y=1-frac(d.y+b*d.k/16);x.globalAlpha=.55*d.s;x.fillStyle='#ffe2a6';x.beginPath();x.arc(frac(d.x+.02*Math.sin(PI*(b/8+d.s*2)))*W,y*H,m*.0028*(.5+d.s),0,7);x.fill()});x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  const tall=H>W*1.2,y0=tall?.44:.45,two=!!ED.bl;let bx,two2=1;
- if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155]);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);tint(bx,W,H,src,Q.far);
+ if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155],Q.far);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);
   const au=$('aura').checked,u=live?b:8,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
   if(au&&gl<1){bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6*(1-gl);bx.fillStyle='#07050c';bx.fillRect(0,0,W,H);bx.globalAlpha=1;bx.globalCompositeOperation='source-over'}
   x.globalAlpha=.4*vis;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
   if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;x.globalCompositeOperation='source-over';x.globalAlpha=1}
   two2=vis}
- const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165]);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);tint(fxx,W,H,src,Q.fig);
+ const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165],Q.fig);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);
  if(two){const s=soft(eB,W,H,'#08040e',22);bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6;big(bx,s,W,H,-m*.03,m*.012);bx.globalAlpha=1;bx.globalCompositeOperation='source-over';x.globalAlpha=two2;x.drawImage(eA,0,0)}
  else{x.globalAlpha=.4;big(x,soft(eB,W,H,'#0a0612',26),W,H,0,m*.02)}
  x.globalAlpha=1;x.drawImage(eB,0,0);
  x.globalCompositeOperation='lighter';x.globalAlpha=(.2+.12*e)*Math.min(1.3,fxk);x.drawImage(edRim(W,H,eB,Q.rim,m,false),0,0);x.globalAlpha=1;
- if(Q.sun){const g=x.createLinearGradient(W,0,W*.35,H*.9);g.addColorStop(0,'#ffb84d');g.addColorStop(.25,'#ffb84d22');g.addColorStop(.5,'#ffb84d00');x.globalAlpha=(.13+.13*e)*Math.min(1.4,fxk);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;dots.slice(0,40).forEach(d=>{const y=1-frac(d.y+b*d.k/16);x.globalAlpha=.55*d.s;x.fillStyle='#ffe2a6';x.beginPath();x.arc(frac(d.x+.02*Math.sin(PI*(b/8+d.s*2)))*W,y*H,m*.0028*(.5+d.s),0,7);x.fill()});x.globalAlpha=1}
+ if(Q.sun){const g=x.createLinearGradient(W,0,W*.35,H*.9);g.addColorStop(0,'#ffb84d');g.addColorStop(.25,'#ffb84d22');g.addColorStop(.5,'#ffb84d00');x.globalAlpha=(.13+.13*e)*Math.min(1.4,fxk);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalAlpha=1}
  x.globalCompositeOperation='source-over';if(st==='rain')edRain(x,W,H,b,true);
  const v=x.createRadialGradient(W/2,H*.45,m*.35,W/2,H*.47,Math.hypot(W,H)*.6);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000a6');x.fillStyle=v;x.fillRect(0,0,W,H);
  {let y;[eT,y]=fit2(eT,W,H);y.drawImage(x.canvas,0,0,W,H);x.globalCompositeOperation='screen';x.globalAlpha=.14+.08*e;big(x,soft(eT,W,H,null,24),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}

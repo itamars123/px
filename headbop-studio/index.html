@@ -767,6 +767,16 @@ function refineEyes(c,E){const[a,b]=E,dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<12)re
   out.push({cu,cv,hw,hh})}
  const[m,n]=out,ra=Math.max(m.hw/n.hw,n.hw/m.hw,m.hh/n.hh/1.15,n.hh/m.hh/1.15);if(ra>1.5||Math.max(m.hw/n.hw,n.hw/m.hw)>1.35||Math.abs(m.cv-n.cv)>12||m.hw<6||n.hw<6)return null;
  return out.map(e=>{const[X,Y]=P(e.cu,e.cv);return{x:(X-W/2)/q+mx,y:(Y-H*.42)/q+my,rx:e.hw/q,ry:e.hh/q}})}
+// cleans the pale line a cut-out leaves: edge pixels that are lighter than the figure just inside them take the inner colour
+function defringe(d,W,H,r){const N=W*H,L=new Uint8Array(N);let cur=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(d[i*4+3]<8)continue;if((x&&d[i*4-1]<128)||(x<W-1&&d[i*4+7]<128)||(y&&d[(i-W)*4+3]<128)||(y<H-1&&d[(i+W)*4+3]<128)||d[i*4+3]<200){L[i]=1;cur.push(i)}}
+ if(cur.length>N*.2)return;const rings=[cur];for(let s=2;s<=r;s++){const nx=[];for(const i of cur){const x=i%W;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<N&&!L[j]&&d[j*4+3]>=200){L[j]=s;nx.push(j)}}rings.push(cur=nx)}
+ for(let s=r;s>=1;s--)for(const i of rings[s-1]){const x=i%W,y=i/W|0;let R=0,G=0,B=0,n=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){const X=x+a,Y=y+b;if(X<0||Y<0||X>=W||Y>=H)continue;const j=Y*W+X;if(d[j*4+3]<8||(L[j]&&L[j]<=s))continue;R+=d[j*4];G+=d[j*4+1];B+=d[j*4+2];n++}
+  if(!n)continue;R/=n;G/=n;B/=n;const a=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11,b2=R*.3+G*.59+B*.11,k=sstep(4,26,a-b2)*(d[i*4+3]<250?1:.9);if(k>0){d[i*4]+=(R-d[i*4])*k;d[i*4+1]+=(G-d[i*4+1])*k;d[i*4+2]+=(B-d[i*4+2])*k}}
+ for(const i of rings[0])if(d[i*4+3]<235)d[i*4+3]*=.72}
+// removes crumbs: bits of a layer that touch nothing big
+function noCrumbs(d,W,H,min){const q=3,w=Math.ceil(W/q),h=Math.ceil(H/q),G=new Uint8Array(w*h),S=new Uint8Array(w*h);let all=0;for(let y=0;y<H;y+=1)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>40)G[(y/q|0)*w+(x/q|0)]=1;for(const v of G)all+=v;
+ for(let s=0;s<G.length;s++){if(!G[s]||S[s])continue;const Q=[s];S[s]=1;for(let m=0;m<Q.length;m++){const i=Q[m],x=i%w;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<G.length&&G[j]&&!S[j]){S[j]=1;Q.push(j)}}
+  if(Q.length<all*min)for(const i of Q){const x0=(i%w)*q,y0=(i/w|0)*q;for(let y=y0;y<Math.min(H,y0+q);y++)for(let x=x0;x<Math.min(W,x0+q);x++)d[(y*W+x)*4+3]=0}}}
 
 async function build(ch){
  const img=await loadImg(ch.src),w=img.naturalWidth,h=img.naturalHeight;
@@ -778,6 +788,7 @@ async function build(ch){
  let border=[base[0],base[1],base[2]];
  if(bgc.mode==='remove')border=removeBg(base,W,H,bgc.tol,bgc.clean,bgc.holes!==false)||border;
  if(bgc.mode==='remove'&&bgc.cut){const m=raster(W,H,k,{adds:bgc.cut},0);for(let i=0;i<N;i++)if(m[i]>.5&&base[i*4]+base[i*4+1]+base[i*4+2]<bgc.cutLum*3)base[i*4+3]=0}
+ if(!keep&&ch.custom)defringe(base,W,H,Math.max(2,Math.round(2.4*k)));
  if(k>1.15)sharpen(base,W,H,Math.round(k),.55);
  let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let xx=0;xx<W;xx+=2)if(base[(y*W+xx)*4+3]>60){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
  if(x1<=x0){x0=0;y0=0;x1=W;y1=H}
@@ -812,8 +823,8 @@ async function build(ch){
  for(let i=0;i<N;i++)if(owner[i]>=0&&!fill[i])bodyData[i*4+3]=0;
  // arms found in the picture: cut out the forearm and hand, then paint the body behind them
  const cuts=cuttable(limbs),fold=cuts.length?null:crossed(limbs);if(fold)cuts.push(fold[0]);if(cuts.length&&!window.__nocut){const E=r.head.ellipse,ms=armMasks(base,W,H,k,fold?[fold]:cuts),hole=new Float32Array(N);
-  cuts.forEach((lb,i)=>{const m=ms[i];if(m.on<40)return;if(fold){fold.forEach(l=>l.still=true);const[a,b]=fold;lb.fold=[(a.P[1][0]+b.P[1][0])/2,(a.P[1][1]+b.P[1][1])/2];lb.foldG=m.g}else lb.cut=m.g;lb.tex2=layer(base,W,H,m.O);lb.mask=m.O;let over=0;for(let y=0;y<H;y+=3)for(let q=0;q<W;q+=3){const j=y*W+q;if(m.hole[j]>hole[j])hole[j]=m.hole[j];if(E&&m.O[j]>.5&&((q/k-E.cx)/E.rx)**2+((y/k-E.cy)/E.ry)**2<.8)over++}lb.face=over>40;for(let j=0;j<N;j++)if(m.hole[j]>hole[j])hole[j]=m.hole[j]});
-  paintBehind(bodyData,W,H,hole)}
+  cuts.forEach((lb,i)=>{const m=ms[i];if(m.on<40)return;if(fold){fold.forEach(l=>l.still=true);const[a,b]=fold;lb.fold=[(a.P[1][0]+b.P[1][0])/2,(a.P[1][1]+b.P[1][1])/2];lb.foldG=m.g}else lb.cut=m.g;{const cp=new Uint8ClampedArray(base);for(let j=0;j<N;j++)cp[j*4+3]*=m.O[j];noCrumbs(cp,W,H,.05);for(let j=0;j<N;j++)if(!cp[j*4+3])m.O[j]=0;lb.tex2=layer(cp,W,H,null)}lb.mask=m.O;let over=0;for(let y=0;y<H;y+=3)for(let q=0;q<W;q+=3){const j=y*W+q;if(m.hole[j]>hole[j])hole[j]=m.hole[j];if(E&&m.O[j]>.5&&((q/k-E.cx)/E.rx)**2+((y/k-E.cy)/E.ry)**2<.8)over++}lb.face=over>40;for(let j=0;j<N;j++)if(m.hole[j]>hole[j])hole[j]=m.hole[j]});
+  paintBehind(bodyData,W,H,hole);noCrumbs(bodyData,W,H,.004)}
  const mainCanvas=layer(bodyData,W,H,null);
  // soft weight maps at picture resolution
  const headW=raster(w,h,1,{adds:[headPts],subs},r.head.wf??Math.max(2,R*.18));
@@ -855,6 +866,7 @@ async function build(ch){
  // how much each point goes along with the head: all of it from the neck up, none at the waist. A cut-out arm goes along as one piece, like its elbow.
  const y2=hip?hip.y+hip.f*2:y1,yn=Np[1]+R*.15,fol=y=>{const q=Math.max(0,Math.min(1,(y2-y)/Math.max(R*.6,y2-yn)));return q*(1.6-.6*q)};
  if(!keep)for(const s of sheets){const m=s.mesh;m.bend=new Float32Array(m.nv);m.off=new Float32Array(m.nv*3);for(let v=0;v<m.nv;v++){const x=s.at?s.at[0]:m.p0[v*2],y=s.at?s.at[1]:m.p0[v*2+1],q=m.bend[v]=fol(y),ro=sstep(yn-R*.35,yn+R*.3,y)*Math.min(1,q*1.6)*(1-sstep(yn+R*1.2,Math.max(yn+R*1.6,y2),y));m.off[v*3]=(y2-y)*q;m.off[v*3+1]=(x-Np[0])*q;m.off[v*3+2]=(x-Np[0])*ro}}
+ {const m=main.mesh,e=r.head.ellipse;m.hair=new Float32Array(m.nv*2);if(e&&!keep)for(let v=0;v<m.nv;v++){const x=m.p0[v*2],y=m.p0[v*2+1],hh=at(hairW,x,y)*at(headW,x,y),d2=Math.hypot((x-e.cx)/e.rx,(y-e.cy)/e.ry),side=sstep(.8,1.15,d2)*(1-sstep(yn,yn+R*.9,y))*(1-sstep(e.cy+e.ry*.7,e.cy+e.ry*1.1,y))*sstep(.6,.95,Math.abs(x-e.cx)/e.rx);m.hair[v*2]=Math.max(hh*sstep(.55,1.15,d2),side*.8);m.hair[v*2+1]=(x-e.cx)/R*1.7+(y-e.cy)/R*2.3}}
  const aMap=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)aMap[yy*w+xx]=base[(Math.min(H-1,Math.round(yy*k))*W+Math.min(W-1,Math.round(xx*k)))*4+3];
  limbs.forEach(lb=>{let on=0,n=0;for(let s=0;s<lb.P.length-1;s++)for(let q=0;q<=12;q++){const a=lb.P[s],c=lb.P[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/12),yy=Math.round(a[1]+(c[1]-a[1])*q/12);n++;if(xx>=0&&yy>=0&&xx<w&&yy<h&&aMap[yy*w+xx]>100)on++}lb.cover=n?on/n:1});
  return{w,h,k,sheets,main,limbs,aMap,bbox:{x0,y0,x1,y1},hb,headR:R,border,keep,r,neck:r.neck,hairPivot:r.hair?.pivot||r._hairPivot};
@@ -866,12 +878,12 @@ const glc=canvasOf(2,2);let gl=null,glProg=null,glOK=false;
  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
  glProg=gl.createProgram();
  gl.attachShader(glProg,sh(gl.VERTEX_SHADER,'attribute vec2 a_p;attribute vec2 a_uv;uniform vec4 u_m;uniform vec2 u_o;varying vec2 v_uv;void main(){v_uv=a_uv;gl_Position=vec4(u_m.x*a_p.x+u_m.z*a_p.y+u_o.x,u_m.y*a_p.x+u_m.w*a_p.y+u_o.y,0.0,1.0);}'));
- gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D u_t;uniform vec4 u_e0,u_e1;uniform vec4 u_ez;uniform float u_bl,u_sh;varying vec2 v_uv;'+
+ gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D u_t;uniform vec4 u_e0,u_e1;uniform vec4 u_ez;uniform float u_bl,u_sh;uniform vec3 u_ti;varying vec2 v_uv;'+
  // squeezes an eye shut towards its lower lid; the skin around it stretches to follow
  'vec2 lid(vec2 p,vec4 e){vec2 d=p-e.xy,q=vec2(d.x*u_ez.z+d.y*u_ez.w,-d.x*u_ez.w+d.y*u_ez.z)/e.zw;if(abs(q.x)>=1.||abs(q.y)>=1.)return p;float w=1.-smoothstep(.72,1.,abs(q.x)),c=mix(1.,.24,u_bl*w),y0=.2,y=q.y-y0,h=y<0.?.52+y0:.52-y0,m=y<0.?1.+y0:1.-y0,a=abs(y),s=a<h*c?a/c:h+(a-h*c)*(m-h)/(m-h*c);q.y=y0+sign(y)*s;q*=e.zw;return e.xy+vec2(q.x*u_ez.z-q.y*u_ez.w,q.x*u_ez.w+q.y*u_ez.z);}'+
- 'float lash(vec2 p,vec4 e){vec2 d=p-e.xy,q=vec2(d.x*u_ez.z+d.y*u_ez.w,-d.x*u_ez.w+d.y*u_ez.z)/e.zw;float x=q.x/.74;return (1.-smoothstep(.75,1.,abs(x)))*(1.-smoothstep(.045,.13,abs(q.y-.2-.13*(1.-x*x))))*smoothstep(.55,1.,u_bl);}void main(){float ln=0.;vec2 u=v_uv;if(u_bl>.01){vec2 p=u*u_ez.xy;ln=max(lash(p,u_e0),lash(p,u_e1));p=lid(p,u_e0);p=lid(p,u_e1);u=p/u_ez.xy;}if(u_sh>0.)gl_FragColor=vec4(0.,0.,0.,texture2D(u_t,u,4.).a*u_sh);else{vec4 c=texture2D(u_t,u);gl_FragColor=vec4(c.rgb*(1.-.82*ln),c.a);}}'));
+ 'float lash(vec2 p,vec4 e){vec2 d=p-e.xy,q=vec2(d.x*u_ez.z+d.y*u_ez.w,-d.x*u_ez.w+d.y*u_ez.z)/e.zw;float x=q.x/.74;return (1.-smoothstep(.75,1.,abs(x)))*(1.-smoothstep(.045,.13,abs(q.y-.2-.13*(1.-x*x))))*smoothstep(.55,1.,u_bl);}void main(){float ln=0.;vec2 u=v_uv;if(u_bl>.01){vec2 p=u*u_ez.xy;ln=max(lash(p,u_e0),lash(p,u_e1));p=lid(p,u_e0);p=lid(p,u_e1);u=p/u_ez.xy;}if(u_sh>0.)gl_FragColor=vec4(0.,0.,0.,texture2D(u_t,u,4.).a*u_sh);else{vec4 c=texture2D(u_t,u);gl_FragColor=vec4(c.rgb*(1.-.82*ln)*u_ti,c.a);}}'));
  gl.linkProgram(glProg);if(!gl.getProgramParameter(glProg,gl.LINK_STATUS))throw new Error('link');
- glProg.p=gl.getAttribLocation(glProg,'a_p');glProg.uv=gl.getAttribLocation(glProg,'a_uv');glProg.m=gl.getUniformLocation(glProg,'u_m');glProg.o=gl.getUniformLocation(glProg,'u_o');for(const n of['e0','e1','ez','bl','sh'])glProg[n]=gl.getUniformLocation(glProg,'u_'+n);
+ glProg.p=gl.getAttribLocation(glProg,'a_p');glProg.uv=gl.getAttribLocation(glProg,'a_uv');glProg.m=gl.getUniformLocation(glProg,'u_m');glProg.o=gl.getUniformLocation(glProg,'u_o');for(const n of['e0','e1','ez','bl','sh','ti'])glProg[n]=gl.getUniformLocation(glProg,'u_'+n);
  glOK=true}catch(e){console.warn('WebGL unavailable',e);glOK=false}})();
 const isGL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
 function glUpload(l){ // textures and buffers for a freshly built character
@@ -891,18 +903,18 @@ function glFree(l){if(!glOK||!l)return;for(const s of l.sheets){if(s.tex)gl.dele
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
 const I=[1,0,0,1,0,0],Tm=(x,y)=>[1,0,0,1,x,y];
 const RS=(px,py,deg,sx=1,sy=1)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return mul(Tm(px,py),mul([c*sx,s*sx,-s*sy,c*sy,0,0],Tm(-px,-py)))};
-function skin(mesh,M){const{nv,p0,bi,bw,out,dep,bend,off}=mesh,tx=M.tx||0,ty=M.ty||0,bx=M.bx||0,by=M.by||0,ba=(M.ba||0)*Math.PI/180,sr=(M.sr||0)*Math.PI/180;
+function skin(mesh,M){const{nv,p0,bi,bw,out,dep,bend,off,hair}=mesh,wt=M.wt,br=M.br||0,wv=(M.wv||0),tx=M.tx||0,ty=M.ty||0,bx=M.bx||0,by=M.by||0,ba=(M.ba||0)*Math.PI/180,sr=(M.sr||0)*Math.PI/180;
  for(let v=0;v<nv;v++){let x=p0[v*2],y=p0[v*2+1];if(dep&&dep[v]){x+=dep[v]*tx;y+=dep[v]*ty} // the face slides over the head: it turns instead of only leaning
  let X=0,Y=0;
   for(let k=0;k<4;k++){const w=bw[v*4+k];if(!w)continue;const m=M[bi[v*4+k]];X+=w*(m[0]*x+m[2]*y+m[4]);Y+=w*(m[1]*x+m[3]*y+m[5])}
-  if(bend){const bu=bend[v];X+=bx*bu+off[v*3]*ba;Y+=by*bu+off[v*3+1]*ba+off[v*3+2]*sr}out[v*2]=X;out[v*2+1]=Y}
+  if(bend){const bu=bend[v];X+=bx*bu+off[v*3]*ba;Y+=by*bu+off[v*3+1]*ba+off[v*3+2]*sr;X+=off[v*3+2]*br;Y-=Math.abs(off[v*3+2])*br*.35;if(hair&&hair[v*2]){const h=hair[v*2]*wv,f=hair[v*2+1];X+=h*(Math.sin(wt-f)+.45*Math.sin(wt*2-f*1.9));Y+=h*.45*Math.sin(wt-f*1.3+1)}}out[v*2]=X;out[v*2+1]=Y}
  return out}
-function renderGL(W,H,V,M){
+function renderGL(W,H,V,M,ti){
  if(glc.width!==W||glc.height!==H){glc.width=W;glc.height=H}
  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
  gl.useProgram(glProg);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  const place=V=>{gl.uniform4f(glProg.m,2*V[0]/W,-2*V[1]/H,2*V[2]/W,-2*V[3]/H);gl.uniform2f(glProg.o,2*V[4]/W-1,1-2*V[5]/H)};place(V);
- const ey=L8.r.eyes;gl.uniform1f(glProg.sh,0);
+ const ey=L8.r.eyes;gl.uniform1f(glProg.sh,0);const tc=ti?[1,3,5].map(i=>parseInt(ti.slice(i,i+2),16)/255):[1,1,1];gl.uniform3f(glProg.ti,...tc);
  for(const s of L8.sheets){
   gl.bindTexture(gl.TEXTURE_2D,s.tex);const bl=s===L8.main&&ey&&$('blink').checked?M.blink||0:0;gl.uniform1f(glProg.bl,bl);
   if(bl){const f=e=>[e.x,e.y,e.rx*1.4,(e.ry||e.rx*.65)*1.92],a=Math.atan2(ey[1].y-ey[0].y,ey[1].x-ey[0].x);gl.uniform4f(glProg.e0,...f(ey[0]));gl.uniform4f(glProg.e1,...f(ey[1]));gl.uniform4f(glProg.ez,L8.w,L8.h,Math.cos(a),Math.sin(a))}
@@ -914,7 +926,7 @@ function renderGL(W,H,V,M){
  }
 }
 function boneMatrices(p,sm,rest){
- const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0;M.bx=p.bx||0;M.by=p.by||0;M.ba=p.ba||0;M.sr=p.sr||0}
+ const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0;M.bx=p.bx||0;M.by=p.by||0;M.ba=p.ba||0;M.sr=p.sr||0;M.wt=Math.PI*sm.beats;M.wv=L8.headR*.034*S.hair/50*(reduce?.3:1);M.br=.011*Math.sin(Math.PI*sm.beats/2+.6)*(reduce?.4:1)}
  M[B_ROOT]=I;
  M[B_UP]=r.hip?RS(r.hip.x,r.hip.y,p.upR,p.upSx,p.upS):RS((bb.x0+bb.x1)/2,bb.y1,0,p.upSx,p.upS);
  const[nx,ny]=L8.neck;
@@ -1448,14 +1460,13 @@ function sweep(b,lag=0){const u=(((b-lag)%4)+4)%4;let i=0;while(i<SWK.length-2&&
 const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return q<0?Math.exp(-((q/.2)**2)):Math.exp(-((q/.27)**2))-.12*Math.exp(-(((q-.46)/.12)**2))},mixv=(a,b,s)=>a+(b-a)*s;
 function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,front=dir>0,lag=front?0:.08,am=front?1:.7,s=sweep(b,lag+.06),sb=sweep(b,lag),sw0=sweep(b,lag-.08),s2=sweep(b,lag+.14),nk=Math.min(1.5,S.nod/55),n=beatNod(b,lag)*nk,nh=beatNod(b,lag+.04)*nk,ti=(.4+S.tilt/50)*k;
  return{...p,v:Math.max(0,beatNod(b,lag)),rx:dir*mixv(.05,-.07,sw0)*k*am,ry:.07*n*k,rr:dir*mixv(.7,-.9,sw0)*k*am,ba:dir*(mixv(1.4,-1.8,sb)*am)*k,sr:dir*(mixv(-2.6,3,s2)+1.1*n)*k*am,bx:0,by:.05*n*R*k,hx:dir*mixv(.03,-.05,s)*R*k*am,hy:.05*nh*R*k,hr:dir*(mixv(1.2,-3.4,s)*am-.7*nh)*ti,hs:1,allY:0,allR:0,turn:dir*mixv(.32,-.36,s)*k,pitch:.5*nh*k,blink:reduce?0:Math.max(0,1-Math.abs(((b%8)+8)%8-3.6)/.26),upR:0,upS:1,upSx:1,shrug:0}}
-function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
+function edFigure(W,H,l,ch,sm,b,dir,cam,place,ti){const k8=L8,kc=cur;L8=l;cur=ch;try{
   const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.14-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
   const[z,ro,ox,oy]=cam,base=[s,0,0,s,px-e.cx*s+p.rx*L8.headR*s,py-e.cy*s+p.ry*L8.headR*s];let V=mul(mul(Tm(W/2+ox,H/2+oy),RS(0,0,ro,z,z)),mul(Tm(-W/2,-H/2),mul(base,RS(e.cx,l.bbox.y1,p.rr))));
-  if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false));return[glc,p]}
+  if(glOK){renderGL(W,H,V,boneMatrices(p,{...sm,beats:b,hs,ed:1},false),ti);return[glc,p]}
   let y;[fgC,y]=fit2(fgC,W,H);y.setTransform(...V);l.sheets.forEach(s2=>y.drawImage(s2.canvas,0,0,l.w,l.h));return[fgC,p]}finally{L8=k8;cur=kc}}
 let eA=null,eB=null,eS=null,eM=null,eT=null;
-const tint=(x,W,H,src,c)=>{x.globalCompositeOperation='multiply';x.fillStyle=c;x.fillRect(0,0,W,H);x.globalCompositeOperation='destination-in';x.drawImage(src,0,0,W,H);x.globalCompositeOperation='source-over'};
 // a soft coloured copy of a shape: shrink it, colour it, let the browser smooth it back up (works in every browser)
 function soft(src,W,H,c,div){const w=Math.max(4,Math.round(W/div)),h=Math.max(4,Math.round(H/div));let a,b2;[eS,a]=fit2(eS,w*2,h*2);a.drawImage(src,0,0,w*2,h*2);[eM,b2]=fit2(eM,w,h);b2.drawImage(eS,0,0,w,h);if(c){b2.globalCompositeOperation='source-in';b2.fillStyle=c;b2.fillRect(0,0,w,h);b2.globalCompositeOperation='source-over'}return eM}
 const big=(x,s,W,H,dx=0,dy=0)=>{x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,dx,dy,W,H)};
@@ -1476,19 +1487,20 @@ function drawEdit(x,W,H,sm,o){let k=o.loop?sm.beats:sm.beats-ED.b0;const intro=!
  if(im){const iw=im.width||im.naturalWidth,ih=im.height||im.naturalHeight,s=Math.max(W/iw,H/ih)*1.03;x.save();x.translate(W/2+c6[2],H/2+c6[3]);x.rotate(c6[1]*PI/180);x.scale(c6[0]*s,c6[0]*s);x.imageSmoothingQuality='high';x.drawImage(im,-iw/2,-ih/2);x.restore();to=(u,v)=>[W/2+c6[2]+(u-.5)*iw*s*c6[0],H/2+c6[3]+(v-.5)*ih*s*c6[0]]}
  const lamp=Q.sun||Q.lamp;if(lamp){const[a,c]=to(...lamp);x.globalCompositeOperation='lighter';glow(x,a,c,m*(Q.sun?.5:.22)*(1+.12*e),Q.sun?'#ff9a2e':'#ffb347',(Q.sun?.34:.3)*(.7+.5*e*fxk));if(Q.sun)glow(x,a,c,m*.16*(1+.2*e),'#fff3c4',.6);x.globalCompositeOperation='source-over'}
  if(st==='rain'){const bolt=n%8===0?Math.exp(-f/.34):0;if(bolt>.02&&amt===1){x.globalAlpha=.32*bolt*Math.min(1.4,fxk);x.fillStyle='#dcd6ff';x.fillRect(0,0,W,H);x.globalAlpha=1}edRain(x,W,H,b,false)}
+ if(Q.sun){x.globalCompositeOperation='lighter';dots.slice(0,40).forEach(d=>{const y=1-frac(d.y+b*d.k/16);x.globalAlpha=.55*d.s;x.fillStyle='#ffe2a6';x.beginPath();x.arc(frac(d.x+.02*Math.sin(PI*(b/8+d.s*2)))*W,y*H,m*.0028*(.5+d.s),0,7);x.fill()});x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  const tall=H>W*1.2,y0=tall?.44:.45,two=!!ED.bl;let bx,two2=1;
- if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155]);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);tint(bx,W,H,src,Q.far);
+ if(two){const[src,p]=edFigure(W,H,ED.bl,ED.back,sm,b-.03,-1,cam(.84),[tall?.33:.35,y0-(tall?.075:.13),tall?.165:.155],Q.far);[eA,bx]=fit2(eA,W,H);bx.drawImage(src,0,0,W,H);
   const au=$('aura').checked,u=live?b:8,vis=au?sstep(.02,.75,u):1,gl=au?sstep(.9,1.5,u):0,c=$('auraC').value;
   if(au&&gl<1){bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6*(1-gl);bx.fillStyle='#07050c';bx.fillRect(0,0,W,H);bx.globalAlpha=1;bx.globalCompositeOperation='source-over'}
   x.globalAlpha=.4*vis;big(x,soft(eA,W,H,'#0a0612',26),W,H,0,m*.02);x.globalAlpha=1;
   if(gl>0){x.globalCompositeOperation='lighter';x.globalAlpha=Math.min(1,gl*(.55+.4*e));big(x,soft(eA,W,H,c,40),W,H);x.globalAlpha=gl;for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1]])big(x,soft(eA,W,H,c,12),W,H,a*m*.008,d*m*.008);x.globalAlpha=gl*.8;x.globalCompositeOperation='source-over';x.globalAlpha=1}
   two2=vis}
- const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165]);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);tint(fxx,W,H,src,Q.fig);
+ const[src]=edFigure(W,H,L8,cur,sm,b,1,cam(1),[two?(tall?.62:.63):.5,y0,tall?.165:.165],Q.fig);let fxx;[eB,fxx]=fit2(eB,W,H);fxx.drawImage(src,0,0,W,H);
  if(two){const s=soft(eB,W,H,'#08040e',22);bx.globalCompositeOperation='source-atop';bx.globalAlpha=.6;big(bx,s,W,H,-m*.03,m*.012);bx.globalAlpha=1;bx.globalCompositeOperation='source-over';x.globalAlpha=two2;x.drawImage(eA,0,0)}
  else{x.globalAlpha=.4;big(x,soft(eB,W,H,'#0a0612',26),W,H,0,m*.02)}
  x.globalAlpha=1;x.drawImage(eB,0,0);
  x.globalCompositeOperation='lighter';x.globalAlpha=(.2+.12*e)*Math.min(1.3,fxk);x.drawImage(edRim(W,H,eB,Q.rim,m,false),0,0);x.globalAlpha=1;
- if(Q.sun){const g=x.createLinearGradient(W,0,W*.35,H*.9);g.addColorStop(0,'#ffb84d');g.addColorStop(.25,'#ffb84d22');g.addColorStop(.5,'#ffb84d00');x.globalAlpha=(.13+.13*e)*Math.min(1.4,fxk);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;dots.slice(0,40).forEach(d=>{const y=1-frac(d.y+b*d.k/16);x.globalAlpha=.55*d.s;x.fillStyle='#ffe2a6';x.beginPath();x.arc(frac(d.x+.02*Math.sin(PI*(b/8+d.s*2)))*W,y*H,m*.0028*(.5+d.s),0,7);x.fill()});x.globalAlpha=1}
+ if(Q.sun){const g=x.createLinearGradient(W,0,W*.35,H*.9);g.addColorStop(0,'#ffb84d');g.addColorStop(.25,'#ffb84d22');g.addColorStop(.5,'#ffb84d00');x.globalAlpha=(.13+.13*e)*Math.min(1.4,fxk);x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;x.globalAlpha=1}
  x.globalCompositeOperation='source-over';if(st==='rain')edRain(x,W,H,b,true);
  const v=x.createRadialGradient(W/2,H*.45,m*.35,W/2,H*.47,Math.hypot(W,H)*.6);v.addColorStop(0,'#00000000');v.addColorStop(1,'#000000a6');x.fillStyle=v;x.fillRect(0,0,W,H);
  {let y;[eT,y]=fit2(eT,W,H);y.drawImage(x.canvas,0,0,W,H);x.globalCompositeOperation='screen';x.globalAlpha=.14+.08*e;big(x,soft(eT,W,H,null,24),W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1}
