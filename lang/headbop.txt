@@ -1,5 +1,6 @@
 @es
-edHands=Brazos y manos
+edBlink=Parpadeo
+edHands=Brazos, manos y ojos
 edHandsOn=Se mueven al ritmo
 edHandsPick=Colocar los puntos
 edHandsNo=No se han encontrado brazos en esta imagen. Pulsa «Colocar los puntos» y arrastra los puntos al hombro, el codo y la mano.
@@ -222,7 +223,8 @@ del=Borrar
 s=Volumen|Tempo|Golpe|Cabeceos extra|Swing|Intensidad|Inclinar cabeza|Rebote del pelo|Mirar abajo|Altura del salto|Deslizar cuello|Estirar cuello|Inclinar cuerpo|Respiración|Mover brazos|Doblar codo|Encoger hombros|Mover piernas|Doblar rodilla|Rebote del cuerpo|Balanceo|Flotar|Mover mano|Efectos al ritmo|Zoom al ritmo|Sombra
 p=Chill|Groove|Boom bap|Hype|Headbang|Deslizar cuello
 @fr
-edHands=Bras et mains
+edBlink=Clignement
+edHands=Bras, mains et yeux
 edHandsOn=Bougent sur le rythme
 edHandsPick=Placer les points
 edHandsNo=Aucun bras trouvé dans cette image. Appuyez sur « Placer les points » et faites glisser les points sur l’épaule, le coude et la main.
@@ -445,7 +447,8 @@ del=Supprimer
 s=Volume|Tempo|Impact|Petits hochements|Swing|Intensité|Inclinaison tête|Rebond cheveux|Regard bas|Hauteur du saut|Glisser le cou|Étirer le cou|Pencher le corps|Respiration|Bouger les bras|Plier le coude|Hausser les épaules|Bouger les jambes|Plier le genou|Rebond du corps|Balancement|Flotter|Bouger la main|Effets au rythme|Zoom au rythme|Ombre
 p=Chill|Groove|Boom bap|Hype|Headbang|Glisser le cou
 @ru
-edHands=Руки
+edBlink=Моргание
+edHands=Руки и глаза
 edHandsOn=Двигаются в ритм
 edHandsPick=Расставить точки
 edHandsNo=На этой картинке руки не найдены. Нажмите «Расставить точки» и перетащите точки на плечо, локоть и кисть.
@@ -668,7 +671,8 @@ del=Удалить
 s=Громкость|Темп|Резкость|Лишние кивки|Свинг|Сила|Наклон головы|Прыжок волос|Взгляд вниз|Высота прыжка|Сдвиг шеи|Вытягивание шеи|Наклон тела|Дыхание|Мах руками|Сгиб локтя|Пожать плечами|Движение ног|Сгиб колена|Прыжок тела|Качание|Парение|Движение кисти|Эффекты под бит|Зум под бит|Тень
 p=Чилл|Грув|Бум-бэп|Хайп|Хедбэнг|Сдвиг шеи
 @ar
-edHands=الذراعان واليدان
+edBlink=الرمش
+edHands=الذراعان واليدان والعينان
 edHandsOn=تتحرك مع الإيقاع
 edHandsPick=وضع النقاط
 edHandsNo=لم يُعثر على ذراعين في هذه الصورة. اضغط «وضع النقاط» واسحب النقاط إلى الكتف والمرفق واليد.

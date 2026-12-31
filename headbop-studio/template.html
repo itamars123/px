@@ -246,7 +246,7 @@ kbd{font:500 12px Rubik,sans-serif;border:1px solid var(--line);border-radius:4p
     <h2 data-t="edBack"></h2><div class="bds" id="back"></div>
     <div class="row"><label class="check"><input type="checkbox" id="aura" checked><span data-t="edAura"></span></label><label class="check"><input type="color" id="auraC" value="#b842ff"><span data-t="edAuraC"></span></label></div>
     <h2 data-t="edHands"></h2>
-    <div class="row"><label class="check"><input type="checkbox" id="hands" checked><span data-t="edHandsOn"></span></label><button id="handsPick" data-t="edHandsPick"></button></div>
+    <div class="row"><label class="check"><input type="checkbox" id="hands" checked><span data-t="edHandsOn"></span></label><label class="check"><input type="checkbox" id="blink" checked><span data-t="edBlink"></span></label><button id="handsPick" data-t="edHandsPick"></button></div>
     <p class="note" id="handsNote" hidden data-t="edHandsNo"></p>
     <h2 data-t="edTitle"></h2>
     <input type="text" id="et1" maxlength="28" autocomplete="off"><input type="text" id="et2" maxlength="34" autocomplete="off" style="margin-top:8px">
@@ -285,7 +285,7 @@ let settingsReady=false,cur=null,playing=true,soundOn=false;
 
 // ---------- language ----------
 /*LANG*/const T={
-he:{edHands:'ידיים',edHandsOn:'זזות בקצב',edHandsPick:'סימון הנקודות',edHandsNo:'לא נמצאו ידיים בתמונה הזאת. לחצו על "סימון הנקודות" וגררו את הנקודות אל הכתף, המרפק וכף היד.',tabEdit:"אדיט",edScene:"סצנת אדיט",edSunset:"שקיעה",edRain:"גשם",edOwn:"רקע משלי",edPick:"בחירת תמונת רקע",edNote:"כמו האדיטים ברשת: סצנה מצוירת, זום על הביט, אור וגשם. הכי יפה עם דמות חתוכה מהמותניים.",edBack:"מי עומד מאחור",edAura:"הילה זוהרת",edAuraC:"צבע ההילה",edTitle:"כותרת פתיחה",edT1:"שם הדמות",edReplay:"הצג מההתחלה",edGreen:"בסוף הווידאו: כל דמות לבד על מסך ירוק",edGreenN:"שימושי לעורכים. הכותרת והמסך הירוק נכנסים רק להורדה כווידאו.",lkEdsun:"אדיט שקיעה",lkEdrain:"אדיט גשם",emptyN:'פנים ברורות עובדות הכי טוב',looksT:"מראות מוכנים",figT:"סגנון התמונה",crewT:"כמה רקדנים",hitT:"תנועה על המכה",hNone:"בלי",hShake:"רעידה",hEcho:"הד",hFlash:"הבזק",hSpin:"נדנוד",fgNone:"רגיל",fgSticker:"מדבקה",fgNeon:"ניאון",fgManga:"מנגה",fgDuo:"שני צבעים",fgPixel:"פיקסלים",fgGlitch:"גליץ׳",fgHolo:"הולוגרמה",bdComic:"קומיקס",bdFire:"אש",bdRain:"גשם",bdHearts:"לבבות",bdSakura:"סאקורה",bdGold:"זהב",lkSticker:"מדבקה",lkClub:"מועדון",lkManga:"מנגה",lkCrew:"להקה",lkArcade:"ארקייד",lkHolo:"הולוגרמה",lkLove:"אהבה",lkFire:"אש",skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
+he:{edBlink:'מצמוץ',edHands:'ידיים ועיניים',edHandsOn:'זזות בקצב',edHandsPick:'סימון הנקודות',edHandsNo:'לא נמצאו ידיים בתמונה הזאת. לחצו על "סימון הנקודות" וגררו את הנקודות אל הכתף, המרפק וכף היד.',tabEdit:"אדיט",edScene:"סצנת אדיט",edSunset:"שקיעה",edRain:"גשם",edOwn:"רקע משלי",edPick:"בחירת תמונת רקע",edNote:"כמו האדיטים ברשת: סצנה מצוירת, זום על הביט, אור וגשם. הכי יפה עם דמות חתוכה מהמותניים.",edBack:"מי עומד מאחור",edAura:"הילה זוהרת",edAuraC:"צבע ההילה",edTitle:"כותרת פתיחה",edT1:"שם הדמות",edReplay:"הצג מההתחלה",edGreen:"בסוף הווידאו: כל דמות לבד על מסך ירוק",edGreenN:"שימושי לעורכים. הכותרת והמסך הירוק נכנסים רק להורדה כווידאו.",lkEdsun:"אדיט שקיעה",lkEdrain:"אדיט גשם",emptyN:'פנים ברורות עובדות הכי טוב',looksT:"מראות מוכנים",figT:"סגנון התמונה",crewT:"כמה רקדנים",hitT:"תנועה על המכה",hNone:"בלי",hShake:"רעידה",hEcho:"הד",hFlash:"הבזק",hSpin:"נדנוד",fgNone:"רגיל",fgSticker:"מדבקה",fgNeon:"ניאון",fgManga:"מנגה",fgDuo:"שני צבעים",fgPixel:"פיקסלים",fgGlitch:"גליץ׳",fgHolo:"הולוגרמה",bdComic:"קומיקס",bdFire:"אש",bdRain:"גשם",bdHearts:"לבבות",bdSakura:"סאקורה",bdGold:"זהב",lkSticker:"מדבקה",lkClub:"מועדון",lkManga:"מנגה",lkCrew:"להקה",lkArcade:"ארקייד",lkHolo:"הולוגרמה",lkLove:"אהבה",lkFire:"אש",skinT:'צבע האפליקציה',moreWish:'Wishpop: תמונות ממילים',moreJolt:'Joltcut: עורך וידאו מלא',moreSay:'Saycut: עריכה בצ׳אט',morePriv:'פרטיות',insIos:'בספארי: כפתור השיתוף, ואז "הוספה למסך הבית".',insMenu:'בתפריט הדפדפן: "התקנת האפליקציה" או "הוספה למסך הבית".',surprise:'הפתע אותי',textT:'טקסט על הקצב',capPh:'כתבו משהו שיקפוץ עם הביט',cPop:'קופץ',cNeon:'ניאון',cBlock:'בלוק',cTop:'למעלה',cBottom:'למטה',cAll:'הכול ביחד',cWord:'מילה בכל פעימה',share:'שתף',bdSunset:'שקיעת ניאון',bdDisco:'דיסקו',bdSpace:'חלל',bdTunnel:'מנהרה',bdCity:'עיר בלילה',title:'AI Headbop',sub:'מעלים תמונה, והיא מתחילה לנענע את הראש בקצב. מכוונים ומורידים.',emptyT:'מי ינענע את הראש?',emptyS:'העלו תמונה של אדם, חבר או דמות שציירתם. הפנים והרקע מזוהים לבד.',emptyB:'בחירת תמונה',needPic:'קודם מעלים תמונה.',ready:'מוכן. התמונה זזה בקצב.',pause:'השהה',play:'נגן',tap:'הקש קצב',soundOff:'מוזיקה כבויה',soundOn:'מוזיקה פועלת',reset:'איפוס',
 tabChar:'תמונה',tabMotion:'קצב',tabBody:'גוף ואיברים',tabLook:'מראה',tabExport:'הורדה',pickChar:'התמונות שלי',add:'הוסף תמונה',uploadNote:'אפשר גם לגרור תמונה מהמחשב אל הבמה. התמונות שלכם נשמרות רק בדפדפן הזה ולא עולות לשום שרת.',
 rigTitle:'כוונון התמונה',editRig:'כוונון נקודות',autoRig:'זיהוי אוטומטי',autoDone:'הראש, הצוואר והאיברים זוהו מחדש.',bgRemove:'הסר רקע',bgTol:'רגישות הסרת רקע',bgClean:'ניקוי שוליים',facing:'לאן הדמות מסתכלת',fLeft:'שמאלה',fFront:'קדימה',fRight:'ימינה',hipOn:'הזז את פלג הגוף העליון בנפרד',
 rigNote:'הכול מזוהה לבד. אם הראש לא נתפס במקום הנכון, לחצו על "כוונון נקודות" וגררו את העיגול.',
@@ -298,7 +298,7 @@ rendering:'מכין פריימים',encoding:'מקודד',recording:'מקליט'
 loading:'טוען תמונה',badImg:'לא הצלחתי לקרוא את הקובץ הזה כתמונה.',del:'מחק',
 s:{vol:'עוצמת שמע',bpm:'טמפו',snap:'חדות המכה',ghost:'נענועי ביניים',swing:'סווינג',nod:'עוצמת הנענוע',tilt:'הטיית ראש',hair:'קפיצת שיער',lean:'מבט למטה',jump:'גובה קפיצה',neckSlide:'החלקת צוואר',neckStretch:'מתיחת צוואר',bodyLean:'הטיית גוף',breath:'נשימה',armSwing:'תנועת זרועות',armBend:'כיפוף מרפק',shrug:'הרמת כתפיים',legStep:'תנועת רגליים',knee:'כיפוף ברך',bounce:'קפיצת גוף',sway:'נדנוד',float:'ריחוף',hand:'תנועת כף יד',fx:'אפקטים בקצב',punch:'זום בקצב',shadow:'צל'},
 p:{Chill:'רגוע',Groove:'גרוב','Boom bap':'בום באפ',Hype:'אנרגיה',Headbang:'הד-בנג',Egypt:'צוואר מצרי'}},
-en:{edHands:'Arms and hands',edHandsOn:'Move on the beat',edHandsPick:'Place the points',edHandsNo:'No arms were found in this picture. Press "Place the points" and drag the dots onto the shoulder, elbow and hand.',tabEdit:"Edit",edScene:"Edit scene",edSunset:"Sunset",edRain:"Rain",edOwn:"My background",edPick:"Choose a background picture",edNote:"Like the edits online: a drawn scene, zooms on the beat, light and rain. Looks best with a character cut off at the waist.",edBack:"Who stands behind",edAura:"Glowing aura",edAuraC:"Aura colour",edTitle:"Opening title",edT1:"Character name",edReplay:"Play from the start",edGreen:"At the end of the video: each character alone on a green screen",edGreenN:"Handy for editors. The title and green screen are only in the video download.",lkEdsun:"Sunset edit",lkEdrain:"Rain edit",emptyN:'A clear face works best',looksT:"Ready-made looks",figT:"Picture style",crewT:"How many dancers",hitT:"On the beat",hNone:"None",hShake:"Shake",hEcho:"Echo",hFlash:"Flash",hSpin:"Rock",fgNone:"Normal",fgSticker:"Sticker",fgNeon:"Neon",fgManga:"Manga",fgDuo:"Two colors",fgPixel:"Pixels",fgGlitch:"Glitch",fgHolo:"Hologram",bdComic:"Comic",bdFire:"Fire",bdRain:"Rain",bdHearts:"Hearts",bdSakura:"Sakura",bdGold:"Gold",lkSticker:"Sticker",lkClub:"Club",lkManga:"Manga",lkCrew:"Crew",lkArcade:"Arcade",lkHolo:"Hologram",lkLove:"Love",lkFire:"Fire",skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
+en:{edBlink:'Blinking',edHands:'Arms, hands and eyes',edHandsOn:'Move on the beat',edHandsPick:'Place the points',edHandsNo:'No arms were found in this picture. Press "Place the points" and drag the dots onto the shoulder, elbow and hand.',tabEdit:"Edit",edScene:"Edit scene",edSunset:"Sunset",edRain:"Rain",edOwn:"My background",edPick:"Choose a background picture",edNote:"Like the edits online: a drawn scene, zooms on the beat, light and rain. Looks best with a character cut off at the waist.",edBack:"Who stands behind",edAura:"Glowing aura",edAuraC:"Aura colour",edTitle:"Opening title",edT1:"Character name",edReplay:"Play from the start",edGreen:"At the end of the video: each character alone on a green screen",edGreenN:"Handy for editors. The title and green screen are only in the video download.",lkEdsun:"Sunset edit",lkEdrain:"Rain edit",emptyN:'A clear face works best',looksT:"Ready-made looks",figT:"Picture style",crewT:"How many dancers",hitT:"On the beat",hNone:"None",hShake:"Shake",hEcho:"Echo",hFlash:"Flash",hSpin:"Rock",fgNone:"Normal",fgSticker:"Sticker",fgNeon:"Neon",fgManga:"Manga",fgDuo:"Two colors",fgPixel:"Pixels",fgGlitch:"Glitch",fgHolo:"Hologram",bdComic:"Comic",bdFire:"Fire",bdRain:"Rain",bdHearts:"Hearts",bdSakura:"Sakura",bdGold:"Gold",lkSticker:"Sticker",lkClub:"Club",lkManga:"Manga",lkCrew:"Crew",lkArcade:"Arcade",lkHolo:"Hologram",lkLove:"Love",lkFire:"Fire",skinT:'App color',moreWish:'Wishpop: pictures from words',moreJolt:'Joltcut: full video editor',moreSay:'Saycut: edit by chat',morePriv:'Privacy',insIos:'In Safari: the Share button, then "Add to Home Screen".',insMenu:'In the browser menu: "Install app" or "Add to Home screen".',surprise:'Surprise me',textT:'Text on the beat',capPh:'Write something that bounces with the beat',cPop:'Pop',cNeon:'Neon',cBlock:'Block',cTop:'Top',cBottom:'Bottom',cAll:'All at once',cWord:'A word per beat',share:'Share',bdSunset:'Neon sunset',bdDisco:'Disco',bdSpace:'Space',bdTunnel:'Tunnel',bdCity:'Night city',title:'AI Headbop',sub:'Add a picture and it starts nodding to the beat. Tune it, then download.',emptyT:'Who is going to nod?',emptyS:'Add a photo of you, a friend or a character you drew. The face and background are found for you.',emptyB:'Choose a picture',needPic:'Add a picture first.',ready:'Ready. Your picture is moving to the beat.',pause:'Pause',play:'Play',tap:'Tap tempo',soundOff:'Music off',soundOn:'Music on',reset:'Reset',
 tabChar:'Picture',tabMotion:'Rhythm',tabBody:'Body & limbs',tabLook:'Look',tabExport:'Download',pickChar:'My pictures',add:'Add image',uploadNote:'You can also drag a picture from your computer onto the stage. Your pictures stay in this browser and are never uploaded anywhere.',
 rigTitle:'Tune the picture',editRig:'Edit points',autoRig:'Auto-detect',autoDone:'Head, neck and limbs detected again.',bgRemove:'Remove background',bgTol:'Background tolerance',bgClean:'Edge clean-up',facing:'Which way it faces',fLeft:'Left',fFront:'Front',fRight:'Right',hipOn:'Move the upper body separately',
 rigNote:'Everything is found for you. If the head is not in the right place, press "Edit points" and drag the circle.',
@@ -382,7 +382,7 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
  if(innerWidth<=860&&cur){const g=$('stage').offsetHeight,y=document.querySelector('.tabs');const at=[...document.querySelectorAll('[data-pane]')].find(p=>!p.hidden).getBoundingClientRect().top+scrollY-g-y.offsetHeight;scrollTo({top:Math.max(0,at),behavior:'smooth'})}});
 
 // settings persistence (per viewer convenience)
-function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked,ed:[$('et1').value,$('et2').value,$('aura').checked,$('auraC').value,$('green').checked,$('hands').checked]}))}catch(e){}}
+function saveSettings(){if(!settingsReady)return;try{localStorage.setItem('hb.set',JSON.stringify({v:3,cap:$('cap').value,S,segs,bgc:$('bgColor').value,acc:$('accent').value,ao:$('armOpp').checked,lo:$('legOpp').checked,adv:$('adv').checked,ed:[$('et1').value,$('et2').value,$('aura').checked,$('auraC').value,$('green').checked,$('hands').checked,$('blink').checked]}))}catch(e){}}
 ['bgColor','accent'].forEach(id=>$(id).addEventListener('input',saveSettings));
 ['armOpp','legOpp'].forEach(id=>$(id).addEventListener('change',saveSettings));
 
@@ -643,8 +643,8 @@ const along=(p,q,d)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;ret
 const beyond=(p,q,d)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1;return[q[0]+dx/L*d,q[1]+dy/L*d]};
 const sstep=(a,b,v)=>{const q=Math.min(1,Math.max(0,(v-a)/(b-a)));return q*q*(3-2*q)};
 function seg(p,q,x,y){const dx=q[0]-p[0],dy=q[1]-p[1],L2=dx*dx+dy*dy||1,s=((x-p[0])*dx+(y-p[1])*dy)/L2,c=Math.max(0,Math.min(1,s));return{t:s,d:Math.hypot(p[0]+dx*c-x,p[1]+dy*c-y)}}
-// Bones: 0 root, 1 upper body, 2 head, 3 hair, 4 hand/wrist, then 3 per limb (parent, upper segment, lower segment)
-const B_ROOT=0,B_UP=1,B_HEAD=2,B_HAIR=3,B_HAND=4,limbBone=i=>5+i*3;
+// Bones: 0 root, 1 upper body, 2 head, 3 hair, 4 hand/wrist, then 4 per limb (parent, upper segment, lower segment, hand)
+const B_ROOT=0,B_UP=1,B_HEAD=2,B_HAIR=3,B_HAND=4,limbBone=i=>5+i*4;
 function limbWeights(lb,x,y,inside){ // -> {li, wP, wA, wB}
  const P=lb.P;
  if(P.length>2){const s1=seg(P[0],P[1],x,y),s2=seg(P[1],beyond(P[1],P[2],lb.wB*(lb.l.found?.4:.9)),x,y);
@@ -677,6 +677,7 @@ function makeMesh(alphaAt,box,g,weightAt,w,h){
   ws.forEach((e,k)=>{bi[v*4+k]=e[0];bw[v*4+k]=e[1]/s})}
  return{nv,p0,uv,idx:new Uint16Array(idx),bi,bw,out:new Float32Array(nv*2)};
 }
+/*RIG*/
 async function build(ch){
  const img=await loadImg(ch.src),w=img.naturalWidth,h=img.naturalHeight;
  // work at up to 2x the picture's size, sharpened, so exports stay crisp
@@ -719,6 +720,10 @@ async function build(ch){
   for(let i=0;i<N;i++)if(fill[i]&&dist[i]>R2)fill[i]=0;
   inpaint(bodyData,W,H,fill)}
  for(let i=0;i<N;i++)if(owner[i]>=0&&!fill[i])bodyData[i*4+3]=0;
+ // arms found in the picture: cut out the forearm and hand, then paint the body behind them
+ const cuts=cuttable(limbs);if(cuts.length&&!window.__nocut){const E=r.head.ellipse,ms=armMasks(base,W,H,k,cuts),hole=new Float32Array(N);
+  cuts.forEach((lb,i)=>{const m=ms[i];if(m.on<40)return;lb.cut=m.g;lb.tex2=layer(base,W,H,m.O);lb.mask=m.O;let over=0;for(let y=0;y<H;y+=3)for(let q=0;q<W;q+=3){const j=y*W+q;if(m.hole[j]>hole[j])hole[j]=m.hole[j];if(E&&m.O[j]>.5&&((q/k-E.cx)/E.rx)**2+((y/k-E.cy)/E.ry)**2<.8)over++}lb.face=over>40;for(let j=0;j<N;j++)if(m.hole[j]>hole[j])hole[j]=m.hole[j]});
+  paintBehind(bodyData,W,H,hole)}
  const mainCanvas=layer(bodyData,W,H,null);
  // soft weight maps at picture resolution
  const headW=raster(w,h,1,{adds:[headPts],subs},r.head.wf??Math.max(2,R*.18));
@@ -736,7 +741,7 @@ async function build(ch){
   let hw=Math.max(at(headW,x,y),cap)*(1-sstep(-.12*R,.6*R,s));
   const hm=at(hairW,x,y);
   let hn=0;if(handW)hn=at(handW,x,y)*sstep(.06,.42,Math.hypot(x-r.hand.pivot[0],y-r.hand.pivot[1])/handSz);
-  const parts=[];let lt=0;for(const lb of inl){const q=limbWeights(lb,x,y,false);if(q.li>.001)parts.push([lb,q])}
+  const parts=[];let lt=0;for(const lb of inl){const q=limbWeights(lb,x,y,false);if(lb.cut){q.li*=1-(q.kn??0);q.wB=0;q.kn=0}if(q.li>.001)parts.push([lb,q])}
   // crossed arms: a hand must not drag the other arm's shoulder along
   if(parts.length>1){const up=parts.map(([l,q])=>l.kind==='arm'&&q.kn!=null?q.li*(1-q.kn):0);parts.forEach(([l,q],i)=>{if(l.kind!=='arm')return;let o=0;up.forEach((v,j)=>{if(j!==i&&v>o)o=v});const f=1-sstep(0,.45,o)*(q.kn??0);q.li*=f;q.wA*=f;q.wB*=f;q.wP*=f})}
   for(const[,q]of parts)lt+=q.li;
@@ -746,13 +751,16 @@ async function build(ch){
   return bodyWeights(x,y,list,Math.max(0,1-hw-hn-bl));
  };
  const g=Math.max(3,Math.min(9,Math.sqrt(w*h/14000)));
+ const depthOf=m=>{const e=r.head.ellipse||{cx:Hc[0],cy:Hc[1],rx:(hb.x1-hb.x0)/2,ry:R};m.dep=new Float32Array(m.nv);for(let v=0;v<m.nv;v++){const x=m.p0[v*2],y=m.p0[v*2+1],q=((x-e.cx)/(e.rx*1.02))**2+((y-e.cy)/(e.ry*1.02))**2;if(q<1)m.dep[v]=(1-q)*(.6+.4*(1-q))}return m};
  const pad=g*2,box=keep?{x0:0,y0:0,x1:w,y1:h}:{x0:Math.max(0,x0-pad),y0:Math.max(0,y0-pad),x1:Math.min(w,x1+pad),y1:Math.min(h,y1+pad)};
  const aMain=(x,y)=>bodyData[(Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0))*4+3];
  const sheets=[];
- const main={canvas:mainCanvas,mesh:makeMesh(aMain,box,g,weightMain,w,h),z:0};
+ const main={canvas:mainCanvas,mesh:depthOf(makeMesh(aMain,box,g,weightMain,w,h)),z:0};
  limbs.forEach((lb,li)=>{if(lb.inline)return;const d=lb.texData;
   const aL=(x,y)=>d[(Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0))*4+3];
   sheets.push({canvas:lb.texCanvas,mesh:makeMesh(aL,box,g*.8,(x,y)=>{const q=limbWeights(lb,x,y,true);return[[lb.bone,q.wP],[lb.bone+1,q.wA],[lb.bone+2,q.wB]]},w,h),z:lb.behind?-1-li*.01:1+li*.01});lb.texData=null});
+ cuts.forEach((lb,i)=>{if(!lb.cut)return;const M=lb.mask,g0=lb.cut,aL=(x,y)=>M[Math.min(H-1,(y*k)|0)*W+Math.min(W-1,(x*k)|0)]*255;
+  sheets.push({canvas:lb.tex2,shadow:true,mesh:makeMesh(aL,box,g,(x,y)=>{const s=seg(g0.e,g0.w,x,y).t,hd=sstep(.86,1.12,s);return[[lb.bone+2,1-hd],[lb.bone+3,hd]]},w,h),z:2+i*.01});lb.mask=lb.tex2=null});
  sheets.push(main);sheets.sort((a,b)=>a.z-b.z);
  const aMap=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)aMap[yy*w+xx]=base[(Math.min(H-1,Math.round(yy*k))*W+Math.min(W-1,Math.round(xx*k)))*4+3];
  limbs.forEach(lb=>{let on=0,n=0;for(let s=0;s<lb.P.length-1;s++)for(let q=0;q<=12;q++){const a=lb.P[s],c=lb.P[s+1],xx=Math.round(a[0]+(c[0]-a[0])*q/12),yy=Math.round(a[1]+(c[1]-a[1])*q/12);n++;if(xx>=0&&yy>=0&&xx<w&&yy<h&&aMap[yy*w+xx]>100)on++}lb.cover=n?on/n:1});
@@ -765,9 +773,12 @@ const glc=canvasOf(2,2);let gl=null,glProg=null,glOK=false;
  const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s};
  glProg=gl.createProgram();
  gl.attachShader(glProg,sh(gl.VERTEX_SHADER,'attribute vec2 a_p;attribute vec2 a_uv;uniform vec4 u_m;uniform vec2 u_o;varying vec2 v_uv;void main(){v_uv=a_uv;gl_Position=vec4(u_m.x*a_p.x+u_m.z*a_p.y+u_o.x,u_m.y*a_p.x+u_m.w*a_p.y+u_o.y,0.0,1.0);}'));
- gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D u_t;varying vec2 v_uv;void main(){gl_FragColor=texture2D(u_t,v_uv);}'));
+ gl.attachShader(glProg,sh(gl.FRAGMENT_SHADER,'precision highp float;uniform sampler2D u_t;uniform vec4 u_e0,u_e1;uniform vec4 u_ez;uniform float u_bl,u_sh;varying vec2 v_uv;'+
+ // squeezes an eye shut towards its lower lid; the skin around it stretches to follow
+ 'vec2 lid(vec2 p,vec4 e){vec2 d=p-e.xy,q=vec2(d.x*u_ez.z+d.y*u_ez.w,-d.x*u_ez.w+d.y*u_ez.z)/e.zw;if(abs(q.x)>=1.||abs(q.y)>=1.)return p;float w=1.-smoothstep(.72,1.,abs(q.x)),c=mix(1.,.24,u_bl*w),y0=.2,y=q.y-y0,h=y<0.?.52+y0:.52-y0,m=y<0.?1.+y0:1.-y0,a=abs(y),s=a<h*c?a/c:h+(a-h*c)*(m-h)/(m-h*c);q.y=y0+sign(y)*s;q*=e.zw;return e.xy+vec2(q.x*u_ez.z-q.y*u_ez.w,q.x*u_ez.w+q.y*u_ez.z);}'+
+ 'float lash(vec2 p,vec4 e){vec2 d=p-e.xy,q=vec2(d.x*u_ez.z+d.y*u_ez.w,-d.x*u_ez.w+d.y*u_ez.z)/e.zw;float x=q.x/.74;return (1.-smoothstep(.75,1.,abs(x)))*(1.-smoothstep(.045,.13,abs(q.y-.2-.13*(1.-x*x))))*smoothstep(.55,1.,u_bl);}void main(){float ln=0.;vec2 u=v_uv;if(u_bl>.01){vec2 p=u*u_ez.xy;ln=max(lash(p,u_e0),lash(p,u_e1));p=lid(p,u_e0);p=lid(p,u_e1);u=p/u_ez.xy;}if(u_sh>0.)gl_FragColor=vec4(0.,0.,0.,texture2D(u_t,u,4.).a*u_sh);else{vec4 c=texture2D(u_t,u);gl_FragColor=vec4(c.rgb*(1.-.82*ln),c.a);}}'));
  gl.linkProgram(glProg);if(!gl.getProgramParameter(glProg,gl.LINK_STATUS))throw new Error('link');
- glProg.p=gl.getAttribLocation(glProg,'a_p');glProg.uv=gl.getAttribLocation(glProg,'a_uv');glProg.m=gl.getUniformLocation(glProg,'u_m');glProg.o=gl.getUniformLocation(glProg,'u_o');
+ glProg.p=gl.getAttribLocation(glProg,'a_p');glProg.uv=gl.getAttribLocation(glProg,'a_uv');glProg.m=gl.getUniformLocation(glProg,'u_m');glProg.o=gl.getUniformLocation(glProg,'u_o');for(const n of['e0','e1','ez','bl','sh'])glProg[n]=gl.getUniformLocation(glProg,'u_'+n);
  glOK=true}catch(e){console.warn('WebGL unavailable',e);glOK=false}})();
 const isGL2=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
 function glUpload(l){ // textures and buffers for a freshly built character
@@ -787,8 +798,9 @@ function glFree(l){if(!glOK||!l)return;for(const s of l.sheets){if(s.tex)gl.dele
 const mul=(m,n)=>[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]];
 const I=[1,0,0,1,0,0],Tm=(x,y)=>[1,0,0,1,x,y];
 const RS=(px,py,deg,sx=1,sy=1)=>{const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return mul(Tm(px,py),mul([c*sx,s*sx,-s*sy,c*sy,0,0],Tm(-px,-py)))};
-function skin(mesh,M){const{nv,p0,bi,bw,out}=mesh;
- for(let v=0;v<nv;v++){const x=p0[v*2],y=p0[v*2+1];let X=0,Y=0;
+function skin(mesh,M){const{nv,p0,bi,bw,out,dep}=mesh,tx=M.tx||0,ty=M.ty||0;
+ for(let v=0;v<nv;v++){let x=p0[v*2],y=p0[v*2+1];if(dep&&dep[v]){x+=dep[v]*tx;y+=dep[v]*ty} // the face slides over the head: it turns instead of only leaning
+ let X=0,Y=0;
   for(let k=0;k<4;k++){const w=bw[v*4+k];if(!w)continue;const m=M[bi[v*4+k]];X+=w*(m[0]*x+m[2]*y+m[4]);Y+=w*(m[1]*x+m[3]*y+m[5])}
   out[v*2]=X;out[v*2+1]=Y}
  return out}
@@ -796,16 +808,20 @@ function renderGL(W,H,V,M){
  if(glc.width!==W||glc.height!==H){glc.width=W;glc.height=H}
  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
  gl.useProgram(glProg);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
- gl.uniform4f(glProg.m,2*V[0]/W,-2*V[1]/H,2*V[2]/W,-2*V[3]/H);gl.uniform2f(glProg.o,2*V[4]/W-1,1-2*V[5]/H);
+ const place=V=>{gl.uniform4f(glProg.m,2*V[0]/W,-2*V[1]/H,2*V[2]/W,-2*V[3]/H);gl.uniform2f(glProg.o,2*V[4]/W-1,1-2*V[5]/H)};place(V);
+ const ey=L8.r.eyes;gl.uniform1f(glProg.sh,0);
  for(const s of L8.sheets){
-  gl.bindTexture(gl.TEXTURE_2D,s.tex);
+  gl.bindTexture(gl.TEXTURE_2D,s.tex);const bl=s===L8.main&&ey&&$('blink').checked?M.blink||0:0;gl.uniform1f(glProg.bl,bl);
+  if(bl){const f=e=>[e.x,e.y,e.rx*1.4,(e.ry||e.rx*.65)*1.92],a=Math.atan2(ey[1].y-ey[0].y,ey[1].x-ey[0].x);gl.uniform4f(glProg.e0,...f(ey[0]));gl.uniform4f(glProg.e1,...f(ey[1]));gl.uniform4f(glProg.ez,L8.w,L8.h,Math.cos(a),Math.sin(a))}
   gl.bindBuffer(gl.ARRAY_BUFFER,s.pB);gl.bufferData(gl.ARRAY_BUFFER,skin(s.mesh,M),gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(glProg.p);gl.vertexAttribPointer(glProg.p,2,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,s.uvB);gl.enableVertexAttribArray(glProg.uv);gl.vertexAttribPointer(glProg.uv,2,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,s.iB);gl.drawElements(gl.TRIANGLES,s.mesh.idx.length,gl.UNSIGNED_SHORT,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,s.iB);
+  if(s.shadow&&isGL2){gl.blendFuncSeparate(gl.ZERO,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.uniform1f(glProg.sh,.42);place(mul(V,Tm(-L8.headR*.05,L8.headR*.09)));gl.drawElements(gl.TRIANGLES,s.mesh.idx.length,gl.UNSIGNED_SHORT,0);gl.uniform1f(glProg.sh,0);place(V);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+  gl.drawElements(gl.TRIANGLES,s.mesh.idx.length,gl.UNSIGNED_SHORT,0);
  }
 }
 function boneMatrices(p,sm,rest){
- const r=L8.r,bb=L8.bbox,M=[];
+ const r=L8.r,bb=L8.bbox,M=[];if(!rest){M.tx=(p.turn||0)*L8.headR*.16;M.ty=(p.pitch||0)*L8.headR*.13;M.blink=p.blink||0}
  M[B_ROOT]=I;
  M[B_UP]=r.hip?RS(r.hip.x,r.hip.y,p.upR,p.upSx,p.upS):RS((bb.x0+bb.x1)/2,bb.y1,0,p.upSx,p.upS);
  const[nx,ny]=L8.neck;
@@ -817,7 +833,7 @@ function boneMatrices(p,sm,rest){
  L8.limbs.forEach(lb=>{const ang=limbAngles(lb,sm.beats,rest?0:(reduce?.4:1),sm.ed);
   const par=lb.kind==='arm'?M[B_UP]:(r.hip?M[B_ROOT]:M[B_UP]),lift=lb.kind==='arm'?mul(par,sh):par;
   M[lb.bone]=par;
-  if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1]))}
+  if(lb.P.length>2){M[lb.bone+1]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]));const z=ang[3]||1;M[lb.bone+2]=mul(M[lb.bone+1],RS(lb.P[1][0],lb.P[1][1],ang[1],z,z));if(lb.cut)M[lb.bone+3]=mul(M[lb.bone+2],RS(lb.cut.w[0],lb.cut.w[1],ang[2]||0))}
   else{M[lb.bone+1]=par;M[lb.bone+2]=mul(lift,RS(lb.P[0][0],lb.P[0][1],ang[0]*.5+ang[1]))}});
  return M;
 }
@@ -969,16 +985,16 @@ async function mlRun(k,c){const s=await mlLimit(mlTool(k),25000);return mlLimit(
 async function findFace(c){const k=Math.min(1,512/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k));q.getContext('2d').drawImage(c,0,0,q.width,q.height);
  const d=((await mlRun('face',q)).detections||[]).map(d=>d.boundingBox).sort((a,b)=>b.width*b.height-a.width*a.height)[0];return d?{x:d.xCenter*c.width,y:d.yCenter*c.height,w:d.width*c.width,h:d.height*c.height}:null}
 // finds the shoulders, elbows and hands, so the arms can move by themselves
-async function findArms(c){const k=Math.min(1,640/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k)),y=q.getContext('2d');y.fillStyle='#ccc';y.fillRect(0,0,q.width,q.height);y.drawImage(c,0,0,q.width,q.height);
- const l=(await mlRun('pose',q)).poseLandmarks;if(!l)return[];const P=i=>[l[i].x*c.width,l[i].y*c.height],D=Math.hypot(P(11)[0]-P(12)[0],P(11)[1]-P(12)[1]),Hd=Math.max(D,c.height*.12),out=[];
+async function findArms(c,out0={}){const k=Math.min(1,640/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k)),y=q.getContext('2d');y.fillStyle='#ccc';y.fillRect(0,0,q.width,q.height);y.drawImage(c,0,0,q.width,q.height);
+ const l=(await mlRun('pose',q)).poseLandmarks;if(!l)return[];out0.eyes=null;const eye=(i,c2,o)=>{const a=l[i],b=l[o];return{x:l[c2].x*c.width,y:l[c2].y*c.height,rx:Math.hypot((a.x-b.x)*c.width,(a.y-b.y)*c.height)/2}};if([1,2,3,4,5,6].every(i=>(l[i].visibility??1)>.5)){const E=[eye(4,5,6),eye(1,2,3)].sort((a,b)=>a.x-b.x),dd=Math.hypot(E[0].x-E[1].x,E[0].y-E[1].y);if(dd>c.width*.02)out0.eyes=E.map(e=>({x:e.x,y:e.y,rx:dd*.25}));if(out0.eyes)out0.eyes=refineEyes(c,out0.eyes)}const P=i=>[l[i].x*c.width,l[i].y*c.height],D=Math.hypot(P(11)[0]-P(12)[0],P(11)[1]-P(12)[1]),Hd=Math.max(D,c.height*.12),out=[];
  for(const[s,e,h,f]of[[11,13,15,19],[12,14,16,20]]){if([s,e,h].some(i=>(l[i].visibility??1)<.45))continue;const a=P(s),b=P(e),w=P(h),g=P(f),n=[w[0]+(g[0]-w[0])*.6,w[1]+(g[1]-w[1])*.6];if(Math.hypot(b[0]-a[0],b[1]-a[1])<Hd*.2||Math.hypot(n[0]-b[0],n[1]-b[1])<Hd*.15||n[0]<-c.width*.05||n[0]>c.width*1.05||w[1]>c.height*1.06)continue;
-  const L=a[0]<(P(11)[0]+P(12)[0])/2;if(out.some(o=>o.side===(L?'L':'R')))continue;out.push({id:L?'armL':'armR',kind:'arm',side:L?'L':'R',pts:[a,b,n],w:[Hd*.32,Hd*.3],sign:L?1:-1,on:true,inline:true,found:true})}
+  const L=a[0]<(P(11)[0]+P(12)[0])/2;if(out.some(o=>o.side===(L?'L':'R')))continue;out.push({id:L?'armL':'armR',kind:'arm',side:L?'L':'R',pts:[a,b,n],wrist:w,w:[Hd*.32,Hd*.3],sign:L?1:-1,on:true,inline:true,found:true})}
  return out}
 const armLv=()=>{const a=MODES[segs.mode]?.arm;return a==='one'?1:a??2};
 // looks for the arms once per picture, in the background
-async function armsFor(ch){if(!ch?.custom||ch.rig.arms!=null||!MLB)return;ch.rig.arms=0;if((ch.rig.limbs||[]).some(l=>l.kind==='arm'))return;
- try{const img=await loadImg(ch.src),c=canvasOf(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,0,0);const A=await findArms(c);if((ch.rig.limbs||[]).some(l=>l.kind==='arm'))return;ch.rig.arms=A.length;
-  if(A.length){ch.rig.limbs=[...(ch.rig.limbs||[]),...A];const v=armLv();if(LV[ch.id])A.forEach(l=>LV[ch.id][l.id]=v);else LV[ch.id]={hand:0,armL:v,armR:v,legL:0,legR:0};persistChar(ch);if(ch===cur&&!editing){await rebuild()}else if(ch===ED.back)await setBack(ch.id,false)}else persistChar(ch)}
+async function armsFor(ch){if(!ch?.custom||(ch.rig.arms!=null&&ch.rig.rv===2)||!MLB)return;ch.rig.arms=0;ch.rig.rv=2;ch.rig.limbs=(ch.rig.limbs||[]).filter(l=>!l.found);const had=ch.rig.limbs.some(l=>l.kind==='arm');
+ try{const img=await loadImg(ch.src),c=canvasOf(img.naturalWidth,img.naturalHeight);c.getContext('2d').drawImage(img,0,0);const o={},A=had?(await findArms(c,o),[]):await findArms(c,o);ch.rig.eyes=o.eyes||null;ch.rig.arms=A.length;
+  if(A.length){ch.rig.limbs=[...(ch.rig.limbs||[]),...A];const v=armLv();if(LV[ch.id])A.forEach(l=>LV[ch.id][l.id]=v);else LV[ch.id]={hand:0,armL:v,armR:v,legL:0,legR:0};persistChar(ch);if(ch===cur&&!editing){await rebuild()}else if(ch===ED.back)await setBack(ch.id,false)}else{persistChar(ch);if(ch.rig.eyes&&ch===cur&&!editing)await rebuild()}}
  catch(e){console.warn(e);delete ch.rig.arms}handsNote()}
 async function cutPerson(c){ // keeps the person and clears the rest; null when no clear person is found
  const k=Math.min(1,512/Math.max(c.width,c.height)),q=canvasOf(Math.round(c.width*k),Math.round(c.height*k));q.getContext('2d').drawImage(c,0,0,q.width,q.height);
@@ -1056,6 +1072,7 @@ $('editRig').onclick=startEdit;$('editRig2').onclick=startEdit;$('editDone').onc
 function handles(){const r=cur.rig,e=r.head.ellipse,hy=r.hairY??(e.cy-e.ry*.35);const hs=[
  {k:'c',x:e.cx,y:e.cy},{k:'rx',x:e.cx+e.rx,y:e.cy},{k:'ry',x:e.cx,y:e.cy+e.ry},{k:'neck',x:r.neck[0],y:r.neck[1]},{k:'hair',x:e.cx-e.rx*.7,y:hy}];
  if(r.hip)hs.push({k:'hip',x:r.hip.x,y:r.hip.y});
+ (r.eyes||[]).forEach((e2,li)=>hs.push({k:'eye',li,x:e2.x,y:e2.y}));
  (r.limbs||[]).forEach((l,li)=>{if(l.on)l.pts.forEach((p,pi)=>hs.push({k:'limb',li,pi,x:p[0],y:p[1]}))});return hs}
 const toImg=(sx,sy)=>[(sx-view.ox)/view.s,(sy-view.oy)/view.s];
 const cv=$('cv');
@@ -1070,7 +1087,8 @@ cv.addEventListener('pointermove',e=>{if(!drag)return;const b=cv.getBoundingClie
  else if(drag.k==='neck')r.neck=[o.neck[0]+dx,o.neck[1]+dy];
  else if(drag.k==='hair')r.hairY=Math.min(el.cy+el.ry*.5,(o.hairY??oe.cy-oe.ry*.35)+dy);
  else if(drag.k==='hip'){r.hip.y=o.hip.y+dy;r.hip.x=o.hip.x+dx}
- else if(drag.k==='limb'){const q=o.limbs[drag.li].pts[drag.pi];r.limbs[drag.li].pts[drag.pi]=[q[0]+dx,q[1]+dy]}
+ else if(drag.k==='eye'){r.eyes[drag.li].x=o.eyes[drag.li].x+dx;r.eyes[drag.li].y=o.eyes[drag.li].y+dy}
+ else if(drag.k==='limb'){if(r.limbs[drag.li].wrist){const w=o.limbs[drag.li].wrist;if(drag.pi===2)r.limbs[drag.li].wrist=[w[0]+dx,w[1]+dy]}const q=o.limbs[drag.li].pts[drag.pi];r.limbs[drag.li].pts[drag.pi]=[q[0]+dx,q[1]+dy]}
  rebuildSoon()});
 const endDrag=()=>{if(drag){drag=null;rebuildSoon()}};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
@@ -1112,7 +1130,8 @@ function pose(sm,rest){ // everything the renderer needs for this instant
  else{const sg=face==='left'?-1:1;hy=nod*v*R*.045+lean*R*.02;hx=sg*nod*v*R*.015;hr=sg*(nod*5*v+lean*4)+S.tilt/100*5*Math.sin(Math.PI*b+.6)*amt}
  hx+=slide;hy-=stretch;
  const H=L8.bbox.y1-L8.bbox.y0,B=S.bounce/100,F=S.float/100,br=S.breath/100*Math.sin(Math.PI*b/2)*amt;
- return{v,hx,hy,hr,hs,
+ const b8=((b%8)+8)%8;
+ return{v,hx,hy,hr,hs,turn:(-hr/9-slide/(R*.13||1)*.5)*amt,pitch:(nod*1.1*v+lean*.6)*amt,blink:rest?0:Math.max(0,1-Math.abs(b8-5.6)/.22),
   allY:B*H*.005*v+F*(H*.015*Math.sin(Math.PI*b/2)*amt+H*.006*v)-S.jump/100*H*.06*Math.pow(Math.max(0,Math.sin(Math.PI*(b-Math.floor(b)))),1.4)*amt,
   allR:L8.r.hip?0:S.sway/100*2.2*sw*amt+S.bodyLean/50*3,
   upR:L8.r.hip?S.sway/100*1.8*sw*amt+lean*1.2+S.bodyLean/50*4:0,upS:(1-B*.014*v)*(1+br*.008),upSx:1+br*.012,
@@ -1120,9 +1139,13 @@ function pose(sm,rest){ // everything the renderer needs for this instant
   hand:S.hand/100*LVM[lvl('hand')]*(r.hand?.sign??1)*(4*Math.sin(Math.PI*b-.8)+2.5*v)*amt*(r.hand?.gain??1)};
 }
 // arms on the beat: the hand snaps up (or out, when the arm hangs) and sinks back, one side a touch later and softer
-function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),flat=Math.abs(vx)>.45*Math.hypot(vx,vy),dir=flat?-Math.sign(vx):-out*Math.sign(vy||1),pw=.45+S.armSwing/70,cl=(v,m)=>Math.max(-m,Math.min(m,v));
- if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,q=sweep(b,.04+(s?0:.12),1.25),n=beatNod(b,.05),open=flat?(s?10:-10):-15,shut=flat?(s?-3:4):9;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
- const j=Math.floor(b-lag),e=edEnv(b-lag,.12,.42),lo=1-e,g=LVM[lv]*amt*pw*(((j%2)+2)%2===s?1:.72);return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
+function bopAngles(lb,b,amt,ed){const[a,c,d]=lb.P,s=lb.side==='R'?1:0,out=s?1:-1,lag=s?.07:0,vx=d[0]-c[0],vy=d[1]-c[1],lv=lvl(lb.l.id),flat=Math.abs(vx)>.45*Math.hypot(vx,vy),dir=flat?-Math.sign(vx):-out*Math.sign(vy||1),pw=.45+S.armSwing/70,cl=(v,m)=>Math.max(-m,Math.min(m,v)),cut=lb.cut;
+ if(ed){const g=($('hands').checked?Math.max(1,LVM[lv]):0)*amt*pw,lg=.04+(s?0:.12),q=sweep(b,lg,1.25),n=beatNod(b,.05);
+  if(cut){const op=lb.face?-13:flat?-17:-27,q2=sweep(b,lg+.22,1.2);return[cl(-out*mixv(-4,1.5,q)*g,6),cl(dir*(mixv(op,4,q)-2.5*n)*g,34),cl(dir*(mixv(-13,3,q2)+3*n)*g,18),1+mixv(-.02,.055,q)*Math.min(1,g)]}
+  const open=flat?(s?10:-10):-15,shut=flat?(s?-3:4):9;return[cl(flat?0:-out*mixv(-2,1.6,q)*g,3),cl((dir*mixv(open,shut,q)-dir*2*n)*g,18)]}
+ const E=x=>edEnv(x,.12,.42),e=E(b-lag),lo=1-e,j=Math.floor(b-lag),alt=((j%2)+2)%2===s?1:.72,g=LVM[lv]*amt*pw*alt;
+ if(cut){const e2=E(b-lag-.12);return[cl(-out*(2.6*e-lo)*g,5),cl(dir*(15*e-9*lo)*g*(.6+S.armBend/100),lb.face?14:24),cl(dir*(9*e2-7*(1-e2))*g,15),1+.035*e*Math.min(1,g)]}
+ return[cl(-out*(1.7*e-.5*lo)*g,2.4),cl(dir*(14*e-5*lo)*g*(.6+S.armBend/100),14)]}
 function limbAngles(lb,b,amt,ed){ // [upper, lower] rotation in degrees
  const arm=lb.kind==='arm';if(arm&&lb.P.length>2&&(ed||(lb.l.found&&segs.armStyle!=='wave')))return bopAngles(lb,b,amt,ed);const si=lb.side==='R'?1:0,opp=$(arm?'armOpp':'legOpp').checked?si:0,st=segs[arm?'armStyle':'legStyle'];
  const A=(arm?S.armSwing:S.legStep)/100*amt,Bd=(arm?S.armBend:S.knee)/100*amt,ph=Math.PI*(b+opp),pv=pulse(b),on=(!opp&&!$(arm?'armOpp':'legOpp').checked)||((Math.floor(b)%2+2)%2)===si?1:.25;
@@ -1302,7 +1325,7 @@ function draw(x,W,H,sm,o){
    x.strokeStyle='#ffffff55';x.lineWidth=Math.max(2,l.w[1]*(rr.limbScale||1)*sc);x.lineCap='round';x.stroke();x.lineCap='butt';x.lineWidth=2});
   if(rr.hip){x.strokeStyle='#4fe3b0';x.beginPath();x.moveTo(0,rr.hip.y*sc+oy);x.lineTo(W,rr.hip.y*sc+oy);x.stroke()}
   x.setLineDash([]);
-  handles().forEach(h=>{x.fillStyle=h.k==='neck'?'#ff6b7a':h.k==='hair'?'#8a6cff':h.k==='hip'?'#4fe3b0':h.k==='limb'?['#ffffff','#7fd8ff','#ff9f43'][h.pi+(cur.rig.limbs[h.li].pts.length<3?1:0)]:'#ffd23f';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.arc(h.x*sc+ox,h.y*sc+oy,h.k==='c'?9:8,0,7);x.fill();x.stroke()});
+  handles().forEach(h=>{x.fillStyle=h.k==='neck'?'#ff6b7a':h.k==='hair'?'#8a6cff':h.k==='hip'?'#4fe3b0':h.k==='eye'?'#ff8fe0':h.k==='limb'?['#ffffff','#7fd8ff','#ff9f43'][h.pi+(cur.rig.limbs[h.li].pts.length<3?1:0)]:'#ffd23f';x.strokeStyle='#000';x.lineWidth=2;x.beginPath();x.arc(h.x*sc+ox,h.y*sc+oy,h.k==='c'?9:8,0,7);x.fill();x.stroke()});
  }
 }
 
@@ -1500,7 +1523,7 @@ if(window.parent!==window)addEventListener('message',async e=>{const q=e.data;if
 
 // ---------- boot ----------
 (async()=>{
- try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv;if(s.ed){[$('et1').value,$('et2').value]=s.ed;$('aura').checked=s.ed[2];$('auraC').value=s.ed[3];$('green').checked=s.ed[4];$('hands').checked=s.ed[5]!==false}}}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('hb.set')||'null');if(s){$('cap').value=s.cap||'';Object.entries(s.S||{}).forEach(([id,v])=>{if($('s-'+id))setS(id,v)});Object.entries(s.segs||{}).forEach(([g,v])=>{if($(g))setSeg(g,v,true)});if(s.bgc)$('bgColor').value=s.bgc;if(s.acc)$('accent').value=s.acc;if(s.ao!=null)$('armOpp').checked=s.ao;if(s.lo!=null)$('legOpp').checked=s.lo;if(s.adv!=null)$('adv').checked=s.adv;if(s.ed){[$('et1').value,$('et2').value]=s.ed;$('aura').checked=s.ed[2];$('auraC').value=s.ed[3];$('green').checked=s.ed[4];$('hands').checked=s.ed[5]!==false;$('blink').checked=s.ed[6]!==false}}}catch(e){}
  setSeg('fmt',segs.fmt,true);
  syncAdv();
  let sk='base';try{sk=localStorage.getItem('hb.skin')||sk}catch(e){}if(!SKINS.some(s=>s[0]===sk))sk='base';setSkin(sk,{lights:false});

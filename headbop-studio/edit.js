@@ -16,7 +16,7 @@ const SWK=[[0,0,0],[.22,.06,.45],[.5,.26,.85],[.8,.56,.95],[1.15,.86,.6],[1.55,1
 function sweep(b,lag=0,sp=1){const u=Math.max(0,(((b%4)+4)%4-lag)*sp);if(u>=4)return .86;let i=0;while(u>=SWK[i+1][0])i++;const[x0,y0,m0]=SWK[i],[x1,y1,m1]=SWK[i+1],h=x1-x0,q=(u-x0)/h;return(2*q**3-3*q*q+1)*y0+(q**3-2*q*q+q)*h*m0+(-2*q**3+3*q*q)*y1+(q**3-q*q)*h*m1}
 const beatNod=(b,lag=0)=>{const q=frac(b-lag+.5)-.5;return(((b%4)+4)%4)<.5?0:Math.exp(-((q/(q<0?.13:.17))**2))},mixv=(a,b,s)=>a+(b-a)*s;
 function edPose(sm,b,dir){const p=pose(sm,false),R=L8.headR,k=reduce?.4:1,lag=dir>0?0:.06,s=sweep(b,lag+.06),sb=sweep(b,lag),n=beatNod(b,lag)*S.nod/55,ti=(.4+S.tilt/50)*k;
- return{...p,v:beatNod(b,lag),hx:dir*mixv(.17,-.3,s)*R*k,hy:(mixv(-.02,.04,s)+.155*n)*R*k,hr:dir*(mixv(5,-10,s)+1.2*n)*ti,hs:1,allY:0,allR:dir*mixv(1.6,-1.8,sb)*k,upR:0,upS:1-.006*n*k,upSx:1,shrug:0}}
+ return{...p,v:beatNod(b,lag),hx:dir*mixv(.17,-.25,s)*R*k,hy:(mixv(-.02,.04,s)+.155*n)*R*k,hr:dir*(mixv(5,-10,s)+1.2*n)*ti,hs:1,allY:0,allR:dir*mixv(1.6,-1.8,sb)*k,turn:dir*mixv(.95,-.8,s)*k,pitch:.9*n*k+.15,blink:reduce?0:Math.max(0,1-sstep(.3,.72,s)),upR:0,upS:1-.006*n*k,upSx:1,shrug:0}}
 function edFigure(W,H,l,ch,sm,b,dir,cam,place){const k8=L8,kc=cur;L8=l;cur=ch;try{
   const p=edPose(sm,b,dir),e=l.r.head.ellipse,q=edPose(sm,b-.09,dir),hs={y:q.hy,a:q.hr},m=Math.min(W,H),[fx,fy,fr]=place;let s=fr*m/e.ry;const px=fx*W,py=fy*H,need=(H*1.05-py)/Math.max(1,l.bbox.y1-e.cy);{const hy=Math.max(0,...l.limbs.filter(q=>q.kind==='arm').map(q=>Math.max(q.P[1][1],q.P[q.P.length-1][1])));if(hy>e.cy)s=Math.max(s*.68,Math.min(s,(H*.88-py)/(hy-e.cy)))}
   s=Math.min(Math.max(s,need),s*1.9);
@@ -67,7 +67,7 @@ $('edit').addEventListener('click',e=>{const v=e.target.closest('button')?.datas
 function editSync(){$('editMore').hidden=segs.edit==='off';$('ownRow').hidden=segs.edit!=='own';if(segs.edit!=='off')armsFor(cur);handsNote();if($('back').childElementCount<1)renderBack();if(document.fonts)for(const f of['New Rocker','Bangers','Karantina'])document.fonts.load(`700 40px "${f}"`,'אבABc').catch(()=>{})}
 $('back').addEventListener('click',e=>{const b=e.target.closest('[data-b]')?.dataset.b;if(b==null)return;if(b==='+'){ED.adding=true;$('file').click();return}setBack(b);replay()});
 function handsNote(){$('handsNote').hidden=!cur?.custom||cur.rig.arms!==0||(cur.rig.limbs||[]).some(l=>l.kind==='arm'&&(l.on||l.found))}
-$('hands').addEventListener('input',saveSettings);
+['hands','blink'].forEach(id=>$(id).addEventListener('input',saveSettings));
 $('handsPick').onclick=()=>{if(!cur?.custom)return;for(const id of LIMB_IDS.arm)if(lvl(id)<1||!(cur.rig.limbs||[]).some(l=>l.id===id))setLevel(id,2,{silent:true});startEdit();$('stage').scrollIntoView({block:'nearest'})};
 $('ownPick').onclick=()=>$('bgFile').click();
 $('bgFile').addEventListener('change',async()=>{const f=$('bgFile').files[0];$('bgFile').value='';if(!f)return;try{const u=await new Promise((r,j)=>{const q=new FileReader();q.onload=()=>r(q.result);q.onerror=j;q.readAsDataURL(f)}),i=await loadImg(u),k=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=canvasOf(Math.round(i.naturalWidth*k),Math.round(i.naturalHeight*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);ED.own=c;setSeg('edit','own');editSync();if(idb)idb.transaction('chars','readwrite').objectStore('chars').put({id:'_editbg',src:c.toDataURL('image/jpeg',.88)});replay();figSoon()}catch(e){toast(t('badImg'))}});
